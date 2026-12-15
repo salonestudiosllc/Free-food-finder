@@ -1,66 +1,41 @@
-# USA Food Finder
+# Around Thee Table
 
-An open-source, dark-mode website for finding food assistance within five miles of any U.S. ZIP code or browser-provided location.
+**Making free food as easy to find as a restaurant.**
 
-**Live website:** https://usa-food-finder.higgsfield.app
+A Long Beach City College Fundamentals of Generative AI portfolio demonstration from SALONE STUDIOS LLC. This branch extends USA Food Finder at commit 179e6ae. The [existing public site](https://usa-food-finder.higgsfield.app/) is a separate release.
 
-Created for SALONE STUDIOS LLC with AI-assisted implementation. This repository is a portable version of the current national website. The frontend search script, filtering logic, and stylesheet match the live Higgsfield site byte for byte. The API logic is the JavaScript version used to create the live TypeScript handler. Hosting adapters differ; changing GitHub does not automatically redeploy the live site. The original repository README is preserved in ORIGINAL-README.md.
+## Present offline
 
-## Features
+Download [Around-Thee-Table.html](Around-Thee-Table.html) with GitHub’s **Download raw file** button. Open the downloaded file in a desktop browser with JavaScript enabled. Choose Students or Directory. The directory, filters, translations, planner and print layout are bundled. Nearby location search is hidden. External sites need connectivity. Browser settings can limit storage for local files. If local files are blocked, start the local server below even without internet and use Directory.
 
-- National ZIP searches and optional browser geolocation.
-- Food pantries, food banks, mobile pantries, soup kitchens, and community fridges.
-- Keyword, category, and record-source filters.
-- Strict five-mile straight-line distance filtering of returned records.
-- Deduplicated listings, directions, contact links, and browser-local saved places.
-- Publisher-reported verification dates and explicit source attribution.
-- Responsive dark design and print styling.
+[Five-minute script](DEMO.md) · [Development tracker and estimates](TRACKER.md) · [Test report](TESTING.md) · [Data sources](DATA-SOURCES.md) · [Changed files](CHANGES.md)
 
-## Run locally
+## Run the full application
 
-Install Node.js 20 or newer. No package installation or API key is needed.
+Node.js 20+ is sufficient. No paid services, npm dependencies or API keys are required.
 
-```bash
+```sh
+git clone --branch development/around-thee-table https://github.com/salonestudiosllc/Free-food-finder.git
+cd Free-food-finder
 npm run build
 npm start
 ```
 
-Open http://localhost:8000. The local server serves the website and its address/search API routes. Use this server rather than opening the HTML file or serving only static files: address geocoding needs the same-origin server endpoint. Geolocation requires localhost or HTTPS and browser permission.
+Open http://localhost:8000 using the server. Use PORT to override the port. Restart after rebuilding. On a managed network using an HTTPS proxy and system trust store, supported Node 24 versions can use `NODE_USE_ENV_PROXY=1 NODE_USE_SYSTEM_CA=1 npm start`.
 
-## Check the code
+## Explore
 
-With Node.js 20 or newer:
+- **Find food** accepts a U.S. ZIP or street address with city and state. Optional browser location requires localhost or HTTPS and permission. Choose 5 or 25 miles before submitting. The count shows the radius used. Distance is straight-line from an approximate origin. Feed America may return a subset of up to 100 records. Filters and distance checks run on that subset.
+- **Directory** includes food banks, pantries, benefits, nutrition and seasonal meals. Filter by region and category. **Students** includes LBCC Viking Vault, UCLA, UC Berkeley and USDA SNAP student rules.
+- **Search** tries fixed keywords first. Recognized terms must all match. Other words may be ignored. Without known tags it tries text matching. This demonstration does not infer eligibility, distance, opening hours or inventory.
+- **My plan** holds saved directory resources and explicit plan additions. Choose a next step and date. Use Remove from plan to clear the entry including its heart. Nearby favorites remain in Saved places. These lists are device and browser specific. Print / Save PDF opens the system dialog. Select Save as PDF where supported.
+- The header switches between English, Spanish, Simplified Chinese, Tagalog and Vietnamese. Provider text, names and external sites may remain in their original language. The selection reflects a U.S. demonstration audience. No visitor analytics were used.
+- **Sources** explains provenance and **About** covers the design, privacy, AI assistance, limitations and roadmap.
 
-```bash
-npm run check
-npm test
-```
+## Maintain
 
-Tests use synthetic fixtures; they require no internet connection and do not verify the external service's uptime. No dependencies need installation.
+Edit dist/index.html, dist/style.css and dist/*.js directly. src/api.mjs handles fixed upstream destinations. build.mjs embeds assets into dist/server/index.js and generates dist/server/offline.html. Refresh the checked-in demo after frontend changes with `cp dist/server/offline.html Around-Thee-Table.html`. Keep the single-line imports compatible with the offline bundler and rerun the browser check. The repository contains no live location database.
 
-## Project map
+Directory queries stay in the browser. Nearby searches send location information via the server to Census or Feed America. The app does not persist a search history. Infrastructure and external services may log requests. Saved listing data, language and planner choices use local storage. Clear site data on shared computers. No account, tracking script, model API or automatic location lookup is required.
 
-| File | Purpose |
-| --- | --- |
-| `dist/index.html` | Page content and controls |
-| `dist/style.css` | Responsive dark theme and print layout |
-| `dist/app.js` | Requests, filters, cards, saved places, errors |
-| `dist/national.js` | Category rules, distance, normalization, deduplication |
-| `test/verify-release.mjs` | Offline tests for important search rules |
-| `DATA-SOURCES.md` | API, attribution, limits, and privacy |
-
-`dist/` contains editable source files, not generated/minified output. Use the included server or a Cloudflare Worker host for the generated dist/server/index.js. The Sites project identity and private repository history are intentionally excluded.
-
-## Data and limitations
-
-Data comes from the independent publisher **Feed America (feedam.org, EIN 92-1761881)**, distinct from Feeding America. This is one API integrating records with multiple original source labels, not separate direct API connections to those organizations. This repository does not bundle the national directory or claim ownership of its records.
-
-In a November 12, 2026 check, the publisher's counts totaled 65,451 records across the five included free-food categories. This is a dated publisher report, not an independently verified count of unique operating providers. The API returns a limited subset (requested limit: 100); the UI sorts that subset and filters it to five miles. It does not guarantee all nearby resources or the nearest resources nationally.
-
-Inventory is not live. Hours, addresses, intake requirements, and geocodes may be inaccurate or stale. Food banks may supply agencies rather than serve visitors. Always call ahead. Live browser checks passed for empty initial state, searches near 90804, 10001, and 60601, a Census street address, category/keyword filters, saved places, mobile width, service-error handling, and geolocation with test coordinates. These checks do not guarantee provider details or ongoing upstream uptime.
-
-See [DATA-SOURCES.md](DATA-SOURCES.md) for attribution and [CONTRIBUTING.md](CONTRIBUTING.md) to help improve the project.
-
-## License
-
-Original application code: [MIT](LICENSE). External directory data retains its own license and attribution requirements; see [DATA-SOURCES.md](DATA-SOURCES.md). The software license does not grant rights to third-party names, trademarks, or datasets.
+Original code is covered by the [MIT license](LICENSE). Provider data has separate terms. See [historical README](ORIGINAL-README.md).

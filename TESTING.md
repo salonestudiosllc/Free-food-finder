@@ -1,0 +1,20 @@
+# Test report · December 15, 2026 UTC
+
+The original npm test passed before edits on 179e6ae. The updated npm run check, npm test and npm run build passed with Node 24.22.3. No production deployment was performed.
+
+## Reproduce
+
+Run npm run build and npm start. In another terminal run npm run check, npm test and then `python test/browser.py` with Python Playwright and Chromium installed. Set CHROMIUM to the executable path if needed. APP_URL defaults to http://localhost:8000. Set LIVE=1 to include the network-dependent ZIP 90804 check.
+
+| Area | Outcome and limits |
+|---|---|
+|API and distance|Passed mocked ZIP, Census address routing, invalid inputs, service errors, rate limiting, empty matches, malformed data, unsafe links, unknown hours, deduplication and category checks. 5 and 25 mile boundaries passed. Other radii fall back to 5.|
+|Live ZIP|Passed both radii in this environment with Node proxy and system CA enabled. Provider confirmed search_radius_mi of 25 in a direct response. A 100-record cap can produce identical results at both radii. Actual geolocation permission and live address lookup were not tested.|
+|Layout and languages|Chromium passed six routes at 390 and 1366 CSS pixels across all five language selections without horizontal document overflow. Checked mission and GitHub destination. This does not validate every string or physical iPhone behavior.|
+|Directory|12 distinct official URLs returned HTTP 200 after redirects and matched their page topics. Reviewed student guidance. Excluded broken campus URLs. No confirmation of supply, enrollment status, opening times or service quality.|
+|Search|Five translated example queries each matched LBCC, UCLA and UC Berkeley. Unknown text returned no results. Reset and USA plus Nutrition returned WIC.|
+|Plan and favorites|Passed directory save, add, date, next step, reload, removal and live nearby save across reload.|
+|Print|Print control invoked the browser API. Chromium PDF generation succeeded. Extracted text contained the selected date, next step and LBCC URL. OS-specific print dialogs were not tested.|
+|Offline|Managed Chromium blocked direct file navigation. Loaded the generated self-contained HTML into a fresh offline Chromium context. Navigation, Spanish and English switching, LBCC search and planning passed with live form hidden. Local-file storage persistence is browser dependent.|
+
+Earlier failures included missing proxy support for Node fetch and a browser test referencing the previous online tab. The proxy configuration and test binding were corrected. The completed browser run reported no uncaught page errors. Automated layout checks do not replace accessibility review. See TRACKER.md for remaining work.

@@ -110,3 +110,8 @@ for (const q of [
 console.log(
   "PASS: selectable 25-mile radius, invalid radius fallback, unique directory URLs and five search examples.",
 );
+for (const file of ['dist/index.html', 'Around-Thee-Table.html']) {
+  const page = readFileSync(file, 'utf8');
+  assert.ok(page.includes('href="https://www.findhelp.org/"'), file);
+  assert.ok(!page.includes('findhelp.org/food'), file);
+}

@@ -25,12 +25,19 @@ with sync_playwright() as pw:
                 visit(name)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,name)
                 if name=='college':
-                    assert find('#cards article').count()==4
+                    assert find('#cards article').count()==20
+                    find('#school').select_option('Community college')
+                    assert find('#cards article').count()==5
+                    find('#school').select_option('University')
+                    assert find('#cards article').count()==14
+                    find('#region').select_option('Argentina')
+                    assert 'La Plata' in find('#cards').inner_text()
+                    find('#reset').click()
                     assert 'Viking Vault' in find('#cards').inner_text()
                 if name=='directory':
-                    assert find('#cards article').count()==12
+                    assert find('#cards article').count()==28
                     find('#ask').fill(find('#ask').get_attribute('placeholder'))
-                    assert find('#cards article').count()==3,(lang,find('#matches').inner_text())
+                    assert find('#cards article').count()==12,(lang,find('#matches').inner_text())
             print(width,lang,find('#catalog h1').inner_text())
     find('#ask').fill('noSuchItem')
     assert not find('#cards article').count()
@@ -45,6 +52,7 @@ with sync_playwright() as pw:
     find('[data-field=step]').first.select_option('1')
     find('[data-field=date]').first.fill('2027-02-01')
     page.reload()
+    find("nav a").first.wait_for()
     assert find('[data-field=date]').first.input_value()=='2027-02-01'
     assert find('[data-field=step]').first.input_value()=='1'
     assert find('[data-action=fav]').first.get_attribute('aria-pressed')=='true'
@@ -71,6 +79,7 @@ with sync_playwright() as pw:
         find('#saved').click()
         assert find('#results article').count()==1
         page.reload()
+        find("nav a").first.wait_for()
         find('#saved').click()
         assert find('#results article').count()==1
     page.context.set_offline(True)

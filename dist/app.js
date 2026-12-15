@@ -299,6 +299,14 @@ for (const { id } of records) {
     });
 }
 const names = {
+  "School type": "Tipo de institución",
+  "Community college": "Colegio comunitario",
+  University: "Universidad",
+  "Student benefits": "Beneficios estudiantiles",
+  "Food support": "Ayuda alimentaria",
+  France: "Francia",
+  "South Africa": "Sudáfrica",
+  Malaysia: "Malasia",
   Pantries: "Despensas",
   Benefits: "Beneficios",
   Nutrition: "Nutrición",
@@ -334,7 +342,7 @@ function catalog(page) {
   $("#catalog").innerHTML =
     `<h1>${t(...titles[page])}</h1><p>${page === "plan" ? t("Save directory resources here. Choose a next step and a target date. Dates are personal reminders only.", "Guarda recursos del directorio aquí. Elige un paso y una fecha personal. No se reservan citas.") : t("Explore official links. Confirm eligibility and availability with each provider.", "Explora enlaces oficiales. Confirma requisitos y disponibilidad con cada proveedor.")}</p>
  ${page === "plan" ? `<a href="#directory">${t("Browse directory", "Ver directorio")}</a>  <a href="#home" id="localSaved">${t("View saved nearby places", "Ver lugares cercanos guardados")}</a>` : ""}
- <div class="controls"><label>${t("Describe what you need", "Describe lo que necesitas")}<input type="search" id="ask" placeholder="${t("I need a college pantry", "Necesito una despensa universitaria")}"></label>${select("region", t("Region", "Región"))}${select("type", t("Category", "Categoría"))}<button class="secondary" id="reset">${t("Reset", "Restablecer")}</button></div>
+ <div class="controls search-controls"><label>${t("Describe what you need", "Describe lo que necesitas")}<input type="search" id="ask" placeholder="${t("I need a college pantry", "Necesito una despensa universitaria")}"></label>${page === "college" ? select("school", translate("School type")) : ""}${select("region", t("Region", "Región"))}${select("type", t("Category", "Categoría"))}<button class="secondary" id="reset">${t("Reset", "Restablecer")}</button></div>
  <p role="status" id="matches"></p><div class="results" id="cards"></div>`;
   if ($("#localSaved") && document.body.hasAttribute("data-offline")) $("#localSaved").hidden = true;
   if ($("#localSaved"))
@@ -352,7 +360,9 @@ function catalog(page) {
       keys = extract(q);
     const list = base.filter(
       (r) =>
-        ["region", "type"].every((k) => !$("#" + k).value || $("#" + k).value === r[k]) &&
+        (page === "college" ? ["school", "region", "type"] : ["region", "type"]).every(
+          (k) => !$("#" + k).value || $("#" + k).value === r[k],
+        ) &&
         match(r, q, keys) &&
         (page !== "plan" || plans.has(r.id)),
     );
@@ -592,14 +602,16 @@ function route() {
   window.scrollTo(0, 0);
 }
 $("#lang").onchange = () => {
-  const filters = ["ask", "region", "type"].map((id) => $("#" + id)?.value);
+  const filters = ["ask", "region", "type", "school"].map((id) => $("#" + id)?.value);
   language = $("#lang").value;
   spanish = language === "es";
   write("att-language", language);
   locale();
   route();
   if (!$("#catalog").hidden) {
-    ["ask", "region", "type"].forEach((id, i) => ($("#" + id).value = filters[i]));
+    ["ask", "region", "type", "school"].forEach((id, i) => {
+      if ($("#" + id)) $("#" + id).value = filters[i];
+    });
     $("#ask").dispatchEvent(new Event("input", { bubbles: true }));
   }
 };

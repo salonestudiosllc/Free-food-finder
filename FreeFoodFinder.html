@@ -1,0 +1,2666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b15" />
+    <meta
+      name="description"
+      content="Search U.S. ZIP codes for food pantries, hot meals, mobile pantries, food banks, and community fridges within 5 or 25 miles."
+    />
+    <title>Around Thee Table | USA Food Finder</title>
+    <style>:root {
+  --ink: #123f32;
+  --muted: #5d6c65;
+  --paper: #f7f7ef;
+  --lime: #d8ec94;
+  --line: #d8dfd4;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.6 system-ui,
+    -apple-system,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+}
+a {
+  color: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+header,
+footer {
+  max-width: 1320px;
+  margin: auto;
+  padding: 25px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.logo {
+  background: var(--ink);
+  color: var(--lime);
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+.city {
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-left: 1px solid var(--line);
+  padding-left: 15px;
+}
+.help {
+  font-size: 13px;
+  text-decoration: none;
+  font-weight: 650;
+}
+main {
+  max-width: 1190px;
+  margin: auto;
+  padding: 48px 28px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 750;
+  margin: 0 0 16px;
+}
+h1 {
+  font-size: clamp(43px, 5.5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -3px;
+  margin: 0 0 24px;
+}
+h1 em {
+  font-family: Georgia, serif;
+  font-weight: 500;
+}
+p {
+  margin: 10px 0;
+}
+.intro {
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 520px;
+}
+.trust {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  margin: 25px 0;
+}
+.hero-art {
+  background: var(--ink);
+  border-radius: 130px 130px 22px 22px;
+  height: 310px;
+  position: relative;
+  overflow: hidden;
+  color: var(--lime);
+  padding: 30px;
+  text-align: center;
+}
+.orbit {
+  font-size: 160px;
+  line-height: 1.15;
+  color: var(--lime);
+  transform: rotate(-15deg);
+}
+.art-caption {
+  font:
+    24px/1.2 Georgia,
+    serif;
+}
+.art-caption small {
+  font: 12px system-ui;
+  color: #c5d5bc;
+}
+.small-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 16px;
+}
+.search-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 25px;
+  margin: 35px 0 45px;
+  box-shadow: 0 10px 30px #123f3205;
+}
+.panel-title,
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+h2 {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+.panel-title h2 {
+  font-size: 20px;
+}
+.radius {
+  font-size: 11px;
+  background: #edf3df;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.location-row {
+  display: flex;
+  gap: 12px;
+  margin: 7px 0 12px;
+}
+input {
+  padding: 13px 15px;
+  border: 1px solid #bacabb;
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  min-width: 0;
+}
+.location-row input {
+  flex: 1;
+}
+.primary,
+.secondary {
+  padding: 12px 17px;
+  border-radius: 9px;
+  display: inline-block;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: center;
+}
+.primary {
+  background: var(--ink);
+  color: white;
+  border: 1px solid var(--ink);
+}
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #bacabb;
+}
+.micro,
+#status {
+  font-size: 12px;
+  color: var(--muted);
+}
+#status {
+  font-weight: 600;
+}
+.tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 22px 0 10px;
+  flex-wrap: wrap;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filters button {
+  padding: 9px 16px;
+  border-radius: 25px;
+  background: none;
+  border: 1px solid #bacabb;
+  color: var(--ink);
+  font-size: 13px;
+}
+.filters .selected,
+#saved[aria-pressed="true"] {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.keyword input {
+  padding: 9px 13px;
+  width: 260px;
+  background: white;
+  font-size: 13px;
+}
+#count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+.tag {
+  font-size: 11px;
+  background: #edf3df;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 650;
+}
+.distance {
+  font-size: 12px;
+  color: var(--muted);
+}
+h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 16px 0 8px;
+}
+.address {
+  font-size: 13px;
+  color: var(--muted);
+}
+.hours {
+  font-size: 14px;
+  margin-top: 16px;
+}
+.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 18px;
+}
+.actions a,
+.actions button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.source {
+  font-size: 11px;
+  color: var(--muted);
+  padding-top: 15px;
+}
+.empty {
+  grid-column: 1/-1;
+  border: 1px dashed #bacabb;
+  padding: 35px;
+  border-radius: 15px;
+  text-align: center;
+}
+.about {
+  display: flex;
+  gap: 18px;
+  background: #eaf0df;
+  padding: 25px;
+  border-radius: 14px;
+  margin-top: 30px;
+}
+.about h2 {
+  font-size: 18px;
+}
+.about p,
+.more p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.info-icon {
+  border: 1px solid var(--ink);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  text-align: center;
+  flex-shrink: 0;
+}
+.more {
+  padding: 38px 0;
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+  align-items: center;
+}
+.more > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 450px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.text-button {
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-size: 12px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+:focus-visible {
+  outline: 3px solid #7a9a44;
+  outline-offset: 3px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+@media (max-width: 720px) {
+  header,
+  footer {
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .city {
+    display: none;
+  }
+  .help {
+    font-size: 11px;
+  }
+  main {
+    padding: 30px 18px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .hero-art {
+    height: 140px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 20px;
+  }
+  .orbit {
+    font-size: 100px;
+  }
+  .small-label {
+    display: none;
+  }
+  .art-caption {
+    font-size: 20px;
+  }
+  h1 {
+    letter-spacing: -2px;
+  }
+  .trust {
+    gap: 12px;
+  }
+  .location-row {
+    flex-wrap: wrap;
+  }
+  .location-row input {
+    flex-basis: 100%;
+  }
+  .location-row button {
+    flex: 1;
+  }
+  .results {
+    grid-template-columns: 1fr;
+  }
+  .search-panel {
+    padding: 20px;
+  }
+  .section-head {
+    align-items: start;
+  }
+  .section-head h2 {
+    font-size: 22px;
+  }
+  .keyword,
+  .keyword input {
+    width: 100%;
+  }
+  .more {
+    flex-direction: column;
+    align-items: start;
+  }
+  footer span {
+    display: none;
+  }
+}
+@media print {
+  header,
+  .hero,
+  .search-panel,
+  .tools,
+  #saved,
+  .more,
+  footer,
+  .actions button {
+    display: none;
+  }
+  .results {
+    display: block;
+  }
+  .card {
+    break-inside: avoid;
+    margin-bottom: 12px;
+  }
+  .source a:after {
+    content: " (" attr(href) ")";
+  }
+  main {
+    padding: 0;
+  }
+}
+/* Deep forest dark theme, with warm text and lime actions. */
+:root {
+  color-scheme: dark;
+  --ink: #e5eddf;
+  --muted: #aebdaa;
+  --paper: #101b15;
+  --lime: #d8ec94;
+  --line: #35493a;
+}
+.logo,
+.primary {
+  background: var(--lime);
+  color: #142718;
+  border-color: var(--lime);
+}
+h1 em,
+.eyebrow {
+  color: #c2df9d;
+}
+.hero-art {
+  background: #223b2a;
+  border: 1px solid #3d5740;
+}
+.orbit {
+  color: var(--lime);
+}
+.small-label {
+  color: #c2d4b8;
+}
+.search-panel,
+.card {
+  background: #19291f;
+  box-shadow: 0 12px 32px #00000014;
+}
+.radius,
+.tag {
+  background: #30462c;
+  color: #d9edb9;
+}
+input,
+.keyword input {
+  background: #101e16;
+  color: var(--ink);
+  border-color: #6a8167;
+}
+input::placeholder {
+  color: #aebdaa;
+  opacity: 1;
+}
+.secondary,
+.filters button,
+.empty {
+  border-color: #6a8167;
+}
+.filters .selected,
+#saved[aria-pressed="true"] {
+  background: var(--lime);
+  color: #142718;
+  border-color: var(--lime);
+}
+.about {
+  background: #233523;
+}
+.source a {
+  color: #c2df9d;
+}
+.secondary:hover,
+.filters button:hover {
+  background: #2c422c;
+}
+.primary:hover {
+  background: #e3f2b4;
+}
+.actions button[aria-pressed="true"] {
+  background: #30462c;
+  color: #d9edb9;
+}
+:focus-visible {
+  outline-color: #d8ec94;
+}
+@media print {
+  :root {
+    color-scheme: light;
+    --ink: #123f32;
+    --muted: #44554a;
+    --paper: #fff;
+    --line: #b8c7b5;
+  }
+  .card,
+  .about {
+    background: white;
+    box-shadow: none;
+  }
+  .tag,
+  .radius {
+    background: #edf3df;
+    color: #123f32;
+  }
+  .source a {
+    color: #123f32;
+  }
+}
+
+.source-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.source-select select {
+  max-width: 260px;
+  padding: 10px;
+  border: 1px solid #6a8167;
+  border-radius: 9px;
+  background: #101e16;
+  color: var(--ink);
+  font: inherit;
+}
+.tools {
+  align-items: center;
+}
+.filters {
+  max-width: 100%;
+}
+@media (max-width: 720px) {
+  .source-select,
+  .source-select select {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.address-choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 10px 0;
+}
+#location {
+  min-width: 220px;
+}
+[hidden] {
+  display: none !important;
+}
+header,
+footer,
+nav,
+.actions,
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+nav a {
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 10px 4px;
+}
+nav a[aria-current],
+nav a:hover {
+  color: var(--lime);
+  box-shadow: 0 2px var(--lime);
+}
+.hero svg {
+  width: 100%;
+  max-height: 322px;
+}
+.hero {
+  grid-template-columns: 1.4fr 1fr;
+  gap: 36px;
+}
+.logo {
+  background: var(--lime);
+  color: #123f32;
+}
+h1 {
+  font-size: clamp(42px, 5vw, 68px);
+  letter-spacing: -0.045em;
+}
+.actions {
+  margin-top: 20px;
+}
+.card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.card h3 {
+  font-size: 23px;
+  line-height: 1.25;
+  margin: 18px 0 4px;
+}
+.card .actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.card p {
+  margin: 6px 0 12px;
+}
+.controls {
+  margin: 22px 0;
+  align-items: end;
+}
+.controls label {
+  flex: auto;
+  min-width: 0;
+}
+.controls input,
+.controls select,
+.card input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  font-size: 16px;
+}
+select {
+  background: #101e16;
+  color: inherit;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #829b80;
+}
+#info,
+.prose {
+  max-width: 760px;
+  margin: auto;
+}
+#info h2,
+.prose h2 {
+  margin-top: 30px;
+  color: var(--lime);
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 10px;
+  background: var(--lime);
+  color: #123f32;
+  padding: 12px;
+}
+footer {
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 940px) {
+  nav {
+    order: 3;
+    width: 100%;
+    gap: 8px 14px;
+  }
+  header {
+    padding: 14px 4%;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero svg {
+    display: none;
+  }
+  .location-row {
+    flex-wrap: wrap;
+  }
+  .results {
+    grid-template-columns: 1fr;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 6px;
+  }
+  main {
+    padding: 24px 5%;
+  }
+  .controls label:first-child {
+    flex-basis: 100%;
+  }
+  .section-head {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  header {
+    gap: 6px;
+  }
+  #lang {
+    padding: 10px;
+  }
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+  nav a {
+    font-size: 14px;
+  }
+  .search-panel {
+    padding: 16px;
+    margin: 20px 0;
+  }
+  .location-row > * {
+    width: 100%;
+  }
+  #location {
+    min-width: 0;
+    flex: auto;
+  }
+  .radius {
+    flex-shrink: 0;
+  }
+}
+@media print {
+  button,
+  .controls,
+  #notice,
+  .actions button {
+    display: none !important;
+  }
+  main:before {
+    content: "Around Thee Table";
+    font-weight: bold;
+  }
+  * {
+    color: black !important;
+    background: white !important;
+  }
+  .actions a[href^="https"]:after {
+    content: " " attr(href);
+  }
+  .actions a {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .card {
+    display: block;
+  }
+  .card input {
+    border: none;
+  }
+}
+.printed {
+  display: none;
+}
+h1:focus {
+  outline: none;
+}
+@media print {
+  .printed {
+    display: block;
+  }
+}
+#lang {
+  font-size: 16px;
+  max-width: 140px;
+}
+@media (max-width: 480px) {
+  #lang {
+    max-width: 112px;
+    padding: 10px 4px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .card {
+    padding: 17px;
+  }
+  .controls label {
+    flex-basis: 100%;
+  }
+  .section-head,
+  .panel-title {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 370px) {
+  .brand {
+    font-size: 15px;
+  }
+  .logo {
+    display: none;
+  }
+}
+@media print {
+  .controls {
+    display: none !important;
+  }
+}
+@media print {
+  header,
+  footer,
+  nav,
+  #localSaved,
+  #catalog > p:first-of-type,
+  #catalog > a {
+    display: none !important;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .card {
+    padding: 10px;
+  }
+  .actions {
+    margin-top: 0;
+  }
+  .actions a {
+    padding: 3px;
+  }
+}
+.search-controls label:first-child{flex:2 1 245px}
+.search-controls label{min-width:0;max-width:100%}
+@media(max-width:720px){.search-controls label:first-child{flex-basis:100%}}
+</style>
+  </head>
+  <body data-offline>
+    <header>
+      <a class="brand" href="#home"><span class="logo">✳</span>Around Thee Table</a>
+      <nav></nav>
+      <select id="lang" aria-label="Language / Idioma">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="zh-Hans">简体中文</option>
+        <option value="tl">Tagalog</option>
+        <option value="vi">Tiếng Việt</option>
+      </select>
+    </header>
+    <main>
+      <div id="home">
+        <section class="hero">
+          <div>
+            <p class="eyebrow" data-es="AYUDA ALIMENTARIA · EE. UU.">FOOD ASSISTANCE · USA</p>
+            <h1>Making free food as easy to find <em>as a restaurant.</em></h1>
+            <p
+              class="intro"
+              data-es="Busca despensas, comidas calientes y refrigeradores comunitarios cerca de ti."
+            >
+              Find groceries, hot meals and community fridges near you.
+            </p>
+            <div class="actions">
+              <a href="#college" class="secondary" data-es="Ayuda estudiantil →">College student help →</a
+              ><a href="tel:211" data-es="Llama al 211">Call 211</a>
+            </div>
+          </div>
+          <svg viewBox="0 0 440 305" aria-hidden="true">
+            <rect width="440" height="305" rx="38" fill="#f6e8ca" />
+            <ellipse cx="221" cy="263" rx="145" ry="12" fill="#decda6" />
+            <g transform="rotate(32 304 120)">
+              <rect x="264" y="12" width="83" height="207" rx="42" fill="#ed9a3e" />
+              <path d="M267 67l41 -19M267 105l49 -23M267 143l49 -23" stroke="#ffcf7a" stroke-width="12" />
+            </g>
+            <path fill="#4b803e" d="M206 180Q46 177 69 87Q106 78 135 110Q103 3 181 31Q220 48 206 180" />
+            <path stroke="#b1d679" stroke-width="5" fill="none" d="M166 56L199 168L93 107" />
+            <circle cx="147" cy="148" r="59" fill="#ed5939" />
+            <path fill="#164833" d="M147 105l-32 -12 27 -1 8 -22 4 21 29 -6 -22 16 13 13z" />
+            <circle cx="253" cy="139" r="55" fill="#ffbf36" />
+            <path d="M249 91Q199 94 202 51Q254 53 249 91" fill="#28653b" />
+            <path fill="#164833" d="M53 150H387Q354 264 220 264T53 150" />
+            <path stroke="#c8e897" stroke-width="6" fill="none" d="M64 175H376M85 205H355" />
+            <path
+              fill="#ee6538"
+              d="M59 21l5 19 18 5 -18 5 -5 19 -5 -19 -19 -5 19 -5zM389 89l5 19 18 5 -18 5 -5 19 -5 -19 -19 -5 19 -5z"
+            />
+          </svg>
+        </section>
+        <section class="search-panel" aria-label="Search for food">
+          <div class="panel-title">
+            <h2>Where should we look?</h2>
+            <label
+              ><span class="radius">Radius</span>
+              <select id="radius">
+                <option value="5">5 mi</option>
+                <option value="25">25 mi</option>
+              </select></label
+            >
+          </div>
+          <form id="location-form">
+            <label for="location">U.S. street address or ZIP code</label>
+            <div class="location-row">
+              <input
+                id="location"
+                maxlength="100"
+                placeholder="Enter street address, city and state, or ZIP"
+                autocomplete="off"
+                required
+              /><button class="primary" type="submit">Find food nearby ↗</button
+              ><button id="locate" type="button" class="secondary">⌖ Use my location</button>
+            </div>
+          </form>
+          <div id="address-choices" aria-label="Matching addresses"></div>
+          <p id="status" role="status" aria-live="polite"></p>
+          <p class="micro">
+            Radius uses straight-line distance. ZIP searches start at an approximate ZIP center. Address lookup
+            uses the U.S. Census Geocoder; directory searches send coordinates or ZIP to Feed America. This app
+            does not save your search location.
+          </p>
+        </section>
+        <section class="directory" aria-label="Food directory">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">SEARCH THE NATIONAL DIRECTORY</p>
+              <h2>Food assistance nearby</h2>
+            </div>
+            <button class="secondary" id="saved" aria-pressed="false">♡ Saved places</button>
+          </div>
+          <div class="tools">
+            <div class="filters" aria-label="Food type">
+              <button data-type="All" class="selected" aria-pressed="true">All resources</button
+              ><button data-type="food_pantry" aria-pressed="false">Groceries</button
+              ><button data-type="soup_kitchen" aria-pressed="false">Hot meals</button
+              ><button data-type="mobile_pantry" aria-pressed="false">Mobile pantries</button
+              ><button data-type="community_fridge" aria-pressed="false">Community fridges</button
+              ><button data-type="food_bank" aria-pressed="false">Food banks</button>
+            </div>
+            <label class="keyword"
+              ><span class="sr-only">Search names, ZIP codes, or services</span
+              ><input id="keyword" type="search" placeholder="Search names or services…" /></label
+            ><label class="source-select"
+              >Record source
+              <select id="source-filter">
+                <option value="All">All record sources</option>
+              </select></label
+            >
+          </div>
+          <p id="count" role="status"></p>
+          <div id="results" class="results"></div>
+        </section>
+      </div>
+      <section id="catalog" hidden></section>
+      <section id="info" hidden></section>
+      <div id="sources" hidden>
+        <section class="about">
+          <span class="info-icon">i</span>
+          <div>
+            <h2>Know before you go</h2>
+            <p>
+              National search requests current directory records from
+              <a href="https://feedam.org" target="_blank" rel="noopener"
+                >Feed America (feedam.org, EIN 92-1761881)</a
+              >, an independent publisher distinct from Feeding America. Records include their original source
+              label and publisher-reported verification date. Many listings are not independently verified by us.
+              Call to confirm hours, eligibility, and availability.
+            </p>
+            <p>
+              Only food pantries, food banks, mobile pantries, soup kitchens, and community fridges are included.
+              SNAP retailers and health centers are excluded. Some food banks serve partner agencies rather than
+              individuals. The source can return a limited subset; displayed records are sorted by approximate
+              straight-line distance, not route length.
+            </p>
+            <p>
+              Data attribution: Feed America, feedam.org, EIN 92-1761881.
+              <a href="https://feedam.org/terms" target="_blank" rel="noopener">CC BY 4.0 / terms</a>. Saved
+              listings stay in this browser. Data is fetched when you search; inventory is not live. Address
+              coordinates are approximate, based on Census address ranges.
+            </p>
+          </div>
+        </section>
+        <section class="more" id="directories">
+          <div>
+            <p class="eyebrow">NEED ANOTHER OPTION?</p>
+            <h2>There’s more help out there.</h2>
+            <p>
+              Open another directory’s own search or speak to someone about local assistance. External directories
+              use their own filters and distances; their records are not imported here.
+            </p>
+          </div>
+          <div>
+            <a
+              class="primary"
+              href="https://www.feedingamerica.org/find-your-local-foodbank"
+              target="_blank"
+              rel="noopener"
+              >National food banks ↗</a
+            ><a class="secondary" href="https://www.findhelp.org/" target="_blank" rel="noopener"
+              >Findhelp · Search by ZIP ↗</a
+            ><a class="secondary" href="https://foodfinders.org/find-food/" target="_blank" rel="noopener"
+              >SoCal Food Finders ↗</a
+            ><a class="secondary" href="https://foodoasis.la/" target="_blank" rel="noopener">Food Oasis LA ↗</a
+            ><a
+              class="secondary"
+              href="https://www.lafoodbank.org/find-food/pantry-locator/"
+              target="_blank"
+              rel="noopener"
+              >LA Food Bank ↗</a
+            ><a class="secondary" href="tel:211">Call 211 ↗</a>
+          </div>
+        </section>
+      </div>
+      <p id="notice" role="status"></p>
+    </main>
+    <footer>
+      <strong>Around Thee Table</strong
+      ><a href="https://github.com/salonestudiosllc/Free-food-finder" target="_blank" rel="noreferrer">GitHub ↗</a
+      ><button class="secondary" id="print" data-es="Imprimir / Guardar PDF">Print / Save PDF</button>
+    </footer>
+    <script type="module">const allowedTypes = new Set([
+  "food_pantry",
+  "food_bank",
+  "mobile_pantry",
+  "soup_kitchen",
+  "community_fridge",
+]);
+const categories = {
+  food_pantry: "Groceries",
+  food_bank: "Food banks",
+  mobile_pantry: "Mobile pantry",
+  soup_kitchen: "Hot meals",
+  community_fridge: "Community fridge",
+};
+function miles(a, b) {
+  const r = Math.PI / 180,
+    q =
+      Math.sin(((b[0] - a[0]) * r) / 2) ** 2 +
+      Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(((b[1] - a[1]) * r) / 2) ** 2;
+  return 3958.7613 * 2 * Math.atan2(Math.sqrt(q), Math.sqrt(1 - q));
+}
+function normalize(data, center, radius = 5) {
+  if (!Array.isArray(data.resources)) throw Error("The directory returned an unexpected response.");
+  const seen = new Set();
+  return data.resources
+    .filter(
+      (r) =>
+        allowedTypes.has(r.resource_type) &&
+        r.lat != null &&
+        r.lng != null &&
+        Number.isFinite(Number(r.lat)) &&
+        Number.isFinite(Number(r.lng)) &&
+        Math.abs(Number(r.lat)) <= 90 &&
+        Math.abs(Number(r.lng)) <= 180,
+    )
+    .map((r) => {
+      const key = [
+        String(r.name)
+          .toLowerCase()
+          .replace(/[^a-z0-9]/g, ""),
+        String(r.address)
+          .toLowerCase()
+          .replace(/avenue/g, "ave")
+          .replace(/street/g, "st")
+          .replace(/[^a-z0-9]/g, ""),
+        r.resource_type,
+      ].join("|");
+      return { ...r, id: String(r.id), distance: miles(center, [Number(r.lat), Number(r.lng)]), key };
+    })
+    .filter((r) => {
+      if (r.distance > (radius === 25 ? 25 : 5) || seen.has(r.key)) return false;
+      seen.add(r.key);
+      return true;
+    })
+    .sort((a, b) => a.distance - b.distance);
+}
+function filtered(rows, query, type, source) {
+  const q = query.trim().toLowerCase();
+  return rows.filter(
+    (r) =>
+      (type === "All" || r.resource_type === type) &&
+      (source === "All" || r.data_source === source) &&
+      [r.name, r.address, r.city, r.state, r.zip, r.requirements_text].join(" ").toLowerCase().includes(q),
+  );
+}
+function safeURL(value) {
+  try {
+    const u = new URL(value);
+    return ["https:", "http:"].includes(u.protocol) ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+function hours(row) {
+  if (row.hours_status === "unknown") return "Hours not confirmed. Call before traveling.";
+  try {
+    const h = typeof row.hours_json === "string" ? JSON.parse(row.hours_json) : row.hours_json;
+    if (h && typeof h === "object") {
+      return (
+        Object.entries(h)
+          .filter(([k, v]) => typeof v === "string")
+          .map(([k, v]) => k + ": " + v)
+          .join(" · ") || "Call to confirm hours."
+      );
+    }
+  } catch {}
+  return "Call to confirm hours.";
+}
+
+const translations = {
+  "For CSULB students. See Food Pantry and Beach Bites.": [
+    "CSULB 学生可查看食品站和 Beach Bites。",
+    "Para sa mag-aaral ng CSULB. Tingnan ang Food Pantry at Beach Bites.",
+    "Sinh viên CSULB xem Food Pantry và Beach Bites.",
+  ],
+  "Students and community members. Order via Pantry Soft and schedule pickup.": [
+    "学生和社区居民可在 Pantry Soft 下单并预约领取。",
+    "Para sa estudyante at komunidad. Umorder sa Pantry Soft at pumili ng oras ng pagkuha.",
+    "Sinh viên và cộng đồng đặt hàng qua Pantry Soft rồi hẹn nhận.",
+  ],
+  "Enrolled Fullerton College and NOCE students. Bring a valid Fullerton College ID and a reusable bag.": [
+    "Fullerton College 和 NOCE 在读学生请带有效的 Fullerton College 学生证和购物袋。",
+    "Para sa naka-enroll sa Fullerton College at NOCE. Dalhin ang valid na Fullerton College ID at bag.",
+    "Sinh viên Fullerton College và NOCE mang thẻ Fullerton College hợp lệ và túi dùng lại.",
+  ],
+  "Currently enrolled students. Bring a valid PCC student ID.": [
+    "在读学生请带有效的 PCC 学生证。",
+    "Dalhin ang valid na PCC ID kung naka-enroll.",
+    "Sinh viên đang học mang thẻ PCC hợp lệ.",
+  ],
+  "UCI students in need. Have your UCINetID ready.": [
+    "有需要的 UCI 学生请准备 UCINetID。",
+    "Para sa nangangailangang estudyante ng UCI. Ihanda ang UCINetID.",
+    "Sinh viên UCI cần hỗ trợ chuẩn bị UCINetID.",
+  ],
+  "UCR students. Bring your R’Card and check appointment rules.": [
+    "UCR 学生请带 R’Card 并查看预约要求。",
+    "Dalhin ang R’Card at tingnan ang patakaran sa appointment para sa UCR.",
+    "Sinh viên UCR mang R’Card và xem quy định đặt hẹn.",
+  ],
+  "Registered UC San Diego students, including international students.": [
+    "加州大学圣地亚哥分校注册学生，包括国际学生。",
+    "Para sa mga naka-enroll sa UC San Diego, kabilang ang mga dayuhang estudyante.",
+    "Sinh viên đã đăng ký tại UC San Diego, gồm cả du học sinh.",
+  ],
+  "Students experiencing food insecurity. Follow the instructions for your campus.": [
+    "食物不足的学生请按所在校区的步骤申请。",
+    "Kung kulang ang pagkain, sundin ang mga hakbang para sa iyong campus.",
+    "Sinh viên thiếu thực phẩm làm theo hướng dẫn của cơ sở mình.",
+  ],
+  "UBC students need a valid student ID and annual intake form. Check affiliate rules.": [
+    "UBC 学生需有效学生证及年度登记表。附属院校请查看规定。",
+    "Kailangan ng valid na UBC ID at taunang form. Tingnan ang patakaran para sa kaanib na paaralan.",
+    "Cần thẻ UBC hợp lệ và mẫu đăng ký hằng năm. Xem quy định cho trường liên kết.",
+  ],
+  "Independent charity serving students, staff, faculty and recent graduates. Check registration.": [
+    "独立慈善机构，服务学生、教职工和近期毕业生。请查看登记要求。",
+    "Para sa estudyante, kawani, guro at bagong graduate. Tingnan ang pagpaparehistro sa organisasyon.",
+    "Tổ chức độc lập hỗ trợ sinh viên, nhân viên, giảng viên và người mới tốt nghiệp. Xem thủ tục đăng ký.",
+  ],
+  "Sydney students in need. Check campus instructions and register ahead for ticketed visits.": [
+    "有需要的悉尼大学学生请查看校区要求，需要票时提前登记。",
+    "Para sa nangangailangang estudyante ng Sydney. Tingnan ang patakaran sa campus at magparehistro kung kailangan ng tiket.",
+    "Sinh viên Sydney cần hỗ trợ xem hướng dẫn từng cơ sở và đăng ký trước nếu cần vé.",
+  ],
+  "See free frozen meals at Union Mart and student meal events. Some programs require registration.": [
+    "查看 Union Mart 免费冷冻餐及学生餐会。部分活动需登记。",
+    "Tingnan ang libreng frozen meals sa Union Mart. May mga aktibidad na kailangang iparehistro.",
+    "Xem suất ăn đông lạnh miễn phí ở Union Mart và sự kiện sinh viên. Một số cần đăng ký.",
+  ],
+  "UNLP students facing financial hardship. Check how to apply for free dining hall meals.": [
+    "经济困难的 UNLP 学生可查看免费食堂餐申请办法。",
+    "Para sa estudyante ng UNLP na kapos sa pera. Tingnan kung paano humiling ng libreng pagkain.",
+    "Sinh viên UNLP khó khăn tài chính xem cách xin suất ăn miễn phí tại căng tin.",
+  ],
+  "Student food baskets and other free support. Check registration for each distribution.": [
+    "学生食品篮及其他免费援助。请查看每次发放的登记要求。",
+    "Libreng pakete ng pagkain para sa estudyante. Tingnan ang pagpaparehistro sa bawat pamamahagi.",
+    "Giỏ thực phẩm và hỗ trợ miễn phí cho sinh viên. Xem thủ tục từng đợt.",
+  ],
+  "Program overview for UJ students in need. Ask about Food Trolley registration and collection.": [
+    "有需要的 UJ 学生可查看项目介绍，咨询 Food Trolley 登记和领取。",
+    "Pangkalahatang impormasyon para sa nangangailangang estudyante ng UJ. Itanong ang pagpaparehistro at pagkuha sa Food Trolley.",
+    "Thông tin cho sinh viên UJ cần hỗ trợ. Hỏi cách đăng ký và nhận qua Food Trolley.",
+  ],
+  "Program overview in Malay. UTM students can ask Student Affairs about access at helpdesk.hep@utm.my.": [
+    "马来语项目介绍。UTM 学生请向学生事务处咨询 helpdesk.hep@utm.my。",
+    "Paliwanag sa Malay. Magtanong sa Student Affairs ng UTM sa helpdesk.hep@utm.my.",
+    "Thông tin bằng tiếng Mã Lai. Sinh viên UTM hỏi phòng công tác sinh viên qua helpdesk.hep@utm.my.",
+  ],
+  "School type": ["学校类型", "Uri ng paaralan", "Loại trường"],
+  "Community college": ["社区学院", "Kolehiyong pangkomunidad", "Cao đẳng cộng đồng"],
+  University: ["大学", "Unibersidad", "Đại học"],
+  "Student benefits": ["学生福利", "Benepisyo ng estudyante", "Trợ cấp sinh viên"],
+  "Food support": ["食物援助", "Tulong sa pagkain", "Hỗ trợ thực phẩm"],
+  France: ["法国", "Pransiya", "Pháp"],
+  "South Africa": ["南非", "Timog Aprika", "Nam Phi"],
+  Australia: ["澳大利亚", "Australya", "Úc"],
+  Argentina: ["阿根廷", "Argentina", "Argentina"],
+  Malaysia: ["马来西亚", "Malaysia", "Malaysia"],
+  Radius: ["半径", "Saklaw", "Bán kính"],
+  "Source not supplied": ["来源未知", "Walang nakasaad na pinagmulan", "Không rõ nguồn"],
+  "All record sources": ["所有来源", "Lahat ng pinagmulan", "Mọi nguồn"],
+  "Enter an address or ZIP code, or use your location to begin.": [
+    "输入地址、邮编或使用定位。",
+    "Ilagay ang address o ZIP, o gamitin ang lokasyon.",
+    "Nhập địa chỉ, mã ZIP hoặc dùng vị trí.",
+  ],
+  "Search unavailable": ["无法搜索", "Hindi makapaghanap", "Không thể tìm"],
+  "Saved places": ["已保存地点", "Mga naka-save na lugar", "Nơi đã lưu"],
+  "Within 5 miles": ["五英里内", "Sa loob ng 5 milya", "Trong 5 dặm"],
+  " · Limited results": [" · 结果有限", " · Limitadong resulta", " · Kết quả hạn chế"],
+  "Saved listing": ["已保存", "Naka-save", "Đã lưu"],
+  "Address not supplied; check listing": [
+    "地址未知，请查看详情",
+    "Tingnan ang tala para sa address",
+    "Xem hồ sơ để biết địa chỉ",
+  ],
+  "Eligibility and intake requirements not supplied. Contact the provider.": [
+    "资格未知，请联系机构。",
+    "Tanungin ang tagapagbigay tungkol sa mga kinakailangan.",
+    "Liên hệ nơi cung cấp để hỏi điều kiện.",
+  ],
+  "Food banks may supply other agencies rather than serve walk-ins. Call first.": [
+    "有些食物银行只向机构供货，请先致电。",
+    "May mga bangko ng pagkain na para lamang sa mga ahensya. Tumawag muna.",
+    "Một số ngân hàng thực phẩm chỉ cấp cho tổ chức. Hãy gọi trước.",
+  ],
+  "Directions ↗": ["路线 ↗", "Direksyon ↗", "Chỉ đường ↗"],
+  "Call provider": ["致电机构", "Tumawag", "Gọi nơi cung cấp"],
+  "Website ↗": ["网站 ↗", "Website ↗", "Trang web ↗"],
+  Unsave: ["取消保存", "Alisin", "Bỏ lưu"],
+  Save: ["保存", "I-save", "Lưu"],
+  "♥ Saved": ["♥ 已保存", "♥ Naka-save", "♥ Đã lưu"],
+  "♡ Save": ["♡ 保存", "♡ I-save", "♡ Lưu"],
+  "Record source:": ["记录来源：", "Pinagmulan:", "Nguồn:"],
+  "Directory status:": ["目录状态：", "Katayuan:", "Trạng thái:"],
+  "not supplied": ["未提供", "walang datos", "chưa cung cấp"],
+  "(publisher reported)": ["（由发布者报告）", "(ayon sa naglathala)", "(theo bên đăng)"],
+  "Record verification date:": ["核实日期：", "Petsa ng pagsusuri:", "Ngày xác minh:"],
+  "View directory record ↗": ["查看记录 ↗", "Tingnan ang tala ↗", "Xem hồ sơ ↗"],
+  "Always call ahead.": ["请先致电。", "Tumawag muna.", "Hãy gọi trước."],
+  "Searching the national directory…": [
+    "正在搜索全国目录…",
+    "Naghahanap sa direktoryo…",
+    "Đang tìm trong danh bạ…",
+  ],
+  "Find free food near you": [
+    "寻找附近的免费食物",
+    "Maghanap ng libreng pagkain sa malapit",
+    "Tìm thực phẩm miễn phí gần đây",
+  ],
+  "No matching listings to display.": ["没有匹配项。", "Walang tugma.", "Không có kết quả."],
+  "Please wait for the search to finish.": ["请稍候。", "Maghintay sandali.", "Vui lòng đợi."],
+  "Enter a U.S. street address with city and state, a five-digit ZIP code, or choose Use my location.": [
+    "请输入美国地址、五位邮编或使用定位。",
+    "Ilagay ang address sa US, limang digit na ZIP o gamitin ang lokasyon.",
+    "Nhập địa chỉ ở Mỹ, ZIP gồm 5 số hoặc dùng vị trí.",
+  ],
+  "Try clearing your filters or another ZIP code. No results does not mean no assistance exists nearby.": [
+    "请尝试其他筛选条件或邮编，附近仍可能有援助。",
+    "Subukan ang ibang ZIP o filter. Maaaring may tulong pa rin.",
+    "Thử mã ZIP hoặc bộ lọc khác. Vẫn có thể có hỗ trợ.",
+  ],
+  "Clear filters": ["清除筛选", "Alisin ang mga filter", "Xóa bộ lọc"],
+  "Call 211": ["拨打 211", "Tumawag sa 211", "Gọi 211"],
+  "Searching the national food directory…": ["正在搜索…", "Naghahanap…", "Đang tìm…"],
+  "Choose your matching address below the search box.": ["请选择地址。", "Piliin ang address.", "Chọn địa chỉ."],
+  "Search complete. Availability is not confirmed.": [
+    "已搜索所选范围内的记录。供应情况未确认。",
+    "Tapos na ang paghahanap sa napiling saklaw. Kumpirmahin ang suplay.",
+    "Đã tìm trong phạm vi đã chọn. Chưa xác nhận nguồn cung.",
+  ],
+  "Search unavailable. Try another ZIP or use Directory.": [
+    "搜索失败，尝试其他邮编或使用目录。",
+    "Subukan ang ibang ZIP o ang direktoryo.",
+    "Thử mã ZIP khác hoặc dùng danh bạ.",
+  ],
+  "Enter a five-digit ZIP code or a street address with city and state.": [
+    "请输入五位邮编或含城市和州的地址。",
+    "Ilagay ang limang digit na ZIP o address na may lungsod at estado.",
+    "Nhập ZIP gồm 5 số hoặc địa chỉ có thành phố và tiểu bang.",
+  ],
+  "Saved listings updated in this browser.": [
+    "已更新本机保存的地点。",
+    "Na-update ang mga lugar sa browser.",
+    "Đã cập nhật nơi đã lưu.",
+  ],
+  "Storage unavailable. Saved for this visit only.": [
+    "无法持久保存，仅本次有效。",
+    "Pansamantala lang ang pag-save.",
+    "Chỉ lưu trong phiên này.",
+  ],
+  "Location unavailable. Enter a ZIP instead.": [
+    "无法定位，请输入邮编。",
+    "Walang lokasyon. Gumamit ng ZIP.",
+    "Không có vị trí. Nhập ZIP.",
+  ],
+  "Waiting for location permission…": [
+    "正在等待定位许可…",
+    "Naghihintay ng pahintulot…",
+    "Đang đợi quyền truy cập vị trí…",
+  ],
+  "your location": ["您的位置", "lokasyon mo", "vị trí của bạn"],
+  "Location could not be accessed. Enter a ZIP instead.": [
+    "无法定位，请输入邮编。",
+    "Gumamit ng ZIP kung walang lokasyon.",
+    "Không truy cập được vị trí. Nhập ZIP.",
+  ],
+  "Storage unavailable. Changes last for this visit only.": [
+    "无法持久保存，仅本次有效。",
+    "Para lang sa pagbisitang ito ang mga pagbabago.",
+    "Thay đổi chỉ có hiệu lực trong phiên này.",
+  ],
+  All: ["全部", "Lahat", "Tất cả"],
+  "Save directory resources here. Choose a next step and a target date. Dates are personal reminders only.": [
+    "保存目录资源，选择下一步和日期。日期仅作个人提醒。",
+    "I-save ang mga serbisyo at pumili ng hakbang at petsa. Paalala lamang ito.",
+    "Lưu nguồn hỗ trợ, chọn bước tiếp theo và ngày để tự nhắc.",
+  ],
+  "Explore official links. Confirm eligibility and availability with each provider.": [
+    "浏览官方链接。请向机构确认资格和供应。",
+    "Tingnan ang opisyal na link. Kumpirmahin ang mga kondisyon at suplay.",
+    "Xem liên kết chính thức. Hỏi nơi cung cấp về điều kiện và nguồn hàng.",
+  ],
+  "Browse directory": ["浏览目录", "Tingnan ang direktoryo", "Xem danh bạ"],
+  "View saved nearby places": [
+    "查看已保存的附近地点",
+    "Mga naka-save na lugar sa malapit",
+    "Xem nơi gần đây đã lưu",
+  ],
+  "Describe what you need": ["描述您的需求", "Ilarawan ang kailangan mo", "Mô tả nhu cầu"],
+  "I need a college pantry": [
+    "我需要大学食品站",
+    "Kailangan ko ng pantry sa kolehiyo",
+    "Tôi cần kho thực phẩm sinh viên",
+  ],
+  Region: ["地区", "Rehiyon", "Khu vực"],
+  Category: ["类别", "Kategorya", "Loại"],
+  Reset: ["重置", "I-reset", "Đặt lại"],
+  Results: ["结果", "Mga resulta", "Kết quả"],
+  "Only matching keywords": ["仅匹配关键词", "Mga keyword lang na tugma", "Chỉ từ khóa khớp"],
+  "Name or keyword search": ["按名称或关键词搜索", "Hanapin sa pangalan o keyword", "Tìm theo tên hoặc từ khóa"],
+  "Check eligibility": ["查看资格", "Suriin ang mga kondisyon", "Kiểm tra điều kiện"],
+  "Contact provider": ["联系机构", "Makipag-ugnayan", "Liên hệ"],
+  "Visit or apply": ["前往或申请", "Pumunta o mag-apply", "Đến hoặc đăng ký"],
+  Completed: ["已完成", "Tapos na", "Đã xong"],
+  " for students": [" 学生版", " para sa mga estudyante", " cho sinh viên"],
+  Eligibility: ["资格", "Mga kondisyon", "Điều kiện"],
+  "Official link checked": ["已检查官方链接", "Sinuri ang opisyal na link", "Đã kiểm tra liên kết chính thức"],
+  "Next step": ["下一步", "Susunod na hakbang", "Bước tiếp theo"],
+  "Target date": ["计划日期", "Target na petsa", "Ngày dự kiến"],
+  "Official site": ["官方网站", "Opisyal na site", "Trang chính thức"],
+  "Remove from plan": ["从计划移除", "Alisin sa plano", "Xóa khỏi kế hoạch"],
+  "In my plan": ["已加入计划", "Nasa plano ko", "Trong kế hoạch"],
+  "+ Plan": ["+ 计划", "+ Plano", "+ Kế hoạch"],
+  "No matches. Clear filters or browse the": [
+    "无结果。清除筛选或浏览",
+    "Walang tugma. Alisin ang filter o tingnan ang",
+    "Không có kết quả. Xóa bộ lọc hoặc xem",
+  ],
+  directory: ["目录", "direktoryo", "danh bạ"],
+  "Record source ": ["来源", "Pinagmulan", "Nguồn"],
+  "Sources & Transparency": ["来源与透明度", "Mga sanggunian at paglilinaw", "Nguồn và minh bạch"],
+  "Directory and Students link to official pages reviewed on December 15, 2026. A link check confirms the page and topic only. Nearby records carry publisher labels. Neither availability nor eligibility is guaranteed. Additional links below are separate search tools.":
+    [
+      "目录与学生页的官方链接于2026年12月15日核对，仅确认页面及主题。附近记录由发布者提供，不保证资格或供应。",
+      "Sinuri ang mga opisyal na pahina at paksa noong Disyembre 15, 2026. Mula sa naglathala ang lokal na datos. Kumpirmahin ang suplay at mga kondisyon.",
+      "Ngày 15/12/2026 chỉ kiểm tra trang và chủ đề của liên kết chính thức. Dữ liệu địa phương do bên đăng cung cấp. Hãy xác nhận điều kiện và nguồn hàng.",
+    ],
+  "Reviewed links": ["已检查的链接", "Mga sinuring link", "Liên kết đã kiểm tra"],
+  "About This Project": ["关于本项目", "Tungkol sa proyekto", "Về dự án"],
+  "Offline demo · Nearby searches and external links require internet.": [
+    "离线演示 · 附近搜索及外部链接需要网络。",
+    "Offline na demo · Kailangan ng internet para sa lokal na paghahanap at mga link.",
+    "Bản ngoại tuyến · Tìm gần đây và liên kết ngoài cần mạng.",
+  ],
+  "Enrolled LBCC students. Check both campus locations and hours.": [
+    "LBCC 在读学生。请查看两个校区的地点和时间。",
+    "Para sa naka-enroll sa LBCC. Tingnan ang oras at lokasyon sa dalawang campus.",
+    "Sinh viên đang học tại LBCC. Xem địa điểm và giờ ở cả hai cơ sở.",
+  ],
+  "UCLA students. Check campus access rules.": [
+    "UCLA 学生，请查看校内使用规则。",
+    "Para sa estudyante ng UCLA. Suriin ang mga patakaran.",
+    "Sinh viên UCLA. Xem quy định của trường.",
+  ],
+  "For UC Berkeley students. Review registration before visiting.": [
+    "UC Berkeley 学生，请先查看登记要求。",
+    "Para sa estudyante ng UC Berkeley. Suriin muna ang pagpaparehistro.",
+    "Sinh viên UC Berkeley. Xem thủ tục đăng ký trước.",
+  ],
+  "Students enrolled at least half time generally need a student exemption and must meet other SNAP rules.": [
+    "至少半时就读的学生通常需符合学生豁免及其他 SNAP 条件。",
+    "Karaniwang kailangan ng exemption at iba pang kondisyon ng SNAP kapag kalahati o higit ang kargang pag-aaral.",
+    "Sinh viên học ít nhất nửa thời gian thường cần diện miễn trừ và đáp ứng các điều kiện SNAP khác.",
+  ],
+  "Review household income rules and apply through your state.": [
+    "查看家庭收入要求，向所在州申请。",
+    "Tingnan ang tuntunin sa kita ng pamilya at mag-apply sa estado.",
+    "Xem điều kiện thu nhập hộ và đăng ký qua tiểu bang.",
+  ],
+  "Pregnancy, postpartum, infants and children under five. Ask about income and nutrition criteria.": [
+    "孕期、产后、婴儿及五岁以下儿童。请咨询收入和营养要求。",
+    "Para sa buntis, bagong panganak, sanggol at batang wala pang lima. Itanong ang mga kondisyon sa kita at nutrisyon.",
+    "Thai kỳ, sau sinh, trẻ sơ sinh và dưới 5 tuổi. Hỏi điều kiện thu nhập và dinh dưỡng.",
+  ],
+  "Seasonal meal sites for children. Confirm dates and participation locally.": [
+    "儿童季节性供餐。请确认日期及参加条件。",
+    "Pana-panahong pagkain para sa bata. Kumpirmahin ang petsa at mga kondisyon.",
+    "Bữa ăn theo mùa cho trẻ. Xác nhận ngày và điều kiện.",
+  ],
+  "Locate a partner pantry. Ask the site about intake.": [
+    "查找合作食品站并咨询领取要求。",
+    "Maghanap ng pantry at itanong ang mga kondisyon.",
+    "Tìm kho thực phẩm đối tác và hỏi thủ tục.",
+  ],
+  "Find your regional food bank and ask about distributions.": [
+    "查找地区食物银行并咨询发放安排。",
+    "Hanapin ang bangko ng pagkain at itanong ang pamamahagi.",
+    "Tìm ngân hàng thực phẩm trong vùng và hỏi lịch phát.",
+  ],
+  "Search by community. Confirm local requirements.": [
+    "按社区查找并确认当地要求。",
+    "Maghanap sa komunidad at alamin ang mga kondisyon.",
+    "Tìm theo cộng đồng và hỏi điều kiện địa phương.",
+  ],
+  "Locate a food bank and check referral or voucher requirements.": [
+    "查找食物银行，确认是否需要转介或凭券。",
+    "Alamin kung kailangan ng referral o voucher sa bangko ng pagkain.",
+    "Tìm ngân hàng thực phẩm và hỏi về giấy giới thiệu hoặc phiếu.",
+  ],
+  "Explore member organizations by region. Direct service varies.": [
+    "按地区查看成员机构。直接服务各异。",
+    "Tingnan ang mga kasapi sa rehiyon. Iba-iba ang serbisyo.",
+    "Xem tổ chức thành viên theo vùng. Dịch vụ trực tiếp khác nhau.",
+  ],
+  "The problem": ["问题", "Suliranin", "Vấn đề"],
+  "A student between classes may have only a few minutes to find groceries. Separate websites, unclear requirements and changing hours make that trip harder to plan.":
+    [
+      "学生课间时间有限，分散的网站和变动的时间让寻找食物更难。",
+      "Maikli ang oras sa pagitan ng klase. Mahirap maghanap sa iba-ibang site at pabagong iskedyul.",
+      "Sinh viên ít thời gian giữa các lớp. Trang rời rạc và lịch thay đổi khiến việc tìm thức ăn khó hơn.",
+    ],
+  "Who it serves": ["服务对象", "Para kanino", "Đối tượng"],
+  "Students, households and people helping a neighbor can look up nearby U.S. services or explore selected national and international organizations.":
+    [
+      "学生、家庭及帮助邻居的人。",
+      "Para sa mga estudyante, pamilya at kapitbahay.",
+      "Sinh viên, hộ gia đình và người giúp hàng xóm.",
+    ],
+  "How it helps": ["解决方案", "Solusyon", "Giải pháp"],
+  "Start with a ZIP code or campus, compare eligibility guidance, then save and print a plan before leaving home.":
+    [
+      "按邮编或学校查找、比较要求、保存并打印计划。",
+      "Maghanap sa ZIP o campus, ihambing ang kondisyon at i-print ang plano.",
+      "Tìm theo ZIP hoặc trường, so sánh điều kiện, lưu và in kế hoạch.",
+    ],
+  Technology: ["技术", "Teknolohiya", "Công nghệ"],
+  "HTML, CSS and JavaScript run in the browser. A Node.js server routes location searches to Census and Feed America. Browser storage keeps your selections on this device.":
+    [
+      "浏览器使用 HTML、CSS、JavaScript 和本地存储。Node.js 转发查询至 Census 和 Feed America。",
+      "HTML, CSS, JavaScript at lokal na imbakan sa browser. Node.js ang nagdadala ng tanong sa Census at Feed America.",
+      "HTML, CSS, JavaScript và bộ nhớ trình duyệt. Node.js chuyển truy vấn tới Census và Feed America.",
+    ],
+  "AI in development": ["开发中的人工智能", "AI sa pagbuo", "AI trong phát triển"],
+  "A generative AI coding assistant helped adapt the existing interface, draft translations, review source pages and write regression tests for this course release.":
+    [
+      "生成式人工智能协助改进界面、草拟翻译、核对来源并编写测试。",
+      "Tumulong ang generative AI sa disenyo, salin, pagtingin sa sanggunian at pagsulat ng pagsusuri.",
+      "AI tạo sinh hỗ trợ giao diện, bản dịch, xem nguồn và viết kiểm thử.",
+    ],
+  "Responsible search": ["负责任的搜索", "Responsableng paghahanap", "Tìm kiếm có trách nhiệm"],
+  "Try “I need a college pantry” in Directory. Fixed rules extract college and pantry, then intersect those tags on existing records. Unrecognized words may be ignored. No model generates listings or decides eligibility.":
+    [
+      "固定规则匹配现有记录的关键词，可能忽略其他词。模型不会生成记录或判定资格。",
+      "Itinutugma ang keyword sa tala gamit ang mga tuntunin. Maaaring malaktawan ang ibang salita. Walang modelong gumagawa ng tala o nagpapasya sa pagiging karapat-dapat.",
+      "Quy tắc cố định khớp từ khóa với hồ sơ có sẵn và có thể bỏ qua từ khác. Mô hình không tạo hồ sơ hay quyết định điều kiện.",
+    ],
+  Privacy: ["隐私", "Pagkapribado", "Quyền riêng tư"],
+  "Location is optional. ZIP, address or coordinates travel through the server for nearby searches. Directory keywords stay local. Clear site data on shared devices to erase saved listings and dates. External links have their own privacy policies.":
+    [
+      "定位可选。附近查询通过服务器，目录关键词保留在本机。共享设备上请清除网站数据。外部网站有各自政策。",
+      "Opsyonal ang lokasyon. Sa server dumadaan ang lokal na paghahanap. Sa browser lang ang keyword. Burahin ang datos sa pinagsasaluhang device. May sariling patakaran ang ibang site.",
+      "Vị trí là tùy chọn. Tìm gần đây qua máy chủ. Từ khóa danh bạ ở trên máy. Xóa dữ liệu trên máy dùng chung. Trang ngoài có chính sách riêng.",
+    ],
+  "Limits and next steps": ["局限及未来计划", "Limitasyon at susunod na plano", "Giới hạn và kế hoạch"],
+  "Coverage is incomplete. Listings cannot confirm inventory or admission. Future work includes provider review, broader campus coverage, native-speaker review and testing with screen reader users.":
+    [
+      "覆盖有限，无法确认库存或准入。计划扩大校园覆盖，邀请机构、母语人士和读屏用户评审。",
+      "Hindi kumpleto ang saklaw o kumpirmado ang suplay. Plano ang dagdag na campus at pagsusuri ng mga tagapagbigay, tagasalin at gumagamit ng screen reader.",
+      "Phạm vi hạn chế, chưa xác nhận nguồn hàng. Dự kiến thêm trường và đánh giá với nhà cung cấp, người bản ngữ và người dùng trình đọc màn hình.",
+    ],
+  "Find food": ["寻找食物", "Maghanap", "Tìm thức ăn"],
+  Directory: ["目录", "Direktoryo", "Danh bạ"],
+  Students: ["学生", "Estudyante", "Sinh viên"],
+  "My plan": ["我的计划", "Plano ko", "Kế hoạch"],
+  Sources: ["来源", "Sanggunian", "Nguồn"],
+  About: ["关于", "Tungkol", "Giới thiệu"],
+  "College Student Food Assistance": [
+    "大学生食物援助",
+    "Tulong sa pagkain para sa mga estudyante",
+    "Hỗ trợ thực phẩm sinh viên",
+  ],
+  "National & International Resource Directory": [
+    "国内及国际资源目录",
+    "Pambansa at pandaigdigang direktoryo",
+    "Danh bạ trong nước và quốc tế",
+  ],
+  "My food assistance plan": ["我的食物援助计划", "Plano ko sa tulong sa pagkain", "Kế hoạch hỗ trợ thực phẩm"],
+  Pantries: ["食品站", "Mga pantry", "Kho thực phẩm"],
+  "Food banks": ["食物银行", "Mga bangko ng pagkain", "Ngân hàng thực phẩm"],
+  Nutrition: ["营养", "Nutrisyon", "Dinh dưỡng"],
+  Benefits: ["福利", "Benepisyo", "Trợ cấp"],
+  Meals: ["餐食", "Mga pagkain", "Bữa ăn"],
+  USA: ["美国", "US", "Mỹ"],
+  UK: ["英国", "UK", "Anh"],
+  Canada: ["加拿大", "Canada", "Canada"],
+  Global: ["全球", "Pandaigdig", "Toàn cầu"],
+  college: ["大学", "kolehiyo", "sinh viên"],
+  international: ["国际", "pandaigdig", "quốc tế"],
+  families: ["家庭", "pamilya", "gia đình"],
+  "FOOD ASSISTANCE · USA": ["美国食物援助", "TULONG SA PAGKAIN · US", "HỖ TRỢ THỰC PHẨM · MỸ"],
+  "Making free food as easy to find <em>as a restaurant.</em>": [
+    "寻找免费食物，<em>像找餐厅一样简单。</em>",
+    "Maghanap ng libreng pagkain <em>na kasindali ng paghahanap ng kainan.</em>",
+    "Tìm thực phẩm miễn phí <em>dễ như tìm nhà hàng.</em>",
+  ],
+  "Find groceries, hot meals and community fridges near you.": [
+    "寻找附近的食材、热餐及社区冰箱。",
+    "Maghanap ng pagkain, mainit na ulam at ref ng komunidad.",
+    "Tìm thực phẩm, bữa nóng và tủ lạnh cộng đồng gần bạn.",
+  ],
+  "College student help →": ["大学生援助 →", "Tulong sa estudyante →", "Hỗ trợ sinh viên →"],
+  "Print / Save PDF": ["打印 / 保存 PDF", "I-print / I-save ang PDF", "In / Lưu PDF"],
+  "Where should we look?": ["在哪里查找？", "Saan maghahanap?", "Tìm ở đâu?"],
+  "5-mile radius": ["五英里半径", "5 milya", "Bán kính 5 dặm"],
+  "U.S. street address or ZIP code": ["美国地址或邮编", "Address o ZIP sa US", "Địa chỉ hoặc mã ZIP ở Mỹ"],
+  "Find food nearby ↗": ["查找附近食物 ↗", "Maghanap sa malapit ↗", "Tìm gần đây ↗"],
+  "⌖ Use my location": ["⌖ 使用我的位置", "⌖ Gamitin ang lokasyon ko", "⌖ Dùng vị trí của tôi"],
+  "SEARCH THE NATIONAL DIRECTORY": ["全国目录", "PAMBANSANG DIREKTORYO", "DANH BẠ TOÀN QUỐC"],
+  "Food assistance nearby": ["附近的食物援助", "Tulong sa malapit", "Hỗ trợ gần đây"],
+  "♡ Saved places": ["♡ 已保存地点", "♡ Mga lugar ko", "♡ Nơi đã lưu"],
+  "Search names, ZIP codes, or services": [
+    "按名称、邮编或服务搜索",
+    "Pangalan, ZIP o serbisyo",
+    "Tên, ZIP hoặc dịch vụ",
+  ],
+  "Enter street address, city and state, or ZIP": [
+    "输入街道、城市和州或邮编",
+    "Address, lungsod at estado, o ZIP",
+    "Đường, thành phố và bang hoặc ZIP",
+  ],
+  "Search names or services…": ["搜索名称或服务…", "Pangalan o serbisyo…", "Tên hoặc dịch vụ…"],
+  "All resources": ["所有资源", "Lahat ng serbisyo", "Mọi nguồn"],
+  Groceries: ["食材", "Mga bilihin", "Thực phẩm"],
+  "Hot meals": ["热餐", "Mainit na pagkain", "Bữa ăn nóng"],
+  "Mobile pantries": ["流动食品站", "Mga mobile pantry", "Kho di động"],
+  "Community fridges": ["社区冰箱", "Mga ref ng komunidad", "Tủ lạnh cộng đồng"],
+  "Mobile pantry": ["流动食品站", "Mobile pantry", "Kho di động"],
+  "Community fridge": ["社区冰箱", "Ref ng komunidad", "Tủ lạnh cộng đồng"],
+  "Hours not confirmed. Call before traveling.": [
+    "时间未确认，请先致电。",
+    "Tumawag muna para sa oras.",
+    "Gọi xác nhận giờ trước khi đi.",
+  ],
+  "Call to confirm hours.": ["致电确认时间。", "Tumawag para sa oras.", "Gọi xác nhận giờ."],
+  "Distance notice": [
+    "直线距离从大致位置算起。Census 处理地址，Feed America 接收邮编或坐标。本应用不保存搜索位置。",
+    "Tuwid na distansya mula sa tinatayang lokasyon. Census ang humahawak ng address. ZIP o lokasyon ang natatanggap ng Feed America. Hindi iniimbak ang lokasyon.",
+    "Khoảng cách thẳng từ vị trí gần đúng. Census xử lý địa chỉ. Feed America nhận ZIP hoặc tọa độ. Ứng dụng không lưu vị trí.",
+  ],
+  "Provider notice": [
+    "附近结果由 Feed America 提供，与 Feeding America 不同。仅显示范围内五种免费服务，可能不全。请先致电。原始资料可能是英文。",
+    "Feed America ang pinagmulan, iba sa Feeding America. Limang uri sa napiling saklaw, maaaring kulang. Tumawag muna. Maaaring Ingles ang datos.",
+    "Nguồn Feed America khác với Feeding America. Chỉ gồm năm loại miễn phí trong phạm vi đã chọn, có thể thiếu. Hãy gọi trước. Dữ liệu có thể bằng tiếng Anh.",
+  ],
+  "Other directories": ["其他独立目录", "Iba pang direktoryo", "Danh bạ khác"],
+};
+function translateText(value, language) {
+  if (typeof value !== "string" || language === "en") return value;
+  const key = value.startsWith("Radius uses") ? "Distance notice" : value.replace(/\s+/g, " ").trim();
+  const column = ["zh-Hans", "tl", "vi"].indexOf(language);
+  return (translations[value] || translations[key])?.[column] ?? value;
+}
+
+// Only include links reviewed on their publisher's site. No opening or stock claims.
+const records = [
+  [
+    "lbcc",
+    "LBCC Viking Vault",
+    "California",
+    "Pantries",
+    "www.lbcc.edu/post/viking-vault",
+    "Enrolled LBCC students. Check both campus locations and hours.",
+    "Estudiantes inscritos en LBCC. Consulta las sedes y los horarios.",
+    "college long beach city community",
+  ],
+  [
+    "ucla",
+    "UCLA CPO Food Closet",
+    "California",
+    "Pantries",
+    "basicneeds.ucla.edu/services/cpo-food-closet",
+    "UCLA students. Check campus access rules.",
+    "Estudiantes de UCLA. Consulta las reglas de acceso.",
+    "college los angeles",
+  ],
+  [
+    "berkeley",
+    "UC Berkeley Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.berkeley.edu/pantry",
+    "For UC Berkeley students. Review registration before visiting.",
+    "Para estudiantes de UC Berkeley. Consulta el registro antes de ir.",
+    "college",
+  ],
+  [
+    "csulb",
+    "CSULB · Laurén Chalmers ’83 Beach Pantry",
+    "California",
+    "Pantries",
+    "www.csulb.edu/student-affairs/basic-needs/food",
+    "For CSULB students. See Food Pantry and Beach Bites.",
+    "Para estudiantes de CSULB. Consulta Food Pantry y Beach Bites.",
+    "college long beach cal state csulb",
+  ],
+  [
+    "cerritos",
+    "Cerritos College · Franco’s Market",
+    "California",
+    "Pantries",
+    "www.cerritos.edu/support/falcons-nest/Francos_Market.htm",
+    "Students and community members. Order via Pantry Soft and schedule pickup.",
+    "Estudiantes y comunidad. Haz tu pedido en Pantry Soft y reserva la recogida.",
+    "college community norwalk cerritos",
+  ],
+  [
+    "fullerton",
+    "Fullerton College Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.fullcoll.edu/food-pantry/",
+    "Enrolled Fullerton College and NOCE students. Bring a valid Fullerton College ID and a reusable bag.",
+    "Estudiantes de Fullerton College y NOCE. Lleva identificación vigente de Fullerton College y una bolsa reutilizable.",
+    "college community noce fullerton",
+  ],
+  [
+    "pasadena",
+    "Pasadena City College · Lancer Pantry",
+    "California",
+    "Pantries",
+    "www.pasadena.edu/campus-life/lancer-pantry/",
+    "Currently enrolled students. Bring a valid PCC student ID.",
+    "Estudiantes inscritos. Lleva tu credencial vigente de PCC.",
+    "college community pcc pasadena",
+  ],
+  [
+    "uci",
+    "UC Irvine · FRESH Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.uci.edu/fresh-pantry/",
+    "UCI students in need. Have your UCINetID ready.",
+    "Estudiantes de UCI con necesidad. Ten a mano tu UCINetID.",
+    "college irvine uci",
+  ],
+  [
+    "ucr",
+    "UC Riverside · R’Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.ucr.edu/rpantry",
+    "UCR students. Bring your R’Card and check appointment rules.",
+    "Estudiantes de UCR. Lleva tu R’Card y consulta las citas.",
+    "college riverside ucr",
+  ],
+  [
+    "ucsd",
+    "UC San Diego · Triton Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.ucsd.edu/food-security/pantry/index.html",
+    "Registered UC San Diego students, including international students.",
+    "Estudiantes inscritos en UC San Diego, incluidos los internacionales.",
+    "college san diego triton ucsd",
+  ],
+  [
+    "algonquin",
+    "Algonquin College · Food Cupboard",
+    "Canada",
+    "Pantries",
+    "www.algonquinsa.com/services/food-cupboard/",
+    "Students experiencing food insecurity. Follow the instructions for your campus.",
+    "Estudiantes con inseguridad alimentaria. Sigue los pasos de tu campus.",
+    "college international community ottawa algonquin",
+  ],
+  [
+    "ubc",
+    "University of British Columbia · AMS Food Bank",
+    "Canada",
+    "Food banks",
+    "www.ams.ubc.ca/support-services/student-services/food-bank/",
+    "UBC students need a valid student ID and annual intake form. Check affiliate rules.",
+    "Se requiere credencial vigente de UBC y formulario anual. Consulta las reglas para centros afiliados.",
+    "college international vancouver ubc",
+  ],
+  [
+    "alberta",
+    "University of Alberta · Campus Food Bank",
+    "Canada",
+    "Food banks",
+    "campusfoodbank.com/",
+    "Independent charity serving students, staff, faculty and recent graduates. Check registration.",
+    "Entidad independiente para estudiantes, personal, docentes y recién graduados. Consulta el registro.",
+    "college international edmonton alberta",
+  ],
+  [
+    "sydney",
+    "University of Sydney Union · FoodHub",
+    "Australia",
+    "Pantries",
+    "usu.edu.au/foodhub/",
+    "Sydney students in need. Check campus instructions and register ahead for ticketed visits.",
+    "Estudiantes de Sydney con necesidad. Consulta tu sede y reserva si se requiere entrada.",
+    "college international foodhub sydney",
+  ],
+  [
+    "melbourne",
+    "University of Melbourne · Food relief",
+    "Australia",
+    "Meals",
+    "students.unimelb.edu.au/support-and-wellbeing/health-and-wellbeing/food-access-shared-meals",
+    "See free frozen meals at Union Mart and student meal events. Some programs require registration.",
+    "Consulta comidas congeladas gratuitas en Union Mart y eventos estudiantiles. Algunos requieren inscripción.",
+    "college international parkville melbourne",
+  ],
+  [
+    "unlp",
+    "Universidad Nacional de La Plata · Beca de Comedor",
+    "Argentina",
+    "Benefits",
+    "unlp.edu.ar/gestion/bienestar_universitario/estudiantes/beca-de-comedor-universitario-49355/",
+    "UNLP students facing financial hardship. Check how to apply for free dining hall meals.",
+    "Estudiantes de UNLP en situación de vulnerabilidad económica. Consulta cómo solicitar la beca de comedor gratuito.",
+    "college international plata beca unlp",
+  ],
+  [
+    "paris",
+    "Université Paris Cité · Aides alimentaires",
+    "France",
+    "Food support",
+    "u-paris.fr/des-aides-alimentaires-et-vestimentaires/",
+    "Student food baskets and other free support. Check registration for each distribution.",
+    "Cestas de alimentos y otras ayudas gratuitas para estudiantes. Consulta la inscripción para cada entrega.",
+    "college international recup paris",
+  ],
+  [
+    "uj",
+    "University of Johannesburg · Food Bank Project",
+    "South Africa",
+    "Food banks",
+    "www.uj.ac.za/about/impact/sdg-impact/sdg-2-zero-hunger/2-3-2-students-and-staff-hunger-interventions/",
+    "Program overview for UJ students in need. Ask about Food Trolley registration and collection.",
+    "Resumen para estudiantes de UJ con necesidad. Consulta el registro y la recogida en Food Trolley.",
+    "college international johannesburg uj",
+  ],
+  [
+    "utm",
+    "Universiti Teknologi Malaysia · Dapur Siswa MADANI",
+    "Malaysia",
+    "Food support",
+    "news.utm.my/2026/08/utm-perkukuh-tadbir-urus-dapur-siswa-madaniutm-pastikan-kebajikan-mahasiswa-terus-diperkasa/",
+    "Program overview in Malay. UTM students can ask Student Affairs about access at helpdesk.hep@utm.my.",
+    "Descripción en malayo. Estudiantes de UTM pueden consultar el acceso en helpdesk.hep@utm.my.",
+    "college international johor utm",
+  ],
+  [
+    "students",
+    "USDA · SNAP",
+    "USA",
+    "Benefits",
+    "www.fns.usda.gov/snap/students",
+    "Students enrolled at least half time generally need a student exemption and must meet other SNAP rules.",
+    "Quienes estudian al menos a medio tiempo generalmente necesitan una exención y cumplir otros requisitos de SNAP.",
+    "college calfresh",
+  ],
+  [
+    "snap",
+    "USDA · SNAP",
+    "USA",
+    "Benefits",
+    "www.fns.usda.gov/snap/recipient/eligibility",
+    "Review household income rules and apply through your state.",
+    "Consulta los límites de ingresos del hogar y solicita ayuda en tu estado.",
+    "calfresh",
+  ],
+  [
+    "wic",
+    "USDA · WIC",
+    "USA",
+    "Nutrition",
+    "www.fns.usda.gov/wic",
+    "Pregnancy, postpartum, infants and children under five. Ask about income and nutrition criteria.",
+    "Embarazo, posparto, bebés y menores de cinco años. Consulta los requisitos económicos y nutricionales.",
+    "families",
+  ],
+  [
+    "summer",
+    "USDA · Summer Meals",
+    "USA",
+    "Meals",
+    "www.fns.usda.gov/summer/sitefinder",
+    "Seasonal meal sites for children. Confirm dates and participation locally.",
+    "Comidas de temporada para menores. Confirma las fechas y condiciones locales.",
+    "families",
+  ],
+  [
+    "la",
+    "Los Angeles Regional Food Bank",
+    "California",
+    "Food banks",
+    "www.lafoodbank.org/find-food/pantry-locator/",
+    "Locate a partner pantry. Ask the site about intake.",
+    "Busca una despensa asociada. Consulta sus requisitos.",
+    "los angeles",
+  ],
+  [
+    "feeding",
+    "Feeding America",
+    "USA",
+    "Food banks",
+    "www.feedingamerica.org/find-your-local-foodbank",
+    "Find your regional food bank and ask about distributions.",
+    "Busca tu banco regional y pregunta por las entregas.",
+    "",
+  ],
+  [
+    "ca",
+    "Food Banks Canada",
+    "Canada",
+    "Food banks",
+    "foodbankscanada.ca/find-a-food-bank/",
+    "Search by community. Confirm local requirements.",
+    "Busca por comunidad. Confirma los requisitos locales.",
+    "international",
+  ],
+  [
+    "uk",
+    "Trussell",
+    "UK",
+    "Food banks",
+    "www.trussell.org.uk/emergency-food/find-a-foodbank",
+    "Locate a food bank and check referral or voucher requirements.",
+    "Busca un banco y consulta si necesitas un vale o una derivación.",
+    "international",
+  ],
+  [
+    "world",
+    "The Global FoodBanking Network",
+    "Global",
+    "Food banks",
+    "www.foodbanking.org/global-reach/",
+    "Explore member organizations by region. Direct service varies.",
+    "Consulta organizaciones por región. La atención directa varía.",
+    "international",
+  ],
+].map(([id, name, region, type, url, en, es, tags]) => ({
+  id,
+  name,
+  region,
+  type,
+  url: "https://" + url,
+  en,
+  es,
+  tags,
+  school:
+    id === "students"
+      ? "Student benefits"
+      : tags.includes("community")
+        ? "Community college"
+        : tags.includes("college")
+          ? "University"
+          : "",
+}));
+
+const words = {
+  community: "community comunitario comunitaria",
+  ...Object.fromEntries(records.filter((r) => r.school && r.id !== "students").map((r) => [r.id, r.id])),
+  Australia: "australia",
+  Argentina: "argentina",
+  France: "france francia",
+  Malaysia: "malaysia malasia",
+  "South Africa": "africa sudafrica",
+  college:
+    "college campus university student students estudiante estudiantes universidad universitario universitaria kolehiyo estudyante sinhvien",
+  Pantries: "pantry pantries groceries despensa despensas viveres khofood",
+  "Food banks": "bank banks banco bancos",
+  Benefits: "benefits beneficios",
+  families: "kids children child family families familia familias ninos",
+  Meals: "meal meals comidas comida",
+  Nutrition: "nutrition nutricion",
+  international: "international internacional",
+  Canada: "canada",
+  UK: "uk britain reino",
+  USA: "usa",
+  California: "california",
+  lbcc: "lbcc viking vault",
+  wic: "wic pregnancy embarazo",
+  snap: "snap calfresh",
+  ucla: "ucla",
+  berkeley: "berkeley",
+  summer: "summer verano",
+};
+const tokens = (value) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .match(/[a-z0-9]+/g) || [];
+function extract(query) {
+  const parts = tokens(
+    query
+      .replace(/大学|学生|sinh viên/gi, " college ")
+      .replace(/食品站|kho thực phẩm/gi, " pantry ")
+      .replace(/食物银行|ngân hàng thực phẩm|bangko ng pagkain/gi, " bank "),
+  );
+  const aliases = {
+    "long beach": "long beach",
+    "san diego": "ucsd",
+    "la plata": "unlp",
+    johannesburg: "uj",
+    irvine: "uci",
+    riverside: "ucr",
+    pcc: "pasadena",
+    foodhub: "sydney",
+    triton: "ucsd",
+    "franco s market": "cerritos",
+    "viking vault": "lbcc",
+    "lancer pantry": "pasadena",
+    "los angeles": "los angeles",
+  };
+  const phrases = Object.entries(aliases)
+    .filter(([phrase]) => (" " + parts.join(" ") + " ").includes(" " + phrase + " "))
+    .map(([, key]) => key);
+  if (parts.includes("university") && !parts.includes("college")) phrases.push("university");
+  return [
+    ...new Set([
+      ...phrases,
+      ...Object.keys(words).filter((key) => words[key].split(" ").some((w) => parts.includes(w))),
+    ]),
+  ];
+}
+function match(r, query, keys) {
+  const index = tokens([r.name, r.type, r.tags, r.region, r.school, r.id].join(" "));
+  if (query.trim() && !keys.length && !tokens(query).length) return false;
+  return keys.length
+    ? keys.every((k) => tokens(k).every((w) => index.includes(w)))
+    : index.join(" ").includes(tokens(query).join(" "));
+}
+
+
+
+
+const $ = (s) => document.querySelector(s),
+  esc = (s) =>
+    String(s ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+let language = readLanguage();
+function readLanguage() {
+  try {
+    return localStorage.getItem("att-language") || "en";
+  } catch {
+    return "en";
+  }
+}
+let spanish = language === "es";
+const t = (en, es) => (spanish ? es : translateText(en, language));
+let searchRadius = 5;
+let rows = [],
+  saved = [],
+  savedOnly = false,
+  type = "All",
+  label = "your selected location",
+  busy = false,
+  truncated = false,
+  loadError = "",
+  hasSearched = false;
+try {
+  const s = JSON.parse(localStorage.getItem("fff-national-saved") || "[]");
+  if (Array.isArray(s)) saved = s.filter((r) => r && typeof r.id === "string" && typeof r.name === "string");
+} catch {}
+const sourceName = (s) => String(s || t("Source not supplied", "Fuente desconocida")).replaceAll("_", " ");
+function sources() {
+  const select = $("#source-filter"),
+    value = select.value;
+  select.replaceChildren(new Option(t("All record sources", "Todas las fuentes"), "All"));
+  [...new Set((savedOnly ? saved : rows).map((r) => r.data_source || ""))]
+    .sort()
+    .forEach((s) => select.add(new Option(sourceName(s), s)));
+  select.value = [...select.options].some((o) => o.value === value) ? value : "All";
+}
+function render() {
+  const offline = document.body.hasAttribute("data-offline");
+  $(".directory").hidden = offline && !savedOnly && !saved.length;
+  const list = filtered(savedOnly ? saved : rows, $("#keyword").value, type, $("#source-filter").value);
+  $("#count").textContent =
+    !hasSearched && !savedOnly
+      ? t(
+          "Enter an address or ZIP code, or use your location to begin.",
+          "Ingresa una dirección o un código postal, o usa tu ubicación.",
+        )
+      : loadError && !savedOnly
+        ? t("Search unavailable", "Búsqueda no disponible")
+        : savedOnly
+          ? `${list.length} · ${t("Saved places", "Lugares guardados")}`
+          : `${list.length} · ${t("Radius", "Radio") + " " + searchRadius + " mi"} · ${label}${truncated ? t(" · Limited results", " · Resultados parciales") : ""}`;
+  $("#results").innerHTML = list.length
+    ? list
+        .map((r) => {
+          const address = [r.address, r.city, r.state, r.zip].filter(Boolean).join(", "),
+            phone = String(r.phone || "").replace(/[^+0-9]/g, ""),
+            web = safeURL(r.website),
+            isSaved = saved.some((s) => s.id === r.id);
+          return `<article class="card"><div class="card-top"><span class="tag">${esc(t(categories[r.resource_type], { food_pantry: "Alimentos", food_bank: "Bancos de alimentos", mobile_pantry: "Despensa móvil", soup_kitchen: "Comidas calientes", community_fridge: "Refrigerador comunitario" }[r.resource_type]))}</span><span class="distance">${savedOnly ? t("Saved listing", "Lugar guardado") : "≈ " + r.distance.toFixed(1) + " mi"}</span></div><h3>${esc(r.name)}</h3><p class="address">${esc(address || t("Address not supplied; check listing", "Dirección desconocida"))}</p><p class="hours">◷ ${esc(t(hours(r), hours(r).startsWith("Call") || hours(r).startsWith("Hours") ? "Llama para confirmar horarios." : hours(r)))}</p><p class="note">${esc(r.requirements_text || t("Eligibility and intake requirements not supplied. Contact the provider.", "Requisitos desconocidos. Consulta al proveedor."))}</p>${r.resource_type === "food_bank" ? `<p class="note">${t("Food banks may supply other agencies rather than serve walk-ins. Call first.", "Algunos bancos solo abastecen a otras organizaciones. Llama antes.")}</p>` : ""}<div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address || r.lat + "," + r.lng)}">${t("Directions ↗", "Cómo llegar ↗")}</a>${phone ? `<a class="secondary" href="tel:${esc(phone)}">${t("Call provider", "Llamar")}</a>` : ""}${web ? `<a class="secondary" href="${esc(web)}" target="_blank" rel="noopener">${t("Website ↗", "Sitio web ↗")}</a>` : ""}<button class="secondary" data-save="${esc(r.id)}" aria-label="${isSaved ? t("Unsave", "Quitar") : t("Save", "Guardar")} ${esc(r.name)}" aria-pressed="${isSaved}">${isSaved ? t("♥ Saved", "♥ Guardado") : t("♡ Save", "♡ Guardar")}</button></div><p class="source">${t("Record source:", "Fuente:")} ${esc(sourceName(r.data_source))}<br>${t("Directory status:", "Estado:")} ${esc(r.verification_status || t("not supplied", "sin datos"))} ${t("(publisher reported)", "(según el editor)")}<br>${t("Record verification date:", "Fecha de verificación:")} ${esc(r.last_verified_date || t("not supplied", "sin datos"))}<br><a href="https://feedam.org/resource/${encodeURIComponent(r.id)}" target="_blank" rel="noopener">${t("View directory record ↗", "Ver registro ↗")}</a> · ${t("Always call ahead.", "Llama antes de ir.")}</p></article>`;
+        })
+        .join("")
+    : `<div class="empty"><h3>${busy ? t("Searching the national directory…", "Buscando en el directorio…") : loadError && !savedOnly ? t("Search unavailable", "Búsqueda no disponible") : !hasSearched && !savedOnly ? t("Find free food near you", "Encuentra comida gratis cerca") : t("No matching listings to display.", "No hay resultados.")}</h3><p>${busy ? t("Please wait for the search to finish.", "Espera a que termine la búsqueda.") : loadError && !savedOnly ? esc(loadError) : !hasSearched && !savedOnly ? t("Enter a U.S. street address with city and state, a five-digit ZIP code, or choose Use my location.", "Ingresa tu dirección con ciudad y estado, un código postal o elige tu ubicación.") : t("Try clearing your filters or another ZIP code. No results does not mean no assistance exists nearby.", "Prueba otros filtros o código postal. Puede haber más ayuda.")}</p>${busy ? "" : `<button class="secondary" id="clear">${t("Clear filters", "Quitar filtros")}</button> <a href="tel:211">${t("Call 211", "Llamar al 211")}</a>`}</div>`;
+  $("#clear")?.addEventListener("click", () => {
+    type = "All";
+    savedOnly = false;
+    $("#keyword").value = "";
+    sources();
+    $("#source-filter").value = "All";
+    sync();
+    render();
+  });
+}
+function sync() {
+  document.querySelectorAll("[data-type]").forEach((b) => {
+    const active = b.dataset.type === type;
+    b.classList.toggle("selected", active);
+    b.setAttribute("aria-pressed", active);
+  });
+  $("#saved").setAttribute("aria-pressed", savedOnly);
+}
+async function search(params, nextLabel) {
+  if (busy) return;
+  busy = true;
+  searchRadius = Number($("#radius").value);
+  $("#radius").disabled = true;
+  $("#address-choices").replaceChildren();
+  hasSearched = true;
+  loadError = "";
+  savedOnly = false;
+  rows = [];
+  truncated = false;
+  sync();
+  sources();
+  $("#status").textContent = t("Searching the national food directory…", "Buscando ayuda…");
+  document.querySelectorAll("#location-form button").forEach((b) => (b.disabled = true));
+  $("#results").setAttribute("aria-busy", "true");
+  render();
+  try {
+    if (params.address) {
+      const response = await fetch("/api/geocode?q=" + encodeURIComponent(params.address), {
+        signal: AbortSignal.timeout(25000),
+        credentials: "omit",
+      });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || "Address lookup unavailable. Try a ZIP.");
+      if (!data.matches?.length)
+        throw Error("No matching street address found. Add city and state, or search a ZIP code.");
+      if (data.matches.length > 1) {
+        const box = $("#address-choices");
+        data.matches.forEach((m) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "secondary address-choice";
+          b.textContent = m.label;
+          b.onclick = () => search({ lat: m.lat, lng: m.lng }, m.label);
+          box.append(b);
+        });
+        $("#status").textContent = t(
+          "Choose your matching address below the search box.",
+          "Selecciona tu dirección.",
+        );
+        hasSearched = false;
+        return;
+      }
+      params = { lat: data.matches[0].lat, lng: data.matches[0].lng };
+      nextLabel = data.matches[0].label;
+    }
+    const url = new URL("/api/food", window.location.origin);
+    Object.entries({ ...params, mode: "free", radius: searchRadius, limit: 100 }).forEach(([k, v]) =>
+      url.searchParams.set(k, v),
+    );
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(25000),
+      credentials: "omit",
+    });
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || "The directory could not be reached. Try again shortly.");
+    if (data.success === false) throw Error(data.error || "Location was not found. Try a different ZIP.");
+    const c =
+      params.lat != null ? [Number(params.lat), Number(params.lng)] : [data.location?.lat, data.location?.lng];
+    if (c.some((x) => x == null || !Number.isFinite(Number(x))))
+      throw Error("ZIP location could not be found. Try another ZIP or use your location.");
+    label = nextLabel;
+    rows = normalize(data, c.map(Number), searchRadius);
+    truncated = Number(data.total_available) > data.resources.length;
+    sources();
+    $("#status").textContent =
+      `${t("Search complete. Availability is not confirmed.", "Búsqueda completada. Disponibilidad sin confirmar.")}`;
+  } catch (e) {
+    loadError =
+      language !== "en"
+        ? t(
+            "Search unavailable. Try another ZIP or use Directory.",
+            "Búsqueda no disponible. Prueba otro código postal o usa el directorio.",
+          )
+        : e.name === "TimeoutError"
+          ? "Search timed out. Try again, or use a directory below."
+          : e.message === "fetch failed"
+            ? "Search unavailable. Try another ZIP or use Directory."
+            : e.message;
+    $("#status").textContent = loadError;
+    $("#count").textContent = t("Search unavailable", "Búsqueda no disponible");
+  } finally {
+    busy = false;
+    $("#radius").disabled = false;
+    document.querySelectorAll("#location-form button").forEach((b) => (b.disabled = false));
+    $("#results").setAttribute("aria-busy", "false");
+    render();
+  }
+}
+$("#location-form").onsubmit = (e) => {
+  e.preventDefault();
+  if (busy || document.body.hasAttribute("data-offline")) return;
+  const value = $("#location").value.trim();
+  if (/^\d{5}$/.test(value)) {
+    search({ zip: value }, "ZIP " + value);
+    return;
+  }
+  if (value.length < 8 || /^\d+$/.test(value)) {
+    $("#status").textContent = t(
+      "Enter a five-digit ZIP code or a street address with city and state.",
+      "Ingresa cinco dígitos o una dirección con ciudad y estado.",
+    );
+    return;
+  }
+  search({ address: value }, value);
+};
+$("#keyword").oninput = render;
+$("#source-filter").onchange = render;
+document.querySelectorAll("[data-type]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      type = b.dataset.type;
+      sync();
+      render();
+    }),
+);
+$("#saved").onclick = () => {
+  savedOnly = !savedOnly;
+  sources();
+  sync();
+  render();
+};
+$("#results").onclick = (e) => {
+  const b = e.target.closest("[data-save]");
+  if (!b) return;
+  const id = b.dataset.save;
+  if (saved.some((r) => r.id === id)) saved = saved.filter((r) => r.id !== id);
+  else {
+    const row = rows.find((r) => r.id === id);
+    if (row) saved.push(row);
+  }
+  try {
+    localStorage.setItem("fff-national-saved", JSON.stringify(saved));
+    $("#status").textContent = t("Saved listings updated in this browser.", "Lugares guardados actualizados.");
+  } catch {
+    $("#status").textContent = t(
+      "Storage unavailable. Saved for this visit only.",
+      "Sin almacenamiento. Solo para esta sesión.",
+    );
+  }
+  sources();
+  render();
+};
+$("#locate").onclick = () => {
+  if (busy) return;
+  if (!navigator.geolocation) {
+    $("#status").textContent = t(
+      "Location unavailable. Enter a ZIP instead.",
+      "Ubicación no disponible. Ingresa un código postal.",
+    );
+    return;
+  }
+  document.querySelectorAll("#location-form button").forEach((b) => (b.disabled = true));
+  $("#status").textContent = t("Waiting for location permission…", "Esperando permiso de ubicación…");
+  navigator.geolocation.getCurrentPosition(
+    (p) => {
+      document.querySelectorAll("#location-form button").forEach((b) => (b.disabled = false));
+      search({ lat: p.coords.latitude, lng: p.coords.longitude }, t("your location", "tu ubicación"));
+    },
+    () => {
+      document.querySelectorAll("#location-form button").forEach((b) => (b.disabled = false));
+      $("#status").textContent = t(
+        "Location could not be accessed. Enter a ZIP instead.",
+        "Sin acceso a tu ubicación. Ingresa un código postal.",
+      );
+    },
+    { timeout: 12000, maximumAge: 60000 },
+  );
+};
+$("#print").onclick = () => window.print();
+$("#status").textContent = "Ready to search nationwide. Enter your address or ZIP code, or use your location.";
+render();
+
+const read = (key, fallback) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+};
+let timer;
+function write(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    $("#notice").textContent = t(
+      "Storage unavailable. Changes last for this visit only.",
+      "Sin almacenamiento. Cambios solo para esta sesión.",
+    );
+    clearTimeout(timer);
+    timer = setTimeout(() => ($("#notice").textContent = ""), 6000);
+  }
+}
+const plans = new Map();
+const stored = read("att-plans", {});
+for (const { id } of records) {
+  const item = stored[id];
+  if (item && typeof item === "object")
+    plans.set(id, {
+      added: !!item.added,
+      favorite: !!item.favorite,
+      date: String(item.date || ""),
+      step: Number(item.step) || 0,
+    });
+}
+const names = {
+  "School type": "Tipo de institución",
+  "Community college": "Colegio comunitario",
+  University: "Universidad",
+  "Student benefits": "Beneficios estudiantiles",
+  "Food support": "Ayuda alimentaria",
+  France: "Francia",
+  "South Africa": "Sudáfrica",
+  Malaysia: "Malasia",
+  Pantries: "Despensas",
+  Benefits: "Beneficios",
+  Nutrition: "Nutrición",
+  Meals: "Comidas",
+  "Food banks": "Bancos de alimentos",
+  USA: "EE. UU.",
+  Canada: "Canadá",
+  UK: "Reino Unido",
+  college: "estudiantes",
+  international: "internacional",
+  families: "familias",
+};
+const translate = (x) => t(x, names[x] || x);
+const pages = {
+  home: ["Find food", "Buscar"],
+  directory: ["Directory", "Directorio"],
+  college: ["Students", "Estudiantes"],
+  plan: ["My plan", "Mi plan"],
+  sources: ["Sources", "Fuentes"],
+  about: ["About", "Proyecto"],
+};
+const titles = {
+  college: ["College Student Food Assistance", "Ayuda alimentaria universitaria"],
+  directory: ["National & International Resource Directory", "Directorio nacional e internacional"],
+  plan: ["My food assistance plan", "Mi plan de ayuda alimentaria"],
+};
+function catalog(page) {
+  const base = records.filter((r) =>
+    page === "college" ? r.tags.includes("college") : page === "plan" ? plans.has(r.id) : true,
+  );
+  const select = (key, label) =>
+    `<label>${label}<select id="${key}"><option value="">${t("All", "Todas")}</option>${[...new Set(base.map((r) => r[key]))].map((v) => `<option value="${v}">${translate(v)}</option>`).join("")}</select></label>`;
+  $("#catalog").innerHTML =
+    `<h1>${t(...titles[page])}</h1><p>${page === "plan" ? t("Save directory resources here. Choose a next step and a target date. Dates are personal reminders only.", "Guarda recursos del directorio aquí. Elige un paso y una fecha personal. No se reservan citas.") : t("Explore official links. Confirm eligibility and availability with each provider.", "Explora enlaces oficiales. Confirma requisitos y disponibilidad con cada proveedor.")}</p>
+ ${page === "plan" ? `<a href="#directory">${t("Browse directory", "Ver directorio")}</a>  <a href="#home" id="localSaved">${t("View saved nearby places", "Ver lugares cercanos guardados")}</a>` : ""}
+ <div class="controls search-controls"><label>${t("Describe what you need", "Describe lo que necesitas")}<input type="search" id="ask" placeholder="${t("I need a college pantry", "Necesito una despensa universitaria")}"></label>${page === "college" ? select("school", translate("School type")) : ""}${select("region", t("Region", "Región"))}${select("type", t("Category", "Categoría"))}<button class="secondary" id="reset">${t("Reset", "Restablecer")}</button></div>
+ <p role="status" id="matches"></p><div class="results" id="cards"></div>`;
+  if ($("#localSaved") && document.body.hasAttribute("data-offline")) $("#localSaved").hidden = true;
+  if ($("#localSaved"))
+    $("#localSaved").onclick = () => {
+      savedOnly = true;
+      type = "All";
+      $("#keyword").value = "";
+      sources();
+      $("#source-filter").value = "All";
+      sync();
+      render();
+    };
+  function refresh() {
+    const q = $("#ask").value,
+      keys = extract(q);
+    const list = base.filter(
+      (r) =>
+        (page === "college" ? ["school", "region", "type"] : ["region", "type"]).every(
+          (k) => !$("#" + k).value || $("#" + k).value === r[k],
+        ) &&
+        match(r, q, keys) &&
+        (page !== "plan" || plans.has(r.id)),
+    );
+    $("#matches").textContent = [
+      t("Results", "Resultados") + " · " + list.length,
+      keys.length
+        ? t("Only matching keywords", "Solo palabras clave") + " · " + keys.map(translate).join(", ")
+        : t("Name or keyword search", "Búsqueda por nombre o palabra clave"),
+    ].join("   /   ");
+    $("#cards").innerHTML =
+      list
+        .map((r) => {
+          const p = plans.get(r.id);
+          const steps = [
+            t("Check eligibility", "Consultar requisitos"),
+            t("Contact provider", "Contactar al proveedor"),
+            t("Visit or apply", "Visitar o solicitar"),
+            t("Completed", "Completado"),
+          ];
+          return `<article class="card"><div class="card-top"><span class="tag">${translate(r.type)}</span>${translate(r.region)}</div><h3>${r.name}${r.id === "students" ? t(" for students", " para estudiantes") : ""}</h3>
+ <p><b>${t("Eligibility", "Requisitos")}</b> · ${t(r.en, r.es)}</p>
+ <p class="note">${t("Official link checked", "Enlace oficial revisado")} · 2026-12-15<br>${new URL(r.url).hostname}</p>
+ ${page === "plan" ? `<div class="controls"><label>${t("Next step", "Siguiente paso")}<select data-field="step">${steps.map((s, i) => `<option value="${i}" ${i === p.step ? "selected" : ""}>${s}</option>`).join("")}</select></label><label>${t("Target date", "Fecha prevista")}<input data-field="date" type="date" value="${esc(p.date)}"></label></div><p class="printed">${steps[p.step] || ""} · ${esc(p.date)}</p>` : ""}
+ <div class="actions"><a class="primary" target="_blank" rel="noreferrer" href="${r.url}">${t("Official site", "Sitio oficial")} ↗</a>
+ <button class="secondary" aria-pressed="${!!p?.favorite}" data-action="fav">${p?.favorite ? t("♥ Saved", "♥ Guardado") : t("♡ Save", "♡ Guardar")}</button>
+ ${page === "plan" ? `<button class="secondary" data-action="remove">${t("Remove from plan", "Quitar del plan")}</button>` : p ? `<a href="#plan">${t("In my plan", "En mi plan")}</a>` : `<button class="secondary" data-action="add">${t("+ Plan", "+ Plan")}</button>`}</div></article>`;
+        })
+        .join("") ||
+      `<p>${t("No matches. Clear filters or browse the", "Sin resultados. Restablece los filtros o visita el")} <a href="#directory">${t("directory", "directorio")}</a>.</p>`;
+    for (const [i, card] of [...$("#cards").children].entries()) {
+      const r = list[i];
+      if (!r) continue;
+      const p = plans.get(r.id) || { step: 0, date: "", favorite: false };
+      function update(remove = false) {
+        if (remove) plans.delete(r.id);
+        else plans.set(r.id, p);
+        write("att-plans", Object.fromEntries(plans));
+      }
+      card.onchange = (e) => {
+        const field = e.target.dataset.field;
+        if (!field) return;
+        p[field] = field === "step" ? Number(e.target.value) : e.target.value;
+        p.added = true;
+        update();
+        refresh();
+        $("#cards")
+          .children[i]?.querySelector('[data-field="' + field + '"]')
+          ?.focus();
+      };
+      card.onclick = (e) => {
+        const action = e.target.dataset.action;
+        if (!action) return;
+        if (action === "fav") p.favorite = !p.favorite;
+        if (action === "add") p.added = true;
+        update(action === "remove" || (action === "fav" && !p.favorite && !p.date && !p.step && !p.added));
+
+        refresh();
+        $("#cards")
+          .children[i]?.querySelector('[data-action="' + action + '"]')
+          ?.focus();
+      };
+    }
+  }
+  $("#catalog .controls").oninput = refresh;
+  $("#reset").onclick = () => catalog(page);
+  refresh();
+}
+const about = [
+  [
+    "The problem",
+    "El problema",
+    "A student between classes may have only a few minutes to find groceries. Separate websites, unclear requirements and changing hours make that trip harder to plan.",
+    "Entre clases, un estudiante puede tener solo unos minutos para buscar comida. Los horarios cambiantes y los requisitos poco claros complican la visita.",
+  ],
+  [
+    "Who it serves",
+    "A quién sirve",
+    "Students, households and people helping a neighbor can look up nearby U.S. services or explore selected national and international organizations.",
+    "Estudiantes, hogares y vecinos pueden buscar servicios cercanos en EE. UU. o explorar organizaciones nacionales e internacionales.",
+  ],
+  [
+    "How it helps",
+    "Cómo ayuda",
+    "Start with a ZIP code or campus, compare eligibility guidance, then save and print a plan before leaving home.",
+    "Busca por código postal o campus, compara requisitos y guarda e imprime un plan antes de salir.",
+  ],
+  [
+    "Technology",
+    "Tecnología",
+    "HTML, CSS and JavaScript run in the browser. A Node.js server routes location searches to Census and Feed America. Browser storage keeps your selections on this device.",
+    "HTML, CSS y JavaScript funcionan en el navegador. Un servidor Node.js envía consultas a Census y Feed America. El navegador guarda tus selecciones en este dispositivo.",
+  ],
+  [
+    "AI in development",
+    "IA en el desarrollo",
+    "A generative AI coding assistant helped adapt the existing interface, draft translations, review source pages and write regression tests for this course release.",
+    "Un asistente de IA generativa ayudó a adaptar la interfaz, preparar traducciones, revisar fuentes y escribir pruebas para esta versión del curso.",
+  ],
+  [
+    "Responsible search",
+    "Búsqueda responsable",
+    "Try “I need a college pantry” in Directory. Fixed rules extract college and pantry, then intersect those tags on existing records. Unrecognized words may be ignored. No model generates listings or decides eligibility.",
+    "Prueba “Necesito una despensa universitaria” en Directorio. Reglas fijas cruzan etiquetas de universidad y despensa en registros existentes. Algunas palabras se ignoran. Ningún modelo genera resultados ni decide quién califica.",
+  ],
+  [
+    "Privacy",
+    "Privacidad",
+    "Location is optional. ZIP, address or coordinates travel through the server for nearby searches. Directory keywords stay local. Clear site data on shared devices to erase saved listings and dates. External links have their own privacy policies.",
+    "La ubicación es opcional. El código postal, dirección o coordenadas pasan por el servidor. Las palabras del directorio quedan en el dispositivo. Borra los datos del sitio en equipos compartidos. Los enlaces externos tienen sus propias políticas.",
+  ],
+  [
+    "Limits and next steps",
+    "Límites y próximos pasos",
+    "Coverage is incomplete. Listings cannot confirm inventory or admission. Future work includes provider review, broader campus coverage, native-speaker review and testing with screen reader users.",
+    "La cobertura es parcial. Los registros no confirman existencias ni admisión. Se planean revisiones con proveedores y hablantes nativos, más campus y pruebas con usuarios de lectores de pantalla.",
+  ],
+];
+const original = $("#home").cloneNode(true);
+const originalSources = $("#sources").innerHTML;
+function locale() {
+  document.documentElement.lang = language;
+  $("#lang").value = language;
+  document.querySelectorAll("[data-es]").forEach((el) => {
+    el.dataset.en ??= el.textContent;
+    el.textContent = t(el.dataset.en, el.dataset.es);
+  });
+  $("h1").innerHTML = t(
+    original.querySelector("h1").innerHTML,
+    "Encontrar comida gratis, tan fácil como encontrar <em>un restaurante.</em>",
+  );
+  for (const [selector, value] of Object.entries({
+    ".panel-title h2": "¿Dónde buscamos?",
+    ".radius": "Radio",
+    "label[for=location]": "Dirección o código postal de EE. UU.",
+    "#location-form .primary": "Buscar comida ↗",
+    "#locate": "⌖ Usar mi ubicación",
+    ".micro":
+      "Distancia en línea recta desde la ubicación aproximada. Census procesa direcciones y Feed America recibe coordenadas o código postal. La aplicación no guarda tu ubicación.",
+    ".directory .eyebrow": "DIRECTORIO NACIONAL",
+    ".directory h2": "Ayuda cercana",
+    "#saved": "♡ Lugares guardados",
+    ".sr-only": "Buscar nombres, códigos o servicios",
+  }))
+    $(selector).textContent = t(original.querySelector(selector).textContent.trim().replace(/\s+/g, " "), value);
+  for (const id of ["location", "keyword"])
+    $("#" + id).placeholder = t(
+      original.querySelector("#" + id).placeholder,
+      id === "location" ? "Dirección, ciudad y estado o código postal" : "Buscar nombres o servicios…",
+    );
+  $(".source-select").firstChild.textContent = t("Record source ", "Fuente ");
+  document
+    .querySelectorAll("[data-type]")
+    .forEach(
+      (el, i) =>
+        (el.textContent = t(
+          original.querySelectorAll("[data-type]")[i].textContent.trim(),
+          [
+            "Todos",
+            "Alimentos",
+            "Comidas calientes",
+            "Despensas móviles",
+            "Refrigeradores comunitarios",
+            "Bancos de alimentos",
+          ][i],
+        )),
+    );
+  $("#sources").innerHTML =
+    `<h1>${t("Sources & Transparency", "Fuentes y transparencia")}</h1><p>${t("Directory and Students link to official pages reviewed on December 15, 2026. A link check confirms the page and topic only. Nearby records carry publisher labels. Neither availability nor eligibility is guaranteed. Additional links below are separate search tools.", "Las páginas oficiales del directorio y de estudiantes se revisaron el 15 de diciembre de 2026. Solo se comprobó la página y el tema. Los registros cercanos indican el estado según la fuente. No se garantiza disponibilidad ni admisión. Los demás enlaces son buscadores independientes.")}</p><a href="https://geocoding.geo.census.gov/" rel="noreferrer">U.S. Census Geocoder ↗</a> · <a href="#directory">${t("Reviewed links", "Enlaces revisados")}</a>` +
+    originalSources;
+  if (spanish) {
+    $(".about").innerHTML =
+      '<div><h2>Antes de ir</h2><p>Datos de <a href="https://feedam.org">Feed America</a> (EIN 92-1761881), independiente de Feeding America. <a href="https://feedam.org/terms">CC BY 4.0 / condiciones</a>. Las fechas y estados provienen del editor. Llama antes de ir.</p><p>Se filtran cinco tipos de ayuda gratuita en el radio elegido en línea recta. La lista puede ser parcial. Algunos bancos solo abastecen a otras organizaciones. Los datos originales pueden estar en inglés.</p></div>';
+    $(".more div").innerHTML =
+      "<h2>Otras opciones</h2><p>Estos servicios externos usan sus propios filtros y distancias.</p>";
+    const links = document.querySelectorAll(".more a");
+    links[0].textContent = "Bancos nacionales ↗";
+    links[1].textContent = "Buscar en Findhelp ↗";
+    links[5].textContent = "Llama al 211 ↗";
+  }
+  if (!spanish && language !== "en") {
+    $(".about").innerHTML =
+      "<div>" +
+      t("Provider notice") +
+      ' <a href="https://feedam.org/terms">Feed America · EIN 92-1761881 · CC BY 4.0</a></div>';
+    $(".more div").innerHTML = "<h2>" + t("Other directories") + "</h2>";
+    const links = document.querySelectorAll(".more a");
+    links[0].textContent = "Feeding America ↗";
+    links[1].textContent = "Findhelp ↗";
+    links[5].textContent = t("Call 211");
+  }
+  for (const [selector, label] of Object.entries({
+    ".search-panel": ".panel-title h2",
+    ".directory": ".directory h2",
+    ".filters": "[data-type=All]",
+    "#address-choices": "label[for=location]",
+  }))
+    $(selector).setAttribute("aria-label", $(label).textContent);
+  $("#info").innerHTML =
+    `<h1>${t("About This Project", "Sobre el proyecto")}</h1>` +
+    about.map(([h, s, a, b]) => `<h2>${t(h, s)}</h2><p>${t(a, b)}</p>`).join("");
+  if (loadError)
+    loadError = t(
+      "Search unavailable. Try another ZIP or use Directory.",
+      "Búsqueda no disponible. Prueba otro código postal o usa el directorio.",
+    );
+  $("#status").textContent = loadError ? t("Search unavailable", "Búsqueda no disponible") : "";
+  if (document.body.hasAttribute("data-offline")) {
+    $("#location-form").hidden = true;
+    savedOnly = true;
+    $(".micro").textContent = t(
+      "Offline demo · Nearby searches and external links require internet.",
+      "Demo sin conexión · Las búsquedas cercanas y enlaces requieren internet.",
+    );
+    $("#status").textContent = "";
+    $("#locate").disabled = true;
+    $("#saved").hidden = true;
+    $(".panel-title").hidden = true;
+    if (!$("#offline-link")) $(".panel-title").insertAdjacentHTML("afterend", '<div id="offline-link"></div>');
+    $("#offline-link").innerHTML =
+      '<a class="primary" href="#directory">' + t("Browse directory", "Ver directorio") + "</a>";
+  }
+  sources();
+  render();
+}
+function route() {
+  const page = Object.hasOwn(pages, location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  $("nav").innerHTML = Object.entries(pages)
+    .map(([key, title]) => `<a href="#${key}" ${key === page ? 'aria-current="page"' : ""}>${t(...title)}</a>`)
+    .join("");
+  const section = Object.hasOwn(titles, page) ? "catalog" : page === "about" ? "info" : page;
+  for (const id of ["home", "catalog", "sources", "info"]) $("#" + id).hidden = id !== section;
+  if (section === "catalog") catalog(page);
+  document.title = "Around Thee Table · " + t(...pages[page]);
+  const heading = $("#" + section + " h1");
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+}
+$("#lang").onchange = () => {
+  const filters = ["ask", "region", "type", "school"].map((id) => $("#" + id)?.value);
+  language = $("#lang").value;
+  spanish = language === "es";
+  write("att-language", language);
+  locale();
+  route();
+  if (!$("#catalog").hidden) {
+    ["ask", "region", "type", "school"].forEach((id, i) => {
+      if ($("#" + id)) $("#" + id).value = filters[i];
+    });
+    $("#ask").dispatchEvent(new Event("input", { bubbles: true }));
+  }
+};
+window.onhashchange = route;
+locale();
+route();
+</script>
+  </body>
+</html>

@@ -94,7 +94,7 @@ const range = {
 assert.equal(normalize(range, [0, 0]).length, 1);
 assert.equal(normalize(range, [0, 0], 500).length, 1);
 assert.equal(normalize(range, [0, 0], 25).length, 3);
-assert.equal(new Set(records.map((r) => r.url)).size, 12);
+assert.equal(new Set(records.map((r) => r.url)).size, 28);
 for (const q of [
   "I need a college pantry",
   "Necesito una despensa universitaria",
@@ -104,14 +104,45 @@ for (const q of [
 ]) {
   assert.deepEqual(
     records.filter((r) => match(r, q, extract(q))).map((r) => r.id),
-    ["lbcc", "ucla", "berkeley"],
+    [
+      "lbcc",
+      "ucla",
+      "berkeley",
+      "csulb",
+      "cerritos",
+      "fullerton",
+      "pasadena",
+      "uci",
+      "ucr",
+      "ucsd",
+      "algonquin",
+      "sydney",
+    ],
   );
 }
 console.log(
   "PASS: selectable 25-mile radius, invalid radius fallback, unique directory URLs and five search examples.",
 );
-for (const file of ['dist/index.html', 'Around-Thee-Table.html']) {
-  const page = readFileSync(file, 'utf8');
+for (const file of ["dist/index.html", "Around-Thee-Table.html", "FreeFoodFinder.html"]) {
+  const page = readFileSync(file, "utf8");
   assert.ok(page.includes('href="https://www.findhelp.org/"'), file);
-  assert.ok(!page.includes('findhelp.org/food'), file);
+  assert.ok(!page.includes("findhelp.org/food"), file);
 }
+
+assert.equal(records.filter((r) => r.school === "Community college").length, 5);
+assert.equal(records.filter((r) => r.school === "University").length, 14);
+for (const query of [
+  "CSULB pantry",
+  "international university",
+  "community college",
+  "Long Beach",
+  "Argentina",
+  "Paris",
+  "Malaysia",
+  "South Africa",
+  "food bank Canada",
+]) {
+  const hits = records.filter((r) => match(r, query, extract(query)));
+  assert.ok(hits.length, query);
+}
+assert.deepEqual(records.filter(r=>match(r,"Long Beach pantry",extract("Long Beach pantry"))).map(r=>r.id),["lbcc","csulb"])

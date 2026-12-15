@@ -914,6 +914,9 @@ h1:focus {
     padding: 3px;
   }
 }
+.search-controls label:first-child{flex:2 1 245px}
+.search-controls label{min-width:0;max-width:100%}
+@media(max-width:720px){.search-controls label:first-child{flex-basis:100%}}
 </style>
   </head>
   <body data-offline>
@@ -1186,6 +1189,96 @@ function hours(row) {
 }
 
 const translations = {
+  "For CSULB students. See Food Pantry and Beach Bites.": [
+    "CSULB 学生可查看食品站和 Beach Bites。",
+    "Para sa mag-aaral ng CSULB. Tingnan ang Food Pantry at Beach Bites.",
+    "Sinh viên CSULB xem Food Pantry và Beach Bites.",
+  ],
+  "Students and community members. Order via Pantry Soft and schedule pickup.": [
+    "学生和社区居民可在 Pantry Soft 下单并预约领取。",
+    "Para sa estudyante at komunidad. Umorder sa Pantry Soft at pumili ng oras ng pagkuha.",
+    "Sinh viên và cộng đồng đặt hàng qua Pantry Soft rồi hẹn nhận.",
+  ],
+  "Enrolled Fullerton College and NOCE students. Bring a valid Fullerton College ID and a reusable bag.": [
+    "Fullerton College 和 NOCE 在读学生请带有效的 Fullerton College 学生证和购物袋。",
+    "Para sa naka-enroll sa Fullerton College at NOCE. Dalhin ang valid na Fullerton College ID at bag.",
+    "Sinh viên Fullerton College và NOCE mang thẻ Fullerton College hợp lệ và túi dùng lại.",
+  ],
+  "Currently enrolled students. Bring a valid PCC student ID.": [
+    "在读学生请带有效的 PCC 学生证。",
+    "Dalhin ang valid na PCC ID kung naka-enroll.",
+    "Sinh viên đang học mang thẻ PCC hợp lệ.",
+  ],
+  "UCI students in need. Have your UCINetID ready.": [
+    "有需要的 UCI 学生请准备 UCINetID。",
+    "Para sa nangangailangang estudyante ng UCI. Ihanda ang UCINetID.",
+    "Sinh viên UCI cần hỗ trợ chuẩn bị UCINetID.",
+  ],
+  "UCR students. Bring your R’Card and check appointment rules.": [
+    "UCR 学生请带 R’Card 并查看预约要求。",
+    "Dalhin ang R’Card at tingnan ang patakaran sa appointment para sa UCR.",
+    "Sinh viên UCR mang R’Card và xem quy định đặt hẹn.",
+  ],
+  "Registered UC San Diego students, including international students.": [
+    "加州大学圣地亚哥分校注册学生，包括国际学生。",
+    "Para sa mga naka-enroll sa UC San Diego, kabilang ang mga dayuhang estudyante.",
+    "Sinh viên đã đăng ký tại UC San Diego, gồm cả du học sinh.",
+  ],
+  "Students experiencing food insecurity. Follow the instructions for your campus.": [
+    "食物不足的学生请按所在校区的步骤申请。",
+    "Kung kulang ang pagkain, sundin ang mga hakbang para sa iyong campus.",
+    "Sinh viên thiếu thực phẩm làm theo hướng dẫn của cơ sở mình.",
+  ],
+  "UBC students need a valid student ID and annual intake form. Check affiliate rules.": [
+    "UBC 学生需有效学生证及年度登记表。附属院校请查看规定。",
+    "Kailangan ng valid na UBC ID at taunang form. Tingnan ang patakaran para sa kaanib na paaralan.",
+    "Cần thẻ UBC hợp lệ và mẫu đăng ký hằng năm. Xem quy định cho trường liên kết.",
+  ],
+  "Independent charity serving students, staff, faculty and recent graduates. Check registration.": [
+    "独立慈善机构，服务学生、教职工和近期毕业生。请查看登记要求。",
+    "Para sa estudyante, kawani, guro at bagong graduate. Tingnan ang pagpaparehistro sa organisasyon.",
+    "Tổ chức độc lập hỗ trợ sinh viên, nhân viên, giảng viên và người mới tốt nghiệp. Xem thủ tục đăng ký.",
+  ],
+  "Sydney students in need. Check campus instructions and register ahead for ticketed visits.": [
+    "有需要的悉尼大学学生请查看校区要求，需要票时提前登记。",
+    "Para sa nangangailangang estudyante ng Sydney. Tingnan ang patakaran sa campus at magparehistro kung kailangan ng tiket.",
+    "Sinh viên Sydney cần hỗ trợ xem hướng dẫn từng cơ sở và đăng ký trước nếu cần vé.",
+  ],
+  "See free frozen meals at Union Mart and student meal events. Some programs require registration.": [
+    "查看 Union Mart 免费冷冻餐及学生餐会。部分活动需登记。",
+    "Tingnan ang libreng frozen meals sa Union Mart. May mga aktibidad na kailangang iparehistro.",
+    "Xem suất ăn đông lạnh miễn phí ở Union Mart và sự kiện sinh viên. Một số cần đăng ký.",
+  ],
+  "UNLP students facing financial hardship. Check how to apply for free dining hall meals.": [
+    "经济困难的 UNLP 学生可查看免费食堂餐申请办法。",
+    "Para sa estudyante ng UNLP na kapos sa pera. Tingnan kung paano humiling ng libreng pagkain.",
+    "Sinh viên UNLP khó khăn tài chính xem cách xin suất ăn miễn phí tại căng tin.",
+  ],
+  "Student food baskets and other free support. Check registration for each distribution.": [
+    "学生食品篮及其他免费援助。请查看每次发放的登记要求。",
+    "Libreng pakete ng pagkain para sa estudyante. Tingnan ang pagpaparehistro sa bawat pamamahagi.",
+    "Giỏ thực phẩm và hỗ trợ miễn phí cho sinh viên. Xem thủ tục từng đợt.",
+  ],
+  "Program overview for UJ students in need. Ask about Food Trolley registration and collection.": [
+    "有需要的 UJ 学生可查看项目介绍，咨询 Food Trolley 登记和领取。",
+    "Pangkalahatang impormasyon para sa nangangailangang estudyante ng UJ. Itanong ang pagpaparehistro at pagkuha sa Food Trolley.",
+    "Thông tin cho sinh viên UJ cần hỗ trợ. Hỏi cách đăng ký và nhận qua Food Trolley.",
+  ],
+  "Program overview in Malay. UTM students can ask Student Affairs about access at helpdesk.hep@utm.my.": [
+    "马来语项目介绍。UTM 学生请向学生事务处咨询 helpdesk.hep@utm.my。",
+    "Paliwanag sa Malay. Magtanong sa Student Affairs ng UTM sa helpdesk.hep@utm.my.",
+    "Thông tin bằng tiếng Mã Lai. Sinh viên UTM hỏi phòng công tác sinh viên qua helpdesk.hep@utm.my.",
+  ],
+  "School type": ["学校类型", "Uri ng paaralan", "Loại trường"],
+  "Community college": ["社区学院", "Kolehiyong pangkomunidad", "Cao đẳng cộng đồng"],
+  University: ["大学", "Unibersidad", "Đại học"],
+  "Student benefits": ["学生福利", "Benepisyo ng estudyante", "Trợ cấp sinh viên"],
+  "Food support": ["食物援助", "Tulong sa pagkain", "Hỗ trợ thực phẩm"],
+  France: ["法国", "Pransiya", "Pháp"],
+  "South Africa": ["南非", "Timog Aprika", "Nam Phi"],
+  Australia: ["澳大利亚", "Australya", "Úc"],
+  Argentina: ["阿根廷", "Argentina", "Argentina"],
+  Malaysia: ["马来西亚", "Malaysia", "Malaysia"],
   Radius: ["半径", "Saklaw", "Bán kính"],
   "Source not supplied": ["来源未知", "Walang nakasaad na pinagmulan", "Không rõ nguồn"],
   "All record sources": ["所有来源", "Lahat ng pinagmulan", "Mọi nguồn"],
@@ -1582,7 +1675,7 @@ const records = [
     "www.lbcc.edu/post/viking-vault",
     "Enrolled LBCC students. Check both campus locations and hours.",
     "Estudiantes inscritos en LBCC. Consulta las sedes y los horarios.",
-    "college long beach city college",
+    "college long beach city community",
   ],
   [
     "ucla",
@@ -1603,6 +1696,166 @@ const records = [
     "For UC Berkeley students. Review registration before visiting.",
     "Para estudiantes de UC Berkeley. Consulta el registro antes de ir.",
     "college",
+  ],
+  [
+    "csulb",
+    "CSULB · Laurén Chalmers ’83 Beach Pantry",
+    "California",
+    "Pantries",
+    "www.csulb.edu/student-affairs/basic-needs/food",
+    "For CSULB students. See Food Pantry and Beach Bites.",
+    "Para estudiantes de CSULB. Consulta Food Pantry y Beach Bites.",
+    "college long beach cal state csulb",
+  ],
+  [
+    "cerritos",
+    "Cerritos College · Franco’s Market",
+    "California",
+    "Pantries",
+    "www.cerritos.edu/support/falcons-nest/Francos_Market.htm",
+    "Students and community members. Order via Pantry Soft and schedule pickup.",
+    "Estudiantes y comunidad. Haz tu pedido en Pantry Soft y reserva la recogida.",
+    "college community norwalk cerritos",
+  ],
+  [
+    "fullerton",
+    "Fullerton College Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.fullcoll.edu/food-pantry/",
+    "Enrolled Fullerton College and NOCE students. Bring a valid Fullerton College ID and a reusable bag.",
+    "Estudiantes de Fullerton College y NOCE. Lleva identificación vigente de Fullerton College y una bolsa reutilizable.",
+    "college community noce fullerton",
+  ],
+  [
+    "pasadena",
+    "Pasadena City College · Lancer Pantry",
+    "California",
+    "Pantries",
+    "www.pasadena.edu/campus-life/lancer-pantry/",
+    "Currently enrolled students. Bring a valid PCC student ID.",
+    "Estudiantes inscritos. Lleva tu credencial vigente de PCC.",
+    "college community pcc pasadena",
+  ],
+  [
+    "uci",
+    "UC Irvine · FRESH Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.uci.edu/fresh-pantry/",
+    "UCI students in need. Have your UCINetID ready.",
+    "Estudiantes de UCI con necesidad. Ten a mano tu UCINetID.",
+    "college irvine uci",
+  ],
+  [
+    "ucr",
+    "UC Riverside · R’Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.ucr.edu/rpantry",
+    "UCR students. Bring your R’Card and check appointment rules.",
+    "Estudiantes de UCR. Lleva tu R’Card y consulta las citas.",
+    "college riverside ucr",
+  ],
+  [
+    "ucsd",
+    "UC San Diego · Triton Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.ucsd.edu/food-security/pantry/index.html",
+    "Registered UC San Diego students, including international students.",
+    "Estudiantes inscritos en UC San Diego, incluidos los internacionales.",
+    "college san diego triton ucsd",
+  ],
+  [
+    "algonquin",
+    "Algonquin College · Food Cupboard",
+    "Canada",
+    "Pantries",
+    "www.algonquinsa.com/services/food-cupboard/",
+    "Students experiencing food insecurity. Follow the instructions for your campus.",
+    "Estudiantes con inseguridad alimentaria. Sigue los pasos de tu campus.",
+    "college international community ottawa algonquin",
+  ],
+  [
+    "ubc",
+    "University of British Columbia · AMS Food Bank",
+    "Canada",
+    "Food banks",
+    "www.ams.ubc.ca/support-services/student-services/food-bank/",
+    "UBC students need a valid student ID and annual intake form. Check affiliate rules.",
+    "Se requiere credencial vigente de UBC y formulario anual. Consulta las reglas para centros afiliados.",
+    "college international vancouver ubc",
+  ],
+  [
+    "alberta",
+    "University of Alberta · Campus Food Bank",
+    "Canada",
+    "Food banks",
+    "campusfoodbank.com/",
+    "Independent charity serving students, staff, faculty and recent graduates. Check registration.",
+    "Entidad independiente para estudiantes, personal, docentes y recién graduados. Consulta el registro.",
+    "college international edmonton alberta",
+  ],
+  [
+    "sydney",
+    "University of Sydney Union · FoodHub",
+    "Australia",
+    "Pantries",
+    "usu.edu.au/foodhub/",
+    "Sydney students in need. Check campus instructions and register ahead for ticketed visits.",
+    "Estudiantes de Sydney con necesidad. Consulta tu sede y reserva si se requiere entrada.",
+    "college international foodhub sydney",
+  ],
+  [
+    "melbourne",
+    "University of Melbourne · Food relief",
+    "Australia",
+    "Meals",
+    "students.unimelb.edu.au/support-and-wellbeing/health-and-wellbeing/food-access-shared-meals",
+    "See free frozen meals at Union Mart and student meal events. Some programs require registration.",
+    "Consulta comidas congeladas gratuitas en Union Mart y eventos estudiantiles. Algunos requieren inscripción.",
+    "college international parkville melbourne",
+  ],
+  [
+    "unlp",
+    "Universidad Nacional de La Plata · Beca de Comedor",
+    "Argentina",
+    "Benefits",
+    "unlp.edu.ar/gestion/bienestar_universitario/estudiantes/beca-de-comedor-universitario-49355/",
+    "UNLP students facing financial hardship. Check how to apply for free dining hall meals.",
+    "Estudiantes de UNLP en situación de vulnerabilidad económica. Consulta cómo solicitar la beca de comedor gratuito.",
+    "college international plata beca unlp",
+  ],
+  [
+    "paris",
+    "Université Paris Cité · Aides alimentaires",
+    "France",
+    "Food support",
+    "u-paris.fr/des-aides-alimentaires-et-vestimentaires/",
+    "Student food baskets and other free support. Check registration for each distribution.",
+    "Cestas de alimentos y otras ayudas gratuitas para estudiantes. Consulta la inscripción para cada entrega.",
+    "college international recup paris",
+  ],
+  [
+    "uj",
+    "University of Johannesburg · Food Bank Project",
+    "South Africa",
+    "Food banks",
+    "www.uj.ac.za/about/impact/sdg-impact/sdg-2-zero-hunger/2-3-2-students-and-staff-hunger-interventions/",
+    "Program overview for UJ students in need. Ask about Food Trolley registration and collection.",
+    "Resumen para estudiantes de UJ con necesidad. Consulta el registro y la recogida en Food Trolley.",
+    "college international johannesburg uj",
+  ],
+  [
+    "utm",
+    "Universiti Teknologi Malaysia · Dapur Siswa MADANI",
+    "Malaysia",
+    "Food support",
+    "news.utm.my/2026/08/utm-perkukuh-tadbir-urus-dapur-siswa-madaniutm-pastikan-kebajikan-mahasiswa-terus-diperkasa/",
+    "Program overview in Malay. UTM students can ask Student Affairs about access at helpdesk.hep@utm.my.",
+    "Descripción en malayo. Estudiantes de UTM pueden consultar el acceso en helpdesk.hep@utm.my.",
+    "college international johor utm",
   ],
   [
     "students",
@@ -1703,9 +1956,24 @@ const records = [
   en,
   es,
   tags,
+  school:
+    id === "students"
+      ? "Student benefits"
+      : tags.includes("community")
+        ? "Community college"
+        : tags.includes("college")
+          ? "University"
+          : "",
 }));
 
 const words = {
+  community: "community comunitario comunitaria",
+  ...Object.fromEntries(records.filter((r) => r.school && r.id !== "students").map((r) => [r.id, r.id])),
+  Australia: "australia",
+  Argentina: "argentina",
+  France: "france francia",
+  Malaysia: "malaysia malasia",
+  "South Africa": "africa sudafrica",
   college:
     "college campus university student students estudiante estudiantes universidad universitario universitaria kolehiyo estudyante sinhvien",
   Pantries: "pantry pantries groceries despensa despensas viveres khofood",
@@ -1739,10 +2007,34 @@ function extract(query) {
       .replace(/食品站|kho thực phẩm/gi, " pantry ")
       .replace(/食物银行|ngân hàng thực phẩm|bangko ng pagkain/gi, " bank "),
   );
-  return Object.keys(words).filter((key) => words[key].split(" ").some((w) => parts.includes(w)));
+  const aliases = {
+    "long beach": "long beach",
+    "san diego": "ucsd",
+    "la plata": "unlp",
+    johannesburg: "uj",
+    irvine: "uci",
+    riverside: "ucr",
+    pcc: "pasadena",
+    foodhub: "sydney",
+    triton: "ucsd",
+    "franco s market": "cerritos",
+    "viking vault": "lbcc",
+    "lancer pantry": "pasadena",
+    "los angeles": "los angeles",
+  };
+  const phrases = Object.entries(aliases)
+    .filter(([phrase]) => (" " + parts.join(" ") + " ").includes(" " + phrase + " "))
+    .map(([, key]) => key);
+  if (parts.includes("university") && !parts.includes("college")) phrases.push("university");
+  return [
+    ...new Set([
+      ...phrases,
+      ...Object.keys(words).filter((key) => words[key].split(" ").some((w) => parts.includes(w))),
+    ]),
+  ];
 }
 function match(r, query, keys) {
-  const index = tokens([r.name, r.type, r.tags, r.region].join(" "));
+  const index = tokens([r.name, r.type, r.tags, r.region, r.school, r.id].join(" "));
   if (query.trim() && !keys.length && !tokens(query).length) return false;
   return keys.length
     ? keys.every((k) => tokens(k).every((w) => index.includes(w)))
@@ -2050,6 +2342,14 @@ for (const { id } of records) {
     });
 }
 const names = {
+  "School type": "Tipo de institución",
+  "Community college": "Colegio comunitario",
+  University: "Universidad",
+  "Student benefits": "Beneficios estudiantiles",
+  "Food support": "Ayuda alimentaria",
+  France: "Francia",
+  "South Africa": "Sudáfrica",
+  Malaysia: "Malasia",
   Pantries: "Despensas",
   Benefits: "Beneficios",
   Nutrition: "Nutrición",
@@ -2085,7 +2385,7 @@ function catalog(page) {
   $("#catalog").innerHTML =
     `<h1>${t(...titles[page])}</h1><p>${page === "plan" ? t("Save directory resources here. Choose a next step and a target date. Dates are personal reminders only.", "Guarda recursos del directorio aquí. Elige un paso y una fecha personal. No se reservan citas.") : t("Explore official links. Confirm eligibility and availability with each provider.", "Explora enlaces oficiales. Confirma requisitos y disponibilidad con cada proveedor.")}</p>
  ${page === "plan" ? `<a href="#directory">${t("Browse directory", "Ver directorio")}</a>  <a href="#home" id="localSaved">${t("View saved nearby places", "Ver lugares cercanos guardados")}</a>` : ""}
- <div class="controls"><label>${t("Describe what you need", "Describe lo que necesitas")}<input type="search" id="ask" placeholder="${t("I need a college pantry", "Necesito una despensa universitaria")}"></label>${select("region", t("Region", "Región"))}${select("type", t("Category", "Categoría"))}<button class="secondary" id="reset">${t("Reset", "Restablecer")}</button></div>
+ <div class="controls search-controls"><label>${t("Describe what you need", "Describe lo que necesitas")}<input type="search" id="ask" placeholder="${t("I need a college pantry", "Necesito una despensa universitaria")}"></label>${page === "college" ? select("school", translate("School type")) : ""}${select("region", t("Region", "Región"))}${select("type", t("Category", "Categoría"))}<button class="secondary" id="reset">${t("Reset", "Restablecer")}</button></div>
  <p role="status" id="matches"></p><div class="results" id="cards"></div>`;
   if ($("#localSaved") && document.body.hasAttribute("data-offline")) $("#localSaved").hidden = true;
   if ($("#localSaved"))
@@ -2103,7 +2403,9 @@ function catalog(page) {
       keys = extract(q);
     const list = base.filter(
       (r) =>
-        ["region", "type"].every((k) => !$("#" + k).value || $("#" + k).value === r[k]) &&
+        (page === "college" ? ["school", "region", "type"] : ["region", "type"]).every(
+          (k) => !$("#" + k).value || $("#" + k).value === r[k],
+        ) &&
         match(r, q, keys) &&
         (page !== "plan" || plans.has(r.id)),
     );
@@ -2343,14 +2645,16 @@ function route() {
   window.scrollTo(0, 0);
 }
 $("#lang").onchange = () => {
-  const filters = ["ask", "region", "type"].map((id) => $("#" + id)?.value);
+  const filters = ["ask", "region", "type", "school"].map((id) => $("#" + id)?.value);
   language = $("#lang").value;
   spanish = language === "es";
   write("att-language", language);
   locale();
   route();
   if (!$("#catalog").hidden) {
-    ["ask", "region", "type"].forEach((id, i) => ($("#" + id).value = filters[i]));
+    ["ask", "region", "type", "school"].forEach((id, i) => {
+      if ($("#" + id)) $("#" + id).value = filters[i];
+    });
     $("#ask").dispatchEvent(new Event("input", { bubbles: true }));
   }
 };

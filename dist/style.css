@@ -903,3 +903,6 @@ h1:focus {
     padding: 3px;
   }
 }
+.search-controls label:first-child{flex:2 1 245px}
+.search-controls label{min-width:0;max-width:100%}
+@media(max-width:720px){.search-controls label:first-child{flex-basis:100%}}

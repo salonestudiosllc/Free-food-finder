@@ -8,7 +8,7 @@ export const records = [
     "www.lbcc.edu/post/viking-vault",
     "Enrolled LBCC students. Check both campus locations and hours.",
     "Estudiantes inscritos en LBCC. Consulta las sedes y los horarios.",
-    "college long beach city college",
+    "college long beach city community",
   ],
   [
     "ucla",
@@ -29,6 +29,166 @@ export const records = [
     "For UC Berkeley students. Review registration before visiting.",
     "Para estudiantes de UC Berkeley. Consulta el registro antes de ir.",
     "college",
+  ],
+  [
+    "csulb",
+    "CSULB · Laurén Chalmers ’83 Beach Pantry",
+    "California",
+    "Pantries",
+    "www.csulb.edu/student-affairs/basic-needs/food",
+    "For CSULB students. See Food Pantry and Beach Bites.",
+    "Para estudiantes de CSULB. Consulta Food Pantry y Beach Bites.",
+    "college long beach cal state csulb",
+  ],
+  [
+    "cerritos",
+    "Cerritos College · Franco’s Market",
+    "California",
+    "Pantries",
+    "www.cerritos.edu/support/falcons-nest/Francos_Market.htm",
+    "Students and community members. Order via Pantry Soft and schedule pickup.",
+    "Estudiantes y comunidad. Haz tu pedido en Pantry Soft y reserva la recogida.",
+    "college community norwalk cerritos",
+  ],
+  [
+    "fullerton",
+    "Fullerton College Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.fullcoll.edu/food-pantry/",
+    "Enrolled Fullerton College and NOCE students. Bring a valid Fullerton College ID and a reusable bag.",
+    "Estudiantes de Fullerton College y NOCE. Lleva identificación vigente de Fullerton College y una bolsa reutilizable.",
+    "college community noce fullerton",
+  ],
+  [
+    "pasadena",
+    "Pasadena City College · Lancer Pantry",
+    "California",
+    "Pantries",
+    "www.pasadena.edu/campus-life/lancer-pantry/",
+    "Currently enrolled students. Bring a valid PCC student ID.",
+    "Estudiantes inscritos. Lleva tu credencial vigente de PCC.",
+    "college community pcc pasadena",
+  ],
+  [
+    "uci",
+    "UC Irvine · FRESH Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.uci.edu/fresh-pantry/",
+    "UCI students in need. Have your UCINetID ready.",
+    "Estudiantes de UCI con necesidad. Ten a mano tu UCINetID.",
+    "college irvine uci",
+  ],
+  [
+    "ucr",
+    "UC Riverside · R’Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.ucr.edu/rpantry",
+    "UCR students. Bring your R’Card and check appointment rules.",
+    "Estudiantes de UCR. Lleva tu R’Card y consulta las citas.",
+    "college riverside ucr",
+  ],
+  [
+    "ucsd",
+    "UC San Diego · Triton Food Pantry",
+    "California",
+    "Pantries",
+    "basicneeds.ucsd.edu/food-security/pantry/index.html",
+    "Registered UC San Diego students, including international students.",
+    "Estudiantes inscritos en UC San Diego, incluidos los internacionales.",
+    "college san diego triton ucsd",
+  ],
+  [
+    "algonquin",
+    "Algonquin College · Food Cupboard",
+    "Canada",
+    "Pantries",
+    "www.algonquinsa.com/services/food-cupboard/",
+    "Students experiencing food insecurity. Follow the instructions for your campus.",
+    "Estudiantes con inseguridad alimentaria. Sigue los pasos de tu campus.",
+    "college international community ottawa algonquin",
+  ],
+  [
+    "ubc",
+    "University of British Columbia · AMS Food Bank",
+    "Canada",
+    "Food banks",
+    "www.ams.ubc.ca/support-services/student-services/food-bank/",
+    "UBC students need a valid student ID and annual intake form. Check affiliate rules.",
+    "Se requiere credencial vigente de UBC y formulario anual. Consulta las reglas para centros afiliados.",
+    "college international vancouver ubc",
+  ],
+  [
+    "alberta",
+    "University of Alberta · Campus Food Bank",
+    "Canada",
+    "Food banks",
+    "campusfoodbank.com/",
+    "Independent charity serving students, staff, faculty and recent graduates. Check registration.",
+    "Entidad independiente para estudiantes, personal, docentes y recién graduados. Consulta el registro.",
+    "college international edmonton alberta",
+  ],
+  [
+    "sydney",
+    "University of Sydney Union · FoodHub",
+    "Australia",
+    "Pantries",
+    "usu.edu.au/foodhub/",
+    "Sydney students in need. Check campus instructions and register ahead for ticketed visits.",
+    "Estudiantes de Sydney con necesidad. Consulta tu sede y reserva si se requiere entrada.",
+    "college international foodhub sydney",
+  ],
+  [
+    "melbourne",
+    "University of Melbourne · Food relief",
+    "Australia",
+    "Meals",
+    "students.unimelb.edu.au/support-and-wellbeing/health-and-wellbeing/food-access-shared-meals",
+    "See free frozen meals at Union Mart and student meal events. Some programs require registration.",
+    "Consulta comidas congeladas gratuitas en Union Mart y eventos estudiantiles. Algunos requieren inscripción.",
+    "college international parkville melbourne",
+  ],
+  [
+    "unlp",
+    "Universidad Nacional de La Plata · Beca de Comedor",
+    "Argentina",
+    "Benefits",
+    "unlp.edu.ar/gestion/bienestar_universitario/estudiantes/beca-de-comedor-universitario-49355/",
+    "UNLP students facing financial hardship. Check how to apply for free dining hall meals.",
+    "Estudiantes de UNLP en situación de vulnerabilidad económica. Consulta cómo solicitar la beca de comedor gratuito.",
+    "college international plata beca unlp",
+  ],
+  [
+    "paris",
+    "Université Paris Cité · Aides alimentaires",
+    "France",
+    "Food support",
+    "u-paris.fr/des-aides-alimentaires-et-vestimentaires/",
+    "Student food baskets and other free support. Check registration for each distribution.",
+    "Cestas de alimentos y otras ayudas gratuitas para estudiantes. Consulta la inscripción para cada entrega.",
+    "college international recup paris",
+  ],
+  [
+    "uj",
+    "University of Johannesburg · Food Bank Project",
+    "South Africa",
+    "Food banks",
+    "www.uj.ac.za/about/impact/sdg-impact/sdg-2-zero-hunger/2-3-2-students-and-staff-hunger-interventions/",
+    "Program overview for UJ students in need. Ask about Food Trolley registration and collection.",
+    "Resumen para estudiantes de UJ con necesidad. Consulta el registro y la recogida en Food Trolley.",
+    "college international johannesburg uj",
+  ],
+  [
+    "utm",
+    "Universiti Teknologi Malaysia · Dapur Siswa MADANI",
+    "Malaysia",
+    "Food support",
+    "news.utm.my/2026/08/utm-perkukuh-tadbir-urus-dapur-siswa-madaniutm-pastikan-kebajikan-mahasiswa-terus-diperkasa/",
+    "Program overview in Malay. UTM students can ask Student Affairs about access at helpdesk.hep@utm.my.",
+    "Descripción en malayo. Estudiantes de UTM pueden consultar el acceso en helpdesk.hep@utm.my.",
+    "college international johor utm",
   ],
   [
     "students",
@@ -129,9 +289,24 @@ export const records = [
   en,
   es,
   tags,
+  school:
+    id === "students"
+      ? "Student benefits"
+      : tags.includes("community")
+        ? "Community college"
+        : tags.includes("college")
+          ? "University"
+          : "",
 }));
 
 const words = {
+  community: "community comunitario comunitaria",
+  ...Object.fromEntries(records.filter((r) => r.school && r.id !== "students").map((r) => [r.id, r.id])),
+  Australia: "australia",
+  Argentina: "argentina",
+  France: "france francia",
+  Malaysia: "malaysia malasia",
+  "South Africa": "africa sudafrica",
   college:
     "college campus university student students estudiante estudiantes universidad universitario universitaria kolehiyo estudyante sinhvien",
   Pantries: "pantry pantries groceries despensa despensas viveres khofood",
@@ -165,10 +340,34 @@ export function extract(query) {
       .replace(/食品站|kho thực phẩm/gi, " pantry ")
       .replace(/食物银行|ngân hàng thực phẩm|bangko ng pagkain/gi, " bank "),
   );
-  return Object.keys(words).filter((key) => words[key].split(" ").some((w) => parts.includes(w)));
+  const aliases = {
+    "long beach": "long beach",
+    "san diego": "ucsd",
+    "la plata": "unlp",
+    johannesburg: "uj",
+    irvine: "uci",
+    riverside: "ucr",
+    pcc: "pasadena",
+    foodhub: "sydney",
+    triton: "ucsd",
+    "franco s market": "cerritos",
+    "viking vault": "lbcc",
+    "lancer pantry": "pasadena",
+    "los angeles": "los angeles",
+  };
+  const phrases = Object.entries(aliases)
+    .filter(([phrase]) => (" " + parts.join(" ") + " ").includes(" " + phrase + " "))
+    .map(([, key]) => key);
+  if (parts.includes("university") && !parts.includes("college")) phrases.push("university");
+  return [
+    ...new Set([
+      ...phrases,
+      ...Object.keys(words).filter((key) => words[key].split(" ").some((w) => parts.includes(w))),
+    ]),
+  ];
 }
 export function match(r, query, keys) {
-  const index = tokens([r.name, r.type, r.tags, r.region].join(" "));
+  const index = tokens([r.name, r.type, r.tags, r.region, r.school, r.id].join(" "));
   if (query.trim() && !keys.length && !tokens(query).length) return false;
   return keys.length
     ? keys.every((k) => tokens(k).every((w) => index.includes(w)))

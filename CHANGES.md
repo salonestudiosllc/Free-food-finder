@@ -6,6 +6,7 @@ M indicates a modified file. A indicates a new file.
 A	Around-Thee-Table.html
 M	DATA-SOURCES.md
 A	DEMO.md
+A    FreeFoodFinder.html
 M	README.md
 A	TESTING.md
 A	TRACKER.md

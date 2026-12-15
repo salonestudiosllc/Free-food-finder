@@ -6,7 +6,7 @@ A Long Beach City College Fundamentals of Generative AI portfolio demonstration 
 
 ## Present offline
 
-Download [Around-Thee-Table.html](Around-Thee-Table.html) with GitHub’s **Download raw file** button. Open the downloaded file in a desktop browser with JavaScript enabled. Choose Students or Directory. The directory, filters, translations, planner and print layout are bundled. Nearby location search is hidden. External sites need connectivity. Browser settings can limit storage for local files. If local files are blocked, start the local server below even without internet and use Directory.
+Download [FreeFoodFinder.html](FreeFoodFinder.html) with GitHub’s **Download raw file** button. Open the downloaded file in a desktop browser with JavaScript enabled. Choose Students or Directory. The directory, filters, translations, planner and print layout are bundled. Nearby location search is hidden. External sites need connectivity. Browser settings can limit storage for local files. If local files are blocked, start the local server below even without internet and use Directory.
 
 [Five-minute script](DEMO.md) · [Development tracker and estimates](TRACKER.md) · [Test report](TESTING.md) · [Data sources](DATA-SOURCES.md) · [Changed files](CHANGES.md)
 
@@ -26,7 +26,7 @@ Open http://localhost:8000 using the server. Use PORT to override the port. Rest
 ## Explore
 
 - **Find food** accepts a U.S. ZIP or street address with city and state. Optional browser location requires localhost or HTTPS and permission. Choose 5 or 25 miles before submitting. The count shows the radius used. Distance is straight-line from an approximate origin. Feed America may return a subset of up to 100 records. Filters and distance checks run on that subset.
-- **Directory** includes food banks, pantries, benefits, nutrition and seasonal meals. Filter by region and category. **Students** includes LBCC Viking Vault, UCLA, UC Berkeley and USDA SNAP student rules.
+- **Directory** includes food banks, pantries, benefits, nutrition and seasonal meals. Filter by region and category. **Students** covers five community colleges, fourteen universities and USDA SNAP student rules. Select school type, region and category to narrow the list. International coverage is selective across six continents.
 - **Search** tries fixed keywords first. Recognized terms must all match. Other words may be ignored. Without known tags it tries text matching. This demonstration does not infer eligibility, distance, opening hours or inventory.
 - **My plan** holds saved directory resources and explicit plan additions. Choose a next step and date. Use Remove from plan to clear the entry including its heart. Nearby favorites remain in Saved places. These lists are device and browser specific. Print / Save PDF opens the system dialog. Select Save as PDF where supported.
 - The header switches between English, Spanish, Simplified Chinese, Tagalog and Vietnamese. Provider text, names and external sites may remain in their original language. The selection reflects a U.S. demonstration audience. No visitor analytics were used.
@@ -34,7 +34,7 @@ Open http://localhost:8000 using the server. Use PORT to override the port. Rest
 
 ## Maintain
 
-Edit dist/index.html, dist/style.css and dist/*.js directly. src/api.mjs handles fixed upstream destinations. build.mjs embeds assets into dist/server/index.js and generates dist/server/offline.html. Refresh the checked-in demo after frontend changes with `cp dist/server/offline.html Around-Thee-Table.html`. Keep the single-line imports compatible with the offline bundler and rerun the browser check. The repository contains no live location database.
+Edit dist/index.html, dist/style.css and dist/*.js directly. src/api.mjs handles fixed upstream destinations. build.mjs embeds assets into dist/server/index.js and generates dist/server/offline.html. Refresh the checked-in demo after frontend changes with `cp dist/server/offline.html FreeFoodFinder.html && cp FreeFoodFinder.html Around-Thee-Table.html`. Keep the single-line imports compatible with the offline bundler and rerun the browser check. The repository contains no live location database.
 
 Directory queries stay in the browser. Nearby searches send location information via the server to Census or Feed America. The app does not persist a search history. Infrastructure and external services may log requests. Saved listing data, language and planner choices use local storage. Clear site data on shared computers. No account, tracking script, model API or automatic location lookup is required.
 

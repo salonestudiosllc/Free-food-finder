@@ -30,7 +30,7 @@ Search sends a ZIP code or, with browser permission, precise coordinates to feed
 
 ## Curated directory
 
-The 12 records in dist/catalog.js were reviewed on December 15, 2026 UTC. Official means the organization publishes the referenced page. No partnership, location-level verification or eligibility determination is implied. Before updating the checked date, reopen each link, follow redirects and compare scope and eligibility against the publisher. Remove mismatched destinations and rerun tests. Additional links inherited under Sources are separate from this collection.
+The 28 records in dist/catalog.js were reviewed on December 15, 2026 UTC. Official means the organization publishes the referenced page. No partnership, location-level verification or eligibility determination is implied. Before updating the checked date, reopen each link, follow redirects and compare scope and eligibility against the publisher. Remove mismatched destinations and rerun tests. Additional links inherited under Sources are separate from this collection.
 
 - [LBCC Viking Vault](https://www.lbcc.edu/post/viking-vault)
 - [UCLA CPO Food Closet](https://basicneeds.ucla.edu/services/cpo-food-closet)
@@ -44,3 +44,22 @@ The 12 records in dist/catalog.js were reviewed on December 15, 2026 UTC. Offici
 - [Food Banks Canada](https://foodbankscanada.ca/find-a-food-bank/)
 - [Trussell](https://www.trussell.org.uk/emergency-food/find-a-foodbank)
 - [The Global FoodBanking Network](https://www.foodbanking.org/global-reach/)
+
+- [CSULB · Laurén Chalmers ’83 Beach Pantry](https://www.csulb.edu/student-affairs/basic-needs/food)
+- [Cerritos College · Franco’s Market](https://www.cerritos.edu/support/falcons-nest/Francos_Market.htm)
+- [Fullerton College Food Pantry](https://basicneeds.fullcoll.edu/food-pantry/)
+- [Pasadena City College · Lancer Pantry](https://www.pasadena.edu/campus-life/lancer-pantry/)
+- [UC Irvine · FRESH Pantry](https://basicneeds.uci.edu/fresh-pantry/)
+- [UC Riverside · R’Pantry](https://basicneeds.ucr.edu/rpantry)
+- [UC San Diego · Triton Food Pantry](https://basicneeds.ucsd.edu/food-security/pantry/index.html)
+- [Algonquin College · Food Cupboard](https://www.algonquinsa.com/services/food-cupboard/)
+- [University of British Columbia · AMS Food Bank](https://www.ams.ubc.ca/support-services/student-services/food-bank/)
+- [University of Alberta · Campus Food Bank](https://campusfoodbank.com/)
+- [University of Sydney Union · FoodHub](https://usu.edu.au/foodhub/)
+- [University of Melbourne · Food relief](https://students.unimelb.edu.au/support-and-wellbeing/health-and-wellbeing/food-access-shared-meals)
+- [Universidad Nacional de La Plata · Beca de Comedor](https://unlp.edu.ar/gestion/bienestar_universitario/estudiantes/beca-de-comedor-universitario-49355/)
+- [Université Paris Cité · Aides alimentaires](https://u-paris.fr/des-aides-alimentaires-et-vestimentaires/)
+- [University of Johannesburg · Food Bank Project](https://www.uj.ac.za/about/impact/sdg-impact/sdg-2-zero-hunger/2-3-2-students-and-staff-hunger-interventions/)
+- [Universiti Teknologi Malaysia · Dapur Siswa MADANI](https://news.utm.my/2026/08/utm-perkukuh-tadbir-urus-dapur-siswa-madaniutm-pastikan-kebajikan-mahasiswa-terus-diperkasa/)
+
+UTM Student Affairs contact details were checked on the [campus welfare page](https://studentaffairs.utm.my/bantuan-kebajikan/).

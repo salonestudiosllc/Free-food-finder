@@ -321,6 +321,7 @@ const names = {
 };
 const translate = (x) => t(x, names[x] || x);
 const pages = {
+  tracker: ["Food Tracker", "Registro de alimentos"],
   home: ["Find food", "Buscar"],
   directory: ["Directory", "Directorio"],
   college: ["Students", "Estudiantes"],
@@ -593,7 +594,8 @@ function route() {
     .map(([key, title]) => `<a href="#${key}" ${key === page ? 'aria-current="page"' : ""}>${t(...title)}</a>`)
     .join("");
   const section = Object.hasOwn(titles, page) ? "catalog" : page === "about" ? "info" : page;
-  for (const id of ["home", "catalog", "sources", "info"]) $("#" + id).hidden = id !== section;
+  for (const id of ["home", "catalog", "sources", "info", "tracker"]) $("#" + id).hidden = id !== section;
+  if (section === "tracker") showTracker();
   if (section === "catalog") catalog(page);
   document.title = "Around Thee Table · " + t(...pages[page]);
   const heading = $("#" + section + " h1");
@@ -615,6 +617,76 @@ $("#lang").onchange = () => {
     $("#ask").dispatchEvent(new Event("input", { bubbles: true }));
   }
 };
+const nutrients = [
+  ["Protein", "Proteína", "g", 50],
+  ["Fiber", "Fibra", "g", 28],
+  ["Calcium", "Calcio", "mg", 1300],
+  ["Iron", "Hierro", "mg", 18],
+  ["Potassium", "Potasio", "mg", 4700],
+  ["Vitamin D", "Vitamina D", "µg", 20],
+];
+const foodLog = read("att-food-log", {}),
+  goals = read("att-food-goals", {});
+let logDay = new Date().toLocaleDateString("sv-SE");
+function showTracker() {
+  const host = $("#tracker"),
+    entries = foodLog[logDay] || [];
+  function fields(targets) {
+    return nutrients
+      .map(
+        ([en, es, unit, dv], i) =>
+          `<label>${t(en, es)} (${unit})<input type="number" name="n${i}" min="${targets ? "0.001" : "0"}" max="1000000" step="any" ${targets ? "required" : ""} value="${targets ? Number(goals[i] || dv) : ""}"></label>`,
+      )
+      .join("");
+  }
+  host.innerHTML = `<h1>${t(...pages.tracker)}</h1><p>${t("Use amounts per serving from the food label. Leave unknown amounts blank. Entries stay in this browser.", "Usa las cantidades por porción de la etiqueta. Deja en blanco los valores desconocidos. Los datos quedan en este navegador.")}</p>
+ <label>${t("Date", "Fecha")} <input type="date" id="log-day" value="${logDay}"></label>
+ <form class="search-panel" id="food-entry"><div class="controls"><label>${t("Food", "Alimento")}<input name="food" maxlength="100" required></label><label>${t("Servings eaten", "Porciones consumidas")}<input name="servings" type="number" min=".001" max="1000" step="any" value="1" required></label></div><div class="controls">${fields(false)}</div><button class="primary">${t("Add food", "Añadir alimento")}</button></form>
+ <h2>${t("Daily totals", "Totales diarios")}</h2><div class="results">${nutrients
+   .map(([en, es, unit, dv], i) => {
+     const known = entries.filter((r) => r.values[i] != null),
+       sum = known.reduce((v, r) => v + r.values[i] * r.servings, 0),
+       goal = goals[i] || dv;
+     return `<article class="card"><b>${t(en, es)}</b><p>${known.length ? Number(sum.toFixed(2)) + " / " + goal + " " + unit + " · " + Math.round((sum / goal) * 100) + "%" : t("No data", "Sin datos")}</p><progress aria-label="${t(en, es)}" max="${goal}" value="${Math.min(sum, goal)}"></progress>${known.length < entries.length ? t("Incomplete label data", "Datos incompletos") : ""}</article>`;
+   })
+   .join(
+     "",
+   )}</div><details><summary>${t("Edit daily goals", "Editar metas diarias")}</summary><p>${t("Defaults are US label reference values for adults and children aged 4+. Individual needs vary.", "Las metas iniciales son valores de referencia de EE. UU. para adultos y niños desde los 4 años. Las necesidades varían.")} <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels" target="_blank" rel="noreferrer">FDA ↗</a></p><form id="goal-form"><div class="controls">${fields(true)}</div><button class="secondary">${t("Save", "Guardar")}</button></form></details>
+ <h2>${t("Food log", "Registro")}</h2>${entries.map((r, i) => `<p>${esc(r.food)} × ${Number(r.servings)} <button class="secondary" data-remove="${i}">${t("Remove", "Eliminar")}</button></p>`).join("")}`;
+  $("#log-day").onchange = (e) => {
+    if (e.target.value) {
+      logDay = e.target.value;
+      showTracker();
+    }
+  };
+  $("#food-entry").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target.elements;
+    if (!f.food.value.trim()) return;
+    entries.push({
+      food: f.food.value.trim(),
+      servings: f.servings.valueAsNumber,
+      values: nutrients.map((_, i) => (f["n" + i].value === "" ? null : f["n" + i].valueAsNumber)),
+    });
+    foodLog[logDay] = entries;
+    write("att-food-log", foodLog);
+    showTracker();
+  };
+  $("#goal-form").onsubmit = (e) => {
+    e.preventDefault();
+    nutrients.forEach((_, i) => (goals[i] = e.target.elements["n" + i].valueAsNumber));
+    write("att-food-goals", goals);
+    showTracker();
+  };
+  host.querySelectorAll("[data-remove]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        entries.splice(Number(b.dataset.remove), 1);
+        write("att-food-log", foodLog);
+        showTracker();
+      }),
+  );
+}
 window.onhashchange = route;
 locale();
 route();

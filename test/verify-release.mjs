@@ -94,7 +94,7 @@ const range = {
 assert.equal(normalize(range, [0, 0]).length, 1);
 assert.equal(normalize(range, [0, 0], 500).length, 1);
 assert.equal(normalize(range, [0, 0], 25).length, 3);
-assert.equal(new Set(records.map((r) => r.url)).size, 28);
+assert.equal(new Set(records.map((r) => r.url)).size, 49);
 for (const q of [
   "I need a college pantry",
   "Necesito una despensa universitaria",
@@ -117,6 +117,17 @@ for (const q of [
       "ucsd",
       "algonquin",
       "sydney",
+      "qcc",
+      "laguardia",
+      "portland",
+      "miracosta",
+      "smc",
+      "saddleback",
+      "goldenwest",
+      "ucdavis",
+      "uw",
+      "ucf",
+      "utaustin",
     ],
   );
 }
@@ -129,8 +140,8 @@ for (const file of ["dist/index.html", "Around-Thee-Table.html", "FreeFoodFinder
   assert.ok(!page.includes("findhelp.org/food"), file);
 }
 
-assert.equal(records.filter((r) => r.school === "Community college").length, 5);
-assert.equal(records.filter((r) => r.school === "University").length, 14);
+assert.equal(records.filter((r) => r.school === "Community college").length, 14);
+assert.equal(records.filter((r) => r.school === "University").length, 26);
 for (const query of [
   "CSULB pantry",
   "international university",
@@ -145,4 +156,23 @@ for (const query of [
   const hits = records.filter((r) => match(r, query, extract(query)));
   assert.ok(hits.length, query);
 }
-assert.deepEqual(records.filter(r=>match(r,"Long Beach pantry",extract("Long Beach pantry"))).map(r=>r.id),["lbcc","csulb"])
+assert.deepEqual(
+  records.filter((r) => match(r, "Long Beach pantry", extract("Long Beach pantry"))).map((r) => r.id),
+  ["lbcc", "csulb"],
+);
+
+assert.equal(new Set(records.map((r) => r.id)).size, records.length);
+for (const r of records) {
+  const url = new URL(r.url);
+  assert.equal(url.protocol, "https:");
+  assert.ok(r.name && r.en && r.es && url.hostname);
+}
+for (const [term, count] of [
+  ["New York", 2],
+  ["Texas", 1],
+  ["Santa Monica", 1],
+  ["PCC", 2],
+  ["international university", 16],
+]) {
+  assert.equal(records.filter((r) => match(r, term, extract(term))).length, count, term);
+}

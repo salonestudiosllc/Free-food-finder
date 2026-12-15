@@ -30,7 +30,7 @@ Search sends a ZIP code or, with browser permission, precise coordinates to feed
 
 ## Curated directory
 
-The 28 records in dist/catalog.js were reviewed on December 15, 2026 UTC. Official means the organization publishes the referenced page. No partnership, location-level verification or eligibility determination is implied. Before updating the checked date, reopen each link, follow redirects and compare scope and eligibility against the publisher. Remove mismatched destinations and rerun tests. Additional links inherited under Sources are separate from this collection.
+The 44 records in dist/catalog.js were reviewed on December 15, 2026 UTC. Official means the organization publishes the referenced page. No partnership, location-level verification or eligibility determination is implied. Before updating the checked date, reopen each link, follow redirects and compare scope and eligibility against the publisher. Remove mismatched destinations and rerun tests. Additional links inherited under Sources are separate from this collection.
 
 - [LBCC Viking Vault](https://www.lbcc.edu/post/viking-vault)
 - [UCLA CPO Food Closet](https://basicneeds.ucla.edu/services/cpo-food-closet)
@@ -63,3 +63,26 @@ The 28 records in dist/catalog.js were reviewed on December 15, 2026 UTC. Offici
 - [Universiti Teknologi Malaysia · Dapur Siswa MADANI](https://news.utm.my/2026/08/utm-perkukuh-tadbir-urus-dapur-siswa-madaniutm-pastikan-kebajikan-mahasiswa-terus-diperkasa/)
 
 UTM Student Affairs contact details were checked on the [campus welfare page](https://studentaffairs.utm.my/bantuan-kebajikan/).
+
+- [Queensborough Community College · Lucille A. Bova Food Pantry](https://www.qcc.cuny.edu/foodPantry/)
+- [LaGuardia Community College · LaGuardia CARES](https://www.laguardia.edu/cares/)
+- [Portland Community College · Panther Pantry](https://www.pcc.edu/basic-needs/panther-pantry/)
+- [MiraCosta College · Food Pantry](https://www.miracosta.edu/student-services/care/food-pantry.html)
+- [Santa Monica College · Bodega](https://www.smc.edu/student-support/health-wellbeing/basic-needs/food-security-programs.php)
+- [Saddleback College · Student Food Pantry](https://www.saddleback.edu/student-support/basic-needs-center)
+- [Golden West College · The Stand](https://www.goldenwestcollege.edu/basic-needs/index.html)
+- [Red River College Polytechnic · Food Bank](https://rrcsa.ca/food-bank/)
+- [UC Davis · The Pantry](https://thepantry.ucdavis.edu/)
+- [University of Washington · UW Food Pantry](https://www.washington.edu/anyhungryhusky/the-uw-food-pantry/)
+- [University of Central Florida · Knights Pantry](https://studentunion.ucf.edu/knights-pantry/)
+- [University of Texas at Austin · UT Outpost](https://studentexperience.utexas.edu/ss/ut-outpost)
+- [University of Waterloo · WUSA Food Support Service](https://wusa.ca/services/student-run-services/food-support-service/)
+- [University of Calgary · Campus Food Bank](https://su.ucalgary.ca/programs-services/student-services/food-bank/)
+- [Dalhousie University · DSU Food Bank](https://www.dsu.ca/foodbank)
+- [University of Victoria · UVSS Food Bank](https://uvss.ca/foodbank/)
+
+- [University of Otago · OUSA Foodbank](https://ousasupporthub.org.nz/money/foodbank/)
+- [Victoria University of Wellington · Community Pantry](https://www.vuwsa.org.nz/community-pantry/)
+- [Queensland University of Technology · Guild food support](https://qutguild.com/foodbank/)
+- [Queen Mary University of London · Food Support](https://www.qmsu.org/advice/food/)
+- [Mohawk College · Food Security](https://mohawkstudents.ca/supports/food-security/)

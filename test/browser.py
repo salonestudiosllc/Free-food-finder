@@ -24,20 +24,22 @@ with sync_playwright() as pw:
             for name in ('home','sources','about','college','plan','directory'):
                 visit(name)
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang,name)
+                if name=='sources':
+                    assert find('a[href="https://www.findhelp.org/"]').count()==1
                 if name=='college':
-                    assert find('#cards article').count()==20
+                    assert find('#cards article').count()==41
                     find('#school').select_option('Community college')
-                    assert find('#cards article').count()==5
-                    find('#school').select_option('University')
                     assert find('#cards article').count()==14
+                    find('#school').select_option('University')
+                    assert find('#cards article').count()==26
                     find('#region').select_option('Argentina')
                     assert 'La Plata' in find('#cards').inner_text()
                     find('#reset').click()
                     assert 'Viking Vault' in find('#cards').inner_text()
                 if name=='directory':
-                    assert find('#cards article').count()==28
+                    assert find('#cards article').count()==49
                     find('#ask').fill(find('#ask').get_attribute('placeholder'))
-                    assert find('#cards article').count()==12,(lang,find('#matches').inner_text())
+                    assert find('#cards article').count()==23,(lang,find('#matches').inner_text())
             print(width,lang,find('#catalog h1').inner_text())
     find('#ask').fill('noSuchItem')
     assert not find('#cards article').count()

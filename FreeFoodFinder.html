@@ -1032,7 +1032,7 @@ h1:focus {
           <div id="results" class="results"></div>
         </section>
       </div>
-      <section id="catalog" hidden></section>
+      <section id="tracker" hidden></section><section id="catalog" hidden></section>
       <section id="info" hidden></section>
       <div id="sources" hidden>
         <section class="about">
@@ -1189,6 +1189,118 @@ function hours(row) {
 }
 
 const translations = {
+  "Food Tracker": ["饮食记录", "Talaan ng pagkain", "Nhật ký thực phẩm"],
+  Date: ["日期", "Petsa", "Ngày"],
+  Food: ["食物", "Pagkain", "Thực phẩm"],
+  "Servings eaten": ["食用份数", "Dami ng serving", "Số khẩu phần"],
+  "Add food": ["添加食物", "Idagdag ang pagkain", "Thêm thực phẩm"],
+  "Daily totals": ["每日总量", "Kabuuan sa araw", "Tổng trong ngày"],
+  "Food log": ["食物记录", "Talaan ng pagkain", "Nhật ký ăn uống"],
+  "Edit daily goals": ["编辑每日目标", "Baguhin ang pang-araw-araw na layunin", "Sửa mục tiêu hằng ngày"],
+  "No data": ["暂无数据", "Walang datos", "Chưa có dữ liệu"],
+  "Incomplete label data": ["标签数据不完整", "Kulang ang datos sa label", "Thiếu dữ liệu trên nhãn"],
+  Remove: ["移除", "Alisin", "Xóa"],
+  Protein: ["蛋白质", "Protina", "Chất đạm"],
+  Fiber: ["膳食纤维", "Hibla", "Chất xơ"],
+  Calcium: ["钙", "Kalsyum", "Canxi"],
+  Iron: ["铁", "Bakal", "Sắt"],
+  Potassium: ["钾", "Potasa", "Kali"],
+  "Vitamin D": ["维生素D", "Bitamina D", "Vitamin D"],
+  "Use amounts per serving from the food label. Leave unknown amounts blank. Entries stay in this browser.": [
+    "输入标签上每份的含量。未知请留空。记录保存在此浏览器。",
+    "Ilagay ang dami bawat serving mula sa label. Iwanang blangko kung di alam. Sa browser na ito nakaimbak ang tala.",
+    "Nhập lượng mỗi khẩu phần trên nhãn. Để trống nếu chưa biết. Dữ liệu lưu trong trình duyệt này.",
+  ],
+  "Defaults are US label reference values for adults and children aged 4+. Individual needs vary.": [
+    "默认目标采用美国成人及四岁以上儿童食品标签参考值。个人需求有所不同。",
+    "Ang batayan ay mga halaga sa label sa US para sa matatanda at batang edad 4 pataas. Iba-iba ang pangangailangan.",
+    "Mặc định là giá trị tham chiếu trên nhãn Mỹ cho người lớn và trẻ từ 4 tuổi. Nhu cầu từng người khác nhau.",
+  ],
+  "Check student access and current options with the student association.": [
+    "请向学生会查询使用条件及当前服务。",
+    "Alamin sa samahan ng estudyante ang mga kondisyon at serbisyo.",
+    "Hỏi hội sinh viên về điều kiện và dịch vụ hiện có.",
+  ],
+  "Students should bring their own bags to the Administration Building, A-119.": [
+    "学生请自带购物袋前往行政楼 A-119。",
+    "Magdala ng sariling bag sa Administration Building, A-119.",
+    "Sinh viên tự mang túi đến tòa hành chính, phòng A-119.",
+  ],
+  "New students can email LaGuardia CARES for help registering for the pantry.": [
+    "新生可发邮件向 LaGuardia CARES 咨询食品站登记。",
+    "Maaaring mag-email ang mga bagong estudyante sa LaGuardia CARES para sa pagpaparehistro.",
+    "Sinh viên mới có thể gửi email cho LaGuardia CARES để đăng ký kho thực phẩm.",
+  ],
+  "Students taking credit or academic noncredit classes this term, plus current staff and faculty.": [
+    "本学期修读学分或非学分学术课程的学生及在职教职工。",
+    "Para sa kasalukuyang mag-aaral ng kursong may kredito o akademikong walang kredito, kawani at guro.",
+    "Sinh viên học lớp tín chỉ hoặc lớp học thuật không tín chỉ kỳ này, nhân viên và giảng viên hiện tại.",
+  ],
+  "Currently enrolled students. Have your student ID number ready at checkout.": [
+    "在读学生领取时请准备好学号。",
+    "Para sa naka-enroll. Ihanda ang numero ng student ID sa pagkuha.",
+    "Sinh viên đang học chuẩn bị mã số sinh viên khi nhận đồ.",
+  ],
+  "Enrolled students. Review registration and bring photo ID and your student number.": [
+    "在读学生请查看登记要求，携带带照片的证件和学号。",
+    "Para sa naka-enroll. Tingnan ang pagpaparehistro at magdala ng ID na may larawan at numero ng estudyante.",
+    "Sinh viên đang học xem thủ tục đăng ký, mang giấy tờ có ảnh và mã sinh viên.",
+  ],
+  "Students in need must schedule a time to visit the pantry.": [
+    "有需要的学生须预约领取时间。",
+    "Kailangang magpa-iskedyul ang estudyanteng nangangailangan.",
+    "Sinh viên cần hỗ trợ phải đặt giờ đến kho thực phẩm.",
+  ],
+  "Students can find groceries and ready-to-eat meals. Check access with Basic Needs.": [
+    "为学生提供食材和即食餐，请向 Basic Needs 咨询领取条件。",
+    "May mga bilihin at handang pagkain para sa estudyante. Magtanong sa Basic Needs.",
+    "Có thực phẩm và đồ ăn sẵn cho sinh viên. Hỏi Basic Needs về cách nhận.",
+  ],
+  "Register through Harvest Manitoba. Check campus pickup and ID requirements.": [
+    "请通过 Harvest Manitoba 登记并查看校园领取地点和证件要求。",
+    "Magparehistro sa Harvest Manitoba. Tingnan ang lugar ng pagkuha at kinakailangang ID.",
+    "Đăng ký qua Harvest Manitoba. Xem địa điểm nhận trong trường và giấy tờ cần thiết.",
+  ],
+  "Students with a valid UC Davis ID can use the pantry regardless of financial situation.": [
+    "持有效 UC Davis 学生证的学生均可使用，不限经济状况。",
+    "Para sa may valid na UC Davis ID anuman ang kalagayang pinansyal.",
+    "Sinh viên có thẻ UC Davis hợp lệ được sử dụng bất kể tài chính.",
+  ],
+  "Students, staff and faculty facing a short-term shortage of food.": [
+    "面临短期食物短缺的学生及教职工。",
+    "Para sa estudyante, kawani at guro na pansamantalang kulang sa pagkain.",
+    "Sinh viên, nhân viên và giảng viên tạm thời thiếu thực phẩm.",
+  ],
+  "UCF students need a valid UCF ID. Check daily limits before visiting.": [
+    "学生需持有效 UCF 证件，请先查看每日限额。",
+    "Kailangan ng valid na UCF ID. Tingnan ang limitasyon bawat araw.",
+    "Sinh viên cần thẻ UCF hợp lệ. Xem giới hạn mỗi ngày trước khi đến.",
+  ],
+  "Currently enrolled UT Austin students. Review weekly visit and monthly grocery limits.": [
+    "UT Austin 在读学生请查看每周次数和每月领取限额。",
+    "Para sa naka-enroll sa UT Austin. Tingnan ang lingguhan at buwanang limitasyon.",
+    "Sinh viên đang học tại UT Austin xem giới hạn số lần mỗi tuần và lượng thực phẩm mỗi tháng.",
+  ],
+  "Students, faculty and staff with an active WatCard can request food hampers.": [
+    "持有效 WatCard 的学生及教职工可申请食品篮。",
+    "Puwedeng humiling ng pakete ng pagkain ang estudyante, guro at kawani na may aktibong WatCard.",
+    "Sinh viên, giảng viên và nhân viên có WatCard còn hiệu lực có thể xin giỏ thực phẩm.",
+  ],
+  "Emergency food relief for the campus community. A valid campus ID is required.": [
+    "为校园成员提供紧急食品援助，须有有效校园证件。",
+    "Pang-emerhensiyang pagkain para sa komunidad ng paaralan. Kailangan ng valid na campus ID.",
+    "Hỗ trợ thực phẩm khẩn cấp cho cộng đồng trường. Cần thẻ trường hợp lệ.",
+  ],
+  "Students and community members must register and choose a pickup time. Check ID requirements.": [
+    "学生及社区成员须登记并选择领取时间，请查看证件要求。",
+    "Magparehistro at pumili ng oras ng pagkuha. Tingnan ang ID para sa estudyante at komunidad.",
+    "Sinh viên và người dân cần đăng ký và chọn giờ nhận. Xem yêu cầu giấy tờ.",
+  ],
+  "Active students who paid UVSS or GSS fees. Request a hamper and bring a valid ONECard.": [
+    "已缴 UVSS 或 GSS 费用的在读学生请申请食品篮并带有效 ONECard。",
+    "Para sa nagbayad ng UVSS o GSS fees. Humiling ng pakete at dalhin ang valid na ONECard.",
+    "Sinh viên đang học đã đóng phí UVSS hoặc GSS. Đăng ký giỏ thực phẩm và mang ONECard hợp lệ.",
+  ],
   "For CSULB students. See Food Pantry and Beach Bites.": [
     "CSULB 学生可查看食品站和 Beach Bites。",
     "Para sa mag-aaral ng CSULB. Tingnan ang Food Pantry at Beach Bites.",
@@ -1858,6 +1970,216 @@ const records = [
     "college international johor utm",
   ],
   [
+    "qcc",
+    "Queensborough Community College · Lucille A. Bova Food Pantry",
+    "New York",
+    "Pantries",
+    "www.qcc.cuny.edu/foodPantry/",
+    "Students should bring their own bags to the Administration Building, A-119.",
+    "Los estudiantes deben llevar bolsas al edificio de Administración, A-119.",
+    "college community queens cuny qcc",
+  ],
+  [
+    "laguardia",
+    "LaGuardia Community College · LaGuardia CARES",
+    "New York",
+    "Pantries",
+    "www.laguardia.edu/cares/",
+    "New students can email LaGuardia CARES for help registering for the pantry.",
+    "Los estudiantes nuevos pueden escribir a LaGuardia CARES para inscribirse en la despensa.",
+    "college community queens cuny laguardia",
+  ],
+  [
+    "portland",
+    "Portland Community College · Panther Pantry",
+    "Oregon",
+    "Pantries",
+    "www.pcc.edu/basic-needs/panther-pantry/",
+    "Students taking credit or academic noncredit classes this term, plus current staff and faculty.",
+    "Estudiantes de cursos con créditos o académicos sin créditos este período, personal y docentes actuales.",
+    "college community oregon pcc portland",
+  ],
+  [
+    "miracosta",
+    "MiraCosta College · Food Pantry",
+    "California",
+    "Pantries",
+    "www.miracosta.edu/student-services/care/food-pantry.html",
+    "Currently enrolled students. Have your student ID number ready at checkout.",
+    "Estudiantes inscritos. Ten listo tu número de estudiante al salir.",
+    "college community oceanside miracosta",
+  ],
+  [
+    "smc",
+    "Santa Monica College · Bodega",
+    "California",
+    "Pantries",
+    "www.smc.edu/student-support/health-wellbeing/basic-needs/food-security-programs.php",
+    "Enrolled students. Review registration and bring photo ID and your student number.",
+    "Estudiantes inscritos. Revisa el registro y lleva identificación con foto y número de estudiante.",
+    "college community santa monica smc",
+  ],
+  [
+    "saddleback",
+    "Saddleback College · Student Food Pantry",
+    "California",
+    "Pantries",
+    "www.saddleback.edu/student-support/basic-needs-center",
+    "Students in need must schedule a time to visit the pantry.",
+    "Estudiantes con necesidad deben reservar una hora para visitar la despensa.",
+    "college community mission viejo saddleback",
+  ],
+  [
+    "goldenwest",
+    "Golden West College · The Stand",
+    "California",
+    "Pantries",
+    "www.goldenwestcollege.edu/basic-needs/index.html",
+    "Students can find groceries and ready-to-eat meals. Check access with Basic Needs.",
+    "Hay alimentos y comidas preparadas para estudiantes. Consulta el acceso con Basic Needs.",
+    "college community huntington beach goldenwest",
+  ],
+  [
+    "rrc",
+    "Red River College Polytechnic · Food Bank",
+    "Canada",
+    "Food banks",
+    "rrcsa.ca/food-bank/",
+    "Register through Harvest Manitoba. Check campus pickup and ID requirements.",
+    "Inscríbete a través de Harvest Manitoba. Revisa los puntos de recogida y la identificación requerida.",
+    "college international community winnipeg manitoba rrc",
+  ],
+  [
+    "ucdavis",
+    "UC Davis · The Pantry",
+    "California",
+    "Pantries",
+    "thepantry.ucdavis.edu/",
+    "Students with a valid UC Davis ID can use the pantry regardless of financial situation.",
+    "Estudiantes con identificación vigente de UC Davis, sin importar su situación económica.",
+    "college davis aggie ucdavis",
+  ],
+  [
+    "uw",
+    "University of Washington · UW Food Pantry",
+    "Washington",
+    "Pantries",
+    "www.washington.edu/anyhungryhusky/the-uw-food-pantry/",
+    "Students, staff and faculty facing a short-term shortage of food.",
+    "Estudiantes, personal y docentes con falta temporal de alimentos.",
+    "college seattle husky uw",
+  ],
+  [
+    "ucf",
+    "University of Central Florida · Knights Pantry",
+    "Florida",
+    "Pantries",
+    "studentunion.ucf.edu/knights-pantry/",
+    "UCF students need a valid UCF ID. Check daily limits before visiting.",
+    "Estudiantes de UCF con identificación vigente. Consulta los límites diarios antes de ir.",
+    "college orlando knights ucf",
+  ],
+  [
+    "utaustin",
+    "University of Texas at Austin · UT Outpost",
+    "Texas",
+    "Pantries",
+    "studentexperience.utexas.edu/ss/ut-outpost",
+    "Currently enrolled UT Austin students. Review weekly visit and monthly grocery limits.",
+    "Estudiantes inscritos en UT Austin. Revisa los límites semanales y mensuales.",
+    "college austin outpost utaustin",
+  ],
+  [
+    "waterloo",
+    "University of Waterloo · WUSA Food Support Service",
+    "Canada",
+    "Food support",
+    "wusa.ca/services/student-run-services/food-support-service/",
+    "Students, faculty and staff with an active WatCard can request food hampers.",
+    "Estudiantes, docentes y personal con WatCard activa pueden solicitar cestas de alimentos.",
+    "college international ontario wusa waterloo",
+  ],
+  [
+    "calgary",
+    "University of Calgary · Campus Food Bank",
+    "Canada",
+    "Food banks",
+    "su.ucalgary.ca/programs-services/student-services/food-bank/",
+    "Emergency food relief for the campus community. A valid campus ID is required.",
+    "Ayuda alimentaria de emergencia para la comunidad universitaria. Se requiere identificación vigente del campus.",
+    "college international alberta campus calgary",
+  ],
+  [
+    "dalhousie",
+    "Dalhousie University · DSU Food Bank",
+    "Canada",
+    "Food banks",
+    "www.dsu.ca/foodbank",
+    "Students and community members must register and choose a pickup time. Check ID requirements.",
+    "Estudiantes y miembros de la comunidad deben inscribirse y elegir una hora de recogida. Consulta la identificación requerida.",
+    "college international halifax nova scotia dalhousie",
+  ],
+  [
+    "uvic",
+    "University of Victoria · UVSS Food Bank",
+    "Canada",
+    "Food banks",
+    "uvss.ca/foodbank/",
+    "Active students who paid UVSS or GSS fees. Request a hamper and bring a valid ONECard.",
+    "Estudiantes activos que pagaron cuotas de UVSS o GSS. Solicita una cesta y lleva una ONECard vigente.",
+    "college international victoria uvss uvic",
+  ],
+  [
+    "otago",
+    "University of Otago \u00b7 OUSA Foodbank",
+    "New Zealand",
+    "Food support",
+    "ousasupporthub.org.nz/money/foodbank/",
+    "Check student access and current options with the student association.",
+    "Consulta el acceso y las opciones actuales con la asociaci\u00f3n estudiantil.",
+    "college international dunedin otago",
+  ],
+  [
+    "vuw",
+    "Victoria University of Wellington \u00b7 Community Pantry",
+    "New Zealand",
+    "Food support",
+    "www.vuwsa.org.nz/community-pantry/",
+    "Check student access and current options with the student association.",
+    "Consulta el acceso y las opciones actuales con la asociaci\u00f3n estudiantil.",
+    "college international wellington vuw",
+  ],
+  [
+    "qut",
+    "Queensland University of Technology \u00b7 Guild food support",
+    "Australia",
+    "Food support",
+    "qutguild.com/foodbank/",
+    "Check student access and current options with the student association.",
+    "Consulta el acceso y las opciones actuales con la asociaci\u00f3n estudiantil.",
+    "college international brisbane qut",
+  ],
+  [
+    "qmul",
+    "Queen Mary University of London \u00b7 Food Support",
+    "UK",
+    "Food support",
+    "www.qmsu.org/advice/food/",
+    "Check student access and current options with the student association.",
+    "Consulta el acceso y las opciones actuales con la asociaci\u00f3n estudiantil.",
+    "college international london qmul",
+  ],
+  [
+    "mohawk",
+    "Mohawk College \u00b7 Food Security",
+    "Canada",
+    "Food support",
+    "mohawkstudents.ca/supports/food-security/",
+    "Check student access and current options with the student association.",
+    "Consulta el acceso y las opciones actuales con la asociaci\u00f3n estudiantil.",
+    "college international community hamilton mohawk",
+  ],
+  [
     "students",
     "USDA · SNAP",
     "USA",
@@ -1967,6 +2289,11 @@ const records = [
 }));
 
 const words = {
+  "New York": "ny nyc york",
+  Washington: "washington seattle",
+  Florida: "florida orlando",
+  Oregon: "oregon",
+  Texas: "texas",
   community: "community comunitario comunitaria",
   ...Object.fromEntries(records.filter((r) => r.school && r.id !== "students").map((r) => [r.id, r.id])),
   Australia: "australia",
@@ -2008,13 +2335,20 @@ function extract(query) {
       .replace(/食物银行|ngân hàng thực phẩm|bangko ng pagkain/gi, " bank "),
   );
   const aliases = {
+    "golden west": "goldenwest",
+    "red river": "rrc",
+    "santa monica": "smc",
+    "uc davis": "ucdavis",
+    queensborough: "qcc",
+    "ut austin": "utaustin",
+    victoria: "uvic",
     "long beach": "long beach",
     "san diego": "ucsd",
     "la plata": "unlp",
     johannesburg: "uj",
     irvine: "uci",
     riverside: "ucr",
-    pcc: "pasadena",
+    pcc: "pcc",
     foodhub: "sydney",
     triton: "ucsd",
     "franco s market": "cerritos",
@@ -2034,7 +2368,7 @@ function extract(query) {
   ];
 }
 function match(r, query, keys) {
-  const index = tokens([r.name, r.type, r.tags, r.region, r.school, r.id].join(" "));
+  const index = tokens([r.name, r.type, r.tags, r.region, r.school, r.id, r.url.split("/")[2]].join(" "));
   if (query.trim() && !keys.length && !tokens(query).length) return false;
   return keys.length
     ? keys.every((k) => tokens(k).every((w) => index.includes(w)))
@@ -2364,6 +2698,7 @@ const names = {
 };
 const translate = (x) => t(x, names[x] || x);
 const pages = {
+  tracker: ["Food Tracker", "Registro de alimentos"],
   home: ["Find food", "Buscar"],
   directory: ["Directory", "Directorio"],
   college: ["Students", "Estudiantes"],
@@ -2636,7 +2971,8 @@ function route() {
     .map(([key, title]) => `<a href="#${key}" ${key === page ? 'aria-current="page"' : ""}>${t(...title)}</a>`)
     .join("");
   const section = Object.hasOwn(titles, page) ? "catalog" : page === "about" ? "info" : page;
-  for (const id of ["home", "catalog", "sources", "info"]) $("#" + id).hidden = id !== section;
+  for (const id of ["home", "catalog", "sources", "info", "tracker"]) $("#" + id).hidden = id !== section;
+  if (section === "tracker") showTracker();
   if (section === "catalog") catalog(page);
   document.title = "Around Thee Table · " + t(...pages[page]);
   const heading = $("#" + section + " h1");
@@ -2658,6 +2994,76 @@ $("#lang").onchange = () => {
     $("#ask").dispatchEvent(new Event("input", { bubbles: true }));
   }
 };
+const nutrients = [
+  ["Protein", "Proteína", "g", 50],
+  ["Fiber", "Fibra", "g", 28],
+  ["Calcium", "Calcio", "mg", 1300],
+  ["Iron", "Hierro", "mg", 18],
+  ["Potassium", "Potasio", "mg", 4700],
+  ["Vitamin D", "Vitamina D", "µg", 20],
+];
+const foodLog = read("att-food-log", {}),
+  goals = read("att-food-goals", {});
+let logDay = new Date().toLocaleDateString("sv-SE");
+function showTracker() {
+  const host = $("#tracker"),
+    entries = foodLog[logDay] || [];
+  function fields(targets) {
+    return nutrients
+      .map(
+        ([en, es, unit, dv], i) =>
+          `<label>${t(en, es)} (${unit})<input type="number" name="n${i}" min="${targets ? "0.001" : "0"}" max="1000000" step="any" ${targets ? "required" : ""} value="${targets ? Number(goals[i] || dv) : ""}"></label>`,
+      )
+      .join("");
+  }
+  host.innerHTML = `<h1>${t(...pages.tracker)}</h1><p>${t("Use amounts per serving from the food label. Leave unknown amounts blank. Entries stay in this browser.", "Usa las cantidades por porción de la etiqueta. Deja en blanco los valores desconocidos. Los datos quedan en este navegador.")}</p>
+ <label>${t("Date", "Fecha")} <input type="date" id="log-day" value="${logDay}"></label>
+ <form class="search-panel" id="food-entry"><div class="controls"><label>${t("Food", "Alimento")}<input name="food" maxlength="100" required></label><label>${t("Servings eaten", "Porciones consumidas")}<input name="servings" type="number" min=".001" max="1000" step="any" value="1" required></label></div><div class="controls">${fields(false)}</div><button class="primary">${t("Add food", "Añadir alimento")}</button></form>
+ <h2>${t("Daily totals", "Totales diarios")}</h2><div class="results">${nutrients
+   .map(([en, es, unit, dv], i) => {
+     const known = entries.filter((r) => r.values[i] != null),
+       sum = known.reduce((v, r) => v + r.values[i] * r.servings, 0),
+       goal = goals[i] || dv;
+     return `<article class="card"><b>${t(en, es)}</b><p>${known.length ? Number(sum.toFixed(2)) + " / " + goal + " " + unit + " · " + Math.round((sum / goal) * 100) + "%" : t("No data", "Sin datos")}</p><progress aria-label="${t(en, es)}" max="${goal}" value="${Math.min(sum, goal)}"></progress>${known.length < entries.length ? t("Incomplete label data", "Datos incompletos") : ""}</article>`;
+   })
+   .join(
+     "",
+   )}</div><details><summary>${t("Edit daily goals", "Editar metas diarias")}</summary><p>${t("Defaults are US label reference values for adults and children aged 4+. Individual needs vary.", "Las metas iniciales son valores de referencia de EE. UU. para adultos y niños desde los 4 años. Las necesidades varían.")} <a href="https://www.fda.gov/food/nutrition-facts-label/daily-value-nutrition-and-supplement-facts-labels" target="_blank" rel="noreferrer">FDA ↗</a></p><form id="goal-form"><div class="controls">${fields(true)}</div><button class="secondary">${t("Save", "Guardar")}</button></form></details>
+ <h2>${t("Food log", "Registro")}</h2>${entries.map((r, i) => `<p>${esc(r.food)} × ${Number(r.servings)} <button class="secondary" data-remove="${i}">${t("Remove", "Eliminar")}</button></p>`).join("")}`;
+  $("#log-day").onchange = (e) => {
+    if (e.target.value) {
+      logDay = e.target.value;
+      showTracker();
+    }
+  };
+  $("#food-entry").onsubmit = (e) => {
+    e.preventDefault();
+    const f = e.target.elements;
+    if (!f.food.value.trim()) return;
+    entries.push({
+      food: f.food.value.trim(),
+      servings: f.servings.valueAsNumber,
+      values: nutrients.map((_, i) => (f["n" + i].value === "" ? null : f["n" + i].valueAsNumber)),
+    });
+    foodLog[logDay] = entries;
+    write("att-food-log", foodLog);
+    showTracker();
+  };
+  $("#goal-form").onsubmit = (e) => {
+    e.preventDefault();
+    nutrients.forEach((_, i) => (goals[i] = e.target.elements["n" + i].valueAsNumber));
+    write("att-food-goals", goals);
+    showTracker();
+  };
+  host.querySelectorAll("[data-remove]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        entries.splice(Number(b.dataset.remove), 1);
+        write("att-food-log", foodLog);
+        showTracker();
+      }),
+  );
+}
 window.onhashchange = route;
 locale();
 route();

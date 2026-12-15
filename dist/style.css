@@ -906,3 +906,4 @@ h1:focus {
 .search-controls label:first-child{flex:2 1 245px}
 .search-controls label{min-width:0;max-width:100%}
 @media(max-width:720px){.search-controls label:first-child{flex-basis:100%}}
+.photo-assist{padding:12px 0;border-bottom:1px solid var(--line)}.photo-assist summary{font-weight:700;cursor:pointer}.photo-assist label{display:block;margin:12px 0}.photo-assist textarea{display:block;width:100%;font:inherit}.photo-assist input,.photo-assist select{max-width:100%}.chat-answer{border-left:3px solid var(--lime);padding:8px 14px;margin:12px 0;overflow-wrap:anywhere}

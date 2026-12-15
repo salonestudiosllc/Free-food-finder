@@ -917,6 +917,7 @@ h1:focus {
 .search-controls label:first-child{flex:2 1 245px}
 .search-controls label{min-width:0;max-width:100%}
 @media(max-width:720px){.search-controls label:first-child{flex-basis:100%}}
+.photo-assist{padding:12px 0;border-bottom:1px solid var(--line)}.photo-assist summary{font-weight:700;cursor:pointer}.photo-assist label{display:block;margin:12px 0}.photo-assist textarea{display:block;width:100%;font:inherit}.photo-assist input,.photo-assist select{max-width:100%}.chat-answer{border-left:3px solid var(--lime);padding:8px 14px;margin:12px 0;overflow-wrap:anywhere}
 </style>
   </head>
   <body data-offline>
@@ -3053,6 +3054,7 @@ function route() {
     .join("");
   const section = Object.hasOwn(titles, page) ? "catalog" : page === "about" ? "info" : page;
   for (const id of ["home", "catalog", "sources", "info", "tracker"]) $("#" + id).hidden = id !== section;
+  if (section === "home") homeChat();
   if (section === "tracker") showTracker();
   if (section === "catalog") catalog(page);
   document.title = "Around Thee Table · " + t(...pages[page]);
@@ -3117,6 +3119,7 @@ function showTracker() {
       showTracker();
     }
   };
+  attachPhotoAssist();
   $("#food-entry").onsubmit = (e) => {
     e.preventDefault();
     const f = e.target.elements;
@@ -3145,6 +3148,168 @@ function showTracker() {
       }),
   );
 }
+function labelAmounts(text) {
+  const rows = [
+    /\b(?:protein|prote[ií]na[s]?)\b/i,
+    /\b(?:dietary fiber|fibre|fiber|fibra(?: alimentaria)?)\b/i,
+    /\b(?:calcium|calcio)\b/i,
+    /\b(?:iron|hierro)\b/i,
+    /\b(?:potassium|potasio)\b/i,
+    /\b(?:vitamin D|vitamina D)\b/i,
+  ];
+  return rows.map((pattern, i) => {
+    const end = text.match(pattern);
+    if (!end) return null;
+    const amount = text
+      .slice(end.index + end[0].length)
+      .match(/^\s*[:–-]?\s*(\d+(?:[.,]\d+)?)\s*(mcg|[µμ]g|mg|g)\b/i);
+    if (!amount) return null;
+    const scale = { g: 1, mg: 0.001, mcg: 0.000001, µg: 0.000001, μg: 0.000001 };
+    const number =
+      (Number(amount[1].replace(",", ".")) * scale[amount[2].toLowerCase()]) /
+      [1, 1, 0.001, 0.001, 0.001, 0.000001][i];
+    return Number.isFinite(number) && number <= 1000000 ? Number(number.toFixed(4)) : null;
+  });
+}
+function attachPhotoAssist() {
+  const form = $("#food-entry");
+  form.insertAdjacentHTML(
+    "afterbegin",
+    `<details class="photo-assist"><summary>${t("Scan a label or food photo", "Escanear etiqueta o foto")}</summary><p>${t("Photos stay on this device. Choose label text or a food name. Review suggestions and confirm the serving size.", "Las fotos quedan en este dispositivo. Revisa las sugerencias y confirma la porción.")}</p><label>${t("Photo type", "Tipo de foto")} <select id="photo-kind"><option value="label">${t("Nutrition label", "Etiqueta nutricional")}</option><option value="food">${t("Food photo", "Foto del alimento")}</option></select></label><label>${t("Choose photo", "Elegir foto")} <input type="file" id="meal-photo" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="secondary" id="scan-photo">${t("Analyze on device", "Analizar en el dispositivo")}</button><p role="status" id="photo-msg"></p><label>${t("Label text (scan or paste from your phone)", "Texto de etiqueta (escanea o pega desde el teléfono)")}<textarea id="label-text" rows="4" maxlength="12000"></textarea></label><button type="button" id="fill-label" class="secondary">${t("Fill empty fields", "Rellenar campos vacíos")}</button></details>`,
+  );
+  const box = $("#label-text"),
+    msg = $("#photo-msg"),
+    button = $("#scan-photo"),
+    file = $("#meal-photo"),
+    kind = $("#photo-kind");
+  $("#fill-label").onclick = () => {
+    let count = 0;
+    labelAmounts(box.value).forEach((v, i) => {
+      const input = form.elements["n" + i];
+      if (v != null && !input.value) {
+        input.value = v;
+        count++;
+      }
+    });
+    msg.textContent = t("Fields filled", "Campos rellenados") + " · " + count;
+  };
+  button.onclick = async () => {
+    const photo = file.files[0];
+    if (!photo || photo.size > 12 * 1024 * 1024) {
+      msg.textContent = t("Choose an image under 12 MB.", "Elige una imagen de menos de 12 MB.");
+      return;
+    }
+    let session, bitmap;
+    button.disabled = file.disabled = kind.disabled = true;
+    try {
+      bitmap = await createImageBitmap(photo);
+      const ratio = Math.min(1, 1800 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+      canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      let answer = "";
+      if (kind.value === "label" && window.TextDetector) {
+        try {
+          answer = (await new TextDetector().detect(canvas)).map((x) => x.rawValue).join("\n");
+        } catch {}
+      }
+      if (!answer) {
+        const ai = window.LanguageModel,
+          options = {
+            expectedInputs: [{ type: "image" }],
+            expectedOutputs: [{ type: "text", languages: ["en"] }],
+          };
+        if (!ai || (await ai.availability(options)) === "unavailable") throw Error();
+        msg.textContent = t("Preparing the browser model…", "Preparando el modelo del navegador…");
+        session = await ai.create(options);
+        answer = await session.prompt([
+          {
+            role: "user",
+            content: [
+              {
+                type: "text",
+                value:
+                  kind.value === "food"
+                    ? "Suggest only the visible food name in at most eight words. If unclear return UNKNOWN."
+                    : "Transcribe nutrient names and measured amounts per serving exactly as printed, one per line. Keep units. Omit unreadable values, percentages, estimates, and per-container amounts. If serving basis unclear return UNKNOWN.",
+              },
+              { type: "image", value: canvas },
+            ],
+          },
+        ]);
+      }
+      if (!answer.trim() || answer.trim() === "UNKNOWN") throw Error();
+      if (kind.value === "label") {
+        box.value = answer.slice(0, 12000);
+        msg.textContent = t(
+          "Review the text, then fill empty fields.",
+          "Revisa el texto y rellena los campos vacíos.",
+        );
+      } else {
+        if (!form.elements.food.value) form.elements.food.value = answer.trim().slice(0, 100);
+        msg.textContent = t(
+          "Review the food name. Enter nutrients from its label.",
+          "Revisa el nombre. Introduce nutrientes de la etiqueta.",
+        );
+      }
+    } catch {
+      msg.textContent = t(
+        "Photo analysis unavailable here. Copy label text with your phone and paste it below, or enter the food name.",
+        "Análisis no disponible. Copia y pega el texto de la etiqueta o escribe el nombre del alimento.",
+      );
+    } finally {
+      session?.destroy();
+      bitmap?.close();
+      button.disabled = file.disabled = kind.disabled = false;
+    }
+  };
+}
+function homeChat() {
+  const home = $("#home");
+  let pane = $("#help-chat");
+  if (!pane) {
+    pane = document.createElement("section");
+    pane.id = "help-chat";
+    pane.className = "search-panel";
+    home.querySelector(".search-panel").after(pane);
+  }
+  pane.innerHTML = `<h2>${t("Resource chat", "Chat de recursos")}</h2><p>${t("Ask about a campus, food banks, or benefits. Replies use keywords and the local directory.", "Pregunta por un campus, bancos de alimentos o beneficios. Las respuestas usan palabras clave y el directorio local.")}</p><div id="chat-log" role="log" aria-live="polite"></div><form id="chat-form" class="controls"><label>${t("Your question", "Tu pregunta")}<input name="question" maxlength="250" required></label><button class="primary">${t("Ask", "Preguntar")}</button></form>`;
+  const log = $("#chat-log");
+  $("#chat-form").onsubmit = (e) => {
+    e.preventDefault();
+    const input = e.target.elements.question,
+      q = input.value.trim();
+    if (!q) return;
+    const keys = extract(q),
+      found = records.filter((r) => match(r, q, keys));
+    const reply = document.createElement("div");
+    reply.className = "chat-answer";
+    const prompt = document.createElement("b");
+    prompt.textContent = q;
+    reply.append(prompt);
+    const body = document.createElement("p");
+    body.textContent = found.length
+      ? t("Matching resources", "Recursos coincidentes") + " · " + found.length
+      : t(
+          "Try a campus name, SNAP, or a region. For nearby places, use the ZIP search above.",
+          "Prueba el nombre del campus, SNAP o una región. Para lugares cercanos, usa la búsqueda por código postal.",
+        );
+    reply.append(body);
+    for (const r of found.slice(0, 4)) {
+      const link = document.createElement("a");
+      link.href = r.url;
+      link.textContent = r.name + " ↗";
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      reply.append(link, document.createElement("br"));
+    }
+    log.append(reply);
+    if (log.children.length > 4) log.firstElementChild.remove();
+    input.value = "";
+  };
+}
+
 window.onhashchange = route;
 locale();
 route();

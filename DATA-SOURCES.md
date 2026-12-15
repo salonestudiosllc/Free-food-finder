@@ -86,3 +86,12 @@ UTM Student Affairs contact details were checked on the [campus welfare page](ht
 - [Queensland University of Technology · Guild food support](https://qutguild.com/foodbank/)
 - [Queen Mary University of London · Food Support](https://www.qmsu.org/advice/food/)
 - [Mohawk College · Food Security](https://mohawkstudents.ca/supports/food-security/)
+
+- [Foodbank Australia · Find Food](https://findfood.foodbank.org.au/)
+- [Tafel Deutschland · Tafel-Suche](https://www.tafel.de/ueber-uns/die-tafeln/tafel-suche)
+- [Daily Bread · Toronto Food Bank Finder](https://www.dailybread.ca/need-food/programs-by-location/)
+- [Food Banks BC · Find a Food Bank](https://foodbanksbc.com/find-a-food-bank/)
+- [Food Bank For NYC · Find Food](https://www.foodbanknyc.org/find-food/)
+- [Greater Chicago Food Depository · Find Food](https://www.chicagosfoodbank.org/find-food-2/)
+- [San Francisco-Marin Food Bank · Find Free Food](https://www.sfmfoodbank.org/find-food/)
+- [Capital Area Food Bank · DC Region](https://www.capitalareafoodbank.org/find-food-assistance/)

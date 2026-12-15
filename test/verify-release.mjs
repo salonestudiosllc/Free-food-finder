@@ -94,7 +94,7 @@ const range = {
 assert.equal(normalize(range, [0, 0]).length, 1);
 assert.equal(normalize(range, [0, 0], 500).length, 1);
 assert.equal(normalize(range, [0, 0], 25).length, 3);
-assert.equal(new Set(records.map((r) => r.url)).size, 49);
+assert.equal(new Set(records.map((r) => r.url)).size, 57);
 for (const q of [
   "I need a college pantry",
   "Necesito una despensa universitaria",
@@ -168,7 +168,7 @@ for (const r of records) {
   assert.ok(r.name && r.en && r.es && url.hostname);
 }
 for (const [term, count] of [
-  ["New York", 2],
+  ["New York", 3],
   ["Texas", 1],
   ["Santa Monica", 1],
   ["PCC", 2],

@@ -37,7 +37,7 @@ with sync_playwright() as pw:
                     find('#reset').click()
                     assert 'Viking Vault' in find('#cards').inner_text()
                 if name=='directory':
-                    assert find('#cards article').count()==49
+                    assert find('#cards article').count()==57
                     find('#ask').fill(find('#ask').get_attribute('placeholder'))
                     assert find('#cards article').count()==23,(lang,find('#matches').inner_text())
             print(width,lang,find('#catalog h1').inner_text())

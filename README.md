@@ -2,7 +2,7 @@
 
 **Making free food as easy to find as a restaurant.**
 
-A Long Beach City College Fundamentals of Generative AI portfolio demonstration from SALONE STUDIOS LLC. This branch extends USA Food Finder at commit 179e6ae. The [existing public site](https://usa-food-finder.higgsfield.app/) is a separate release.
+A Long Beach City College Fundamentals of Generative AI portfolio demonstration from SALONE STUDIOS LLC. This branch extends USA Food Finder at commit 179e6ae. [FreeFoodFinder live site](https://freefoodfinder.higgsfield.app/) · [FreeFoodFinder student demo](https://freefoodfinder.higgsfield.app/FreeFoodFinder#college)
 
 ## Present offline
 

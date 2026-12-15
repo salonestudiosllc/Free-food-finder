@@ -18,3 +18,7 @@ Run npm run build and npm start. In another terminal run npm run check, npm test
 |Offline|Managed Chromium blocked direct file navigation. Loaded the generated self-contained HTML into a fresh offline Chromium context. Navigation, Spanish and English switching, LBCC search and planning passed with live form hidden. Local-file storage persistence is browser dependent.|
 
 Earlier failures included missing proxy support for Node fetch and a browser test referencing the previous online tab. The proxy configuration and test binding were corrected. The completed browser run reported no uncaught page errors. Automated layout checks do not replace accessibility review. See TRACKER.md for remaining work.
+
+## FreeFoodFinder production check
+
+After the address change, HTTPS requests succeeded for the new homepage and hosted demo. Chromium passed the route, translation, school filter, Findhelp destination, planner, print, 25-mile live search and saved-place checks after waiting for navigation to initialize. The managed browser required a test-only certificate exception for the workspace proxy. The hosted demo opened Students with 20 entries and filtered to UTM for Malaysia. The downloadable GitHub file matched the standalone build. The hosted version includes scripts injected by Higgsfield.

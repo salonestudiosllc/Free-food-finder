@@ -1,5 +1,7 @@
 # Around Thee Table · Five minutes at LBCC
 
+[FreeFoodFinder live site](https://freefoodfinder.higgsfield.app/) · [FreeFoodFinder classroom demo](https://freefoodfinder.higgsfield.app/FreeFoodFinder#college)
+
 Before class, open the downloaded FreeFoodFinder.html file in a second desktop tab, choose Students and leave it ready. In the server tab choose English. Keep your personal address and location off the projector. Use ZIP 90804. Practice closing print preview with Escape.
 
 ## 0:00–0:35 · The problem

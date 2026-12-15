@@ -2,7 +2,7 @@
 
 An open-source, dark-mode website for finding food assistance within five miles of any U.S. ZIP code or browser-provided location.
 
-**Live website:** https://usa-food-finder.higgsfield.app
+**Live website:** https://freefoodfinder.higgsfield.app
 
 Created for SALONE STUDIOS LLC with AI-assisted implementation. This repository is a portable version of the current national website. The frontend search script, filtering logic, and stylesheet match the live Higgsfield site byte for byte. The API logic is the JavaScript version used to create the live TypeScript handler. Hosting adapters differ; changing GitHub does not automatically redeploy the live site. The original repository README is preserved in ORIGINAL-README.md.
 

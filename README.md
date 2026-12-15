@@ -39,3 +39,7 @@ Edit dist/index.html, dist/style.css and dist/*.js directly. src/api.mjs handles
 Directory queries stay in the browser. Nearby searches send location information via the server to Census or Feed America. The app does not persist a search history. Infrastructure and external services may log requests. Saved listing data, language and planner choices use local storage. Clear site data on shared computers. No account, tracking script, model API or automatic location lookup is required.
 
 Original code is covered by the [MIT license](LICENSE). Provider data has separate terms. See [historical README](ORIGINAL-README.md).
+
+[Food Tracker](https://freefoodfinder.higgsfield.app/#tracker) logs label values for six nutrients by date and serving quantity. The default comparison uses US FDA Daily Values. Goals are editable and entries stay in browser storage. Blank nutrient values produce an incomplete-data indicator. Individual needs vary.
+
+The [link review](LINK-REVIEW.md) covers the 57 curated records, including 40 campus programs. Nearby search results vary by location.

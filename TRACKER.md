@@ -5,7 +5,7 @@ December 15, 2026 · Classroom branch. Estimates are engineering effort for comp
 | Priority | Delivered scope | Evidence | Estimate |
 |---|---|---|---|
 |1–2|Brand, mission, responsive homepage|Desktop visual check and width tests|3–5 h|
-|3–4|National, international and student directories|49 official destinations reviewed, 41 student cards tested|4–6 h|
+|3–4|National, international and student directories|57 official destinations reviewed, 41 student cards tested|4–6 h|
 |5–6|Categories, combined filters, 5/25-mile selection|Filter, live search and synthetic boundary tests|3–5 h|
 |7–8|Plans, dates and favorites|Browser reload and removal checks|3–5 h|
 |9|Print and PDF through browser|Generated PDF text reviewed|1–2 h|

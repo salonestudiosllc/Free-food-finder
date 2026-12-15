@@ -32,7 +32,7 @@ Reviewed HTTP destinations and page topics for all 57 curated records. Counts re
 | [Official page](https://www.goldenwestcollege.edu/basic-needs/index.html) | 200 | Student Basic Needs  /  Golden West College |
 | [Official page](https://rrcsa.ca/food-bank/) | 200 | Food Bank - Red River College Students' Association |
 | [Official page](https://thepantry.ucdavis.edu/) | 200 | The Pantry  /  ASUCD |
-| [Official page](https://www.washington.edu/anyhungryhusky/the-uw-food-pantry/) | 503 | Reviewed page content |
+| [Official page](https://www.washington.edu/anyhungryhusky/the-uw-food-pantry/) | 503, then 200 on retry | The UW Food Pantry – Any Hungry Husky |
 | [Official page](https://studentunion.ucf.edu/knights-pantry/) | 200 | Knights Pantry • Student Union • UCF |
 | [Official page](https://studentexperience.utexas.edu/ss/ut-outpost) | 200 | UT Outpost  /  Texas Student Experience |
 | [Official page](https://wusa.ca/services/student-run-services/food-support-service/) | 200 | Food Support Service – Waterloo Undergraduate Student Association |

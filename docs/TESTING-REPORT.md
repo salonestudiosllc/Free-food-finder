@@ -46,7 +46,7 @@ Date: 2026-12-15 · Branch: `feature/around-thee-table-portfolio` · Node.js 22.
 | 19 | **LIVE** NL query "hot meals near 90813" returns real records | ✅ |
 | 20 | **LIVE** geolocation with test coordinates near LBCC | ✅ |
 | 21 | iPhone 13: no horizontal overflow on all 10 pages | ✅ |
-| 22 | One `<h1>` per page, every input/select labelled, no touch target under 36px | ✅ |
+| 22 | One `<h1>` per page, every input/select labelled, no touch target under 44px | ✅ |
 | 23 | Service worker active; app shell loads with the browser offline | ✅ |
 | 24 | No JavaScript errors on any page | ✅ |
 

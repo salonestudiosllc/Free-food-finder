@@ -179,8 +179,8 @@ await check('accessibility basics: one h1 per page, labelled controls, touch tar
   const unlabeled = await page.evaluate(() => [...document.querySelectorAll('input,select')].filter(el => !el.labels?.length && !el.getAttribute('aria-label')).map(el => el.id));
   expect(unlabeled.length === 0, 'unlabeled: ' + unlabeled.join(','));
   await pp.goto(base + '/#/find?demo=1'); await pp.waitForSelector('#results .card');
-  const small = await pp.evaluate(() => [...document.querySelectorAll('button:not([hidden]),a.primary,a.secondary')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 36).length);
-  expect(small === 0, small + ' touch targets under 36px');
+  const small = await pp.evaluate(() => [...document.querySelectorAll('button:not([hidden]),a.primary,a.secondary,select,input:not([type=checkbox])')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 44).length);
+  expect(small === 0, small + ' touch targets under 44px');
 });
 await check('service worker registers (offline shell)', async () => {
   await page.goto(base + '/#/home');

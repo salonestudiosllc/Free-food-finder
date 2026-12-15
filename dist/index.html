@@ -1,6 +1,300 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101b15"><meta name="description" content="Search U.S. ZIP codes for food pantries, hot meals, mobile pantries, food banks, and community fridges within five miles."><title>USA Food Finder · United States</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="./"><span class="logo" aria-hidden="true">↗</span>USA Food Finder<span class="city">NATIONWIDE</span></a><a class="help" href="tel:211">Need help? Call 211 ↗</a></header>
-<main><section class="hero"><div><p class="eyebrow">A LITTLE HELP. CLOSE TO HOME.</p><h1>Good food.<br><em>Within reach.</em></h1><p class="intro">Search a U.S. address or ZIP code for free-food assistance. Explore food pantries, warm meals, mobile pantries, and community fridges within five miles.</p><div class="trust"><span>✓ Free assistance</span><span>⌖ Five-mile search</span><span>↗ Provider sources</span></div></div><aside class="hero-art" aria-label="Local food assistance"><div class="orbit">✳</div><div class="art-caption">A place at the table.<br><small>For you. For your neighbors.</small></div><span class="small-label">NEIGHBORS ACROSS AMERICA</span></aside></section>
-<section class="search-panel" aria-label="Search for food"><div class="panel-title"><h2>Where should we look?</h2><span class="radius">5-mile radius</span></div><form id="location-form"><label for="location">U.S. street address or ZIP code</label><div class="location-row"><input id="location" maxlength="100" placeholder="Enter street address, city and state, or ZIP" autocomplete="off" required><button class="primary" type="submit">Find food nearby ↗</button><button id="locate" type="button" class="secondary">⌖ Use my location</button></div></form><div id="address-choices" aria-label="Matching addresses"></div><p id="status" role="status" aria-live="polite"></p><p class="micro">Five miles means straight-line distance. ZIP searches start at an approximate ZIP center. Address lookup uses the U.S. Census Geocoder; directory searches send coordinates or ZIP to Feed America. This app does not save your search location.</p></section>
-<section class="directory" aria-label="Food directory"><div class="section-head"><div><p class="eyebrow">SEARCH THE NATIONAL DIRECTORY</p><h2>Food assistance nearby</h2></div><button class="secondary" id="saved" aria-pressed="false">♡ Saved places</button></div><div class="tools"><div class="filters" aria-label="Food type"><button data-type="All" class="selected" aria-pressed="true">All resources</button><button data-type="food_pantry" aria-pressed="false">Groceries</button><button data-type="soup_kitchen" aria-pressed="false">Hot meals</button><button data-type="mobile_pantry" aria-pressed="false">Mobile pantries</button><button data-type="community_fridge" aria-pressed="false">Community fridges</button><button data-type="food_bank" aria-pressed="false">Food banks</button></div><label class="keyword"><span class="sr-only">Search names, ZIP codes, or services</span><input id="keyword" type="search" placeholder="Search names or services…"></label><label class="source-select">Record source <select id="source-filter"><option value="All">All record sources</option></select></label></div><p id="count" role="status"></p><div id="results" class="results"></div></section>
-<section class="about"><span class="info-icon">i</span><div><h2>Know before you go</h2><p>National search requests current directory records from <a href="https://feedam.org" target="_blank" rel="noopener">Feed America (feedam.org, EIN 92-1761881)</a>, an independent publisher distinct from Feeding America. Records include their original source label and publisher-reported verification date. Many listings are not independently verified by us. Call to confirm hours, eligibility, and availability.</p><p>Only food pantries, food banks, mobile pantries, soup kitchens, and community fridges are included. SNAP retailers and health centers are excluded. Some food banks serve partner agencies rather than individuals. The source can return a limited subset; displayed records are sorted by approximate straight-line distance, not route length.</p><p>Data attribution: Feed America, feedam.org, EIN 92-1761881. <a href="https://feedam.org/terms" target="_blank" rel="noopener">CC BY 4.0 / terms</a>. Saved listings stay in this browser. Data is fetched when you search; inventory is not live. Address coordinates are approximate, based on Census address ranges.</p></div></section><section class="more" id="directories"><div><p class="eyebrow">NEED ANOTHER OPTION?</p><h2>There’s more help out there.</h2><p>Open another directory’s own search or speak to someone about local assistance. External directories use their own filters and distances; their records are not imported here.</p></div><div><a class="primary" href="https://www.feedingamerica.org/find-your-local-foodbank" target="_blank" rel="noopener">National food banks ↗</a><a class="secondary" href="https://www.findhelp.org/food" target="_blank" rel="noopener">Findhelp food search ↗</a><a class="secondary" href="https://foodfinders.org/find-food/" target="_blank" rel="noopener">SoCal Food Finders ↗</a><a class="secondary" href="https://foodoasis.la/" target="_blank" rel="noopener">Food Oasis LA ↗</a><a class="secondary" href="https://www.lafoodbank.org/find-food/pantry-locator/" target="_blank" rel="noopener">LA Food Bank ↗</a><a class="secondary" href="tel:211">Call 211 ↗</a></div></section></main><footer><strong>USA Food Finder</strong><span>Built for neighbors across the U.S.</span><button id="print" class="text-button">Print this list ↗</button></footer><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f4e55">
+<meta name="description" content="Around Thee Table: making free food as easy to find as a restaurant. Search U.S. ZIP codes for food pantries, hot meals, mobile pantries, food banks, and community fridges.">
+<title>Around Thee Table · Free food, easy to find</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#/home" aria-label="Around Thee Table home">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#1f4e55"/><circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="3"/><circle cx="24" cy="24" r="6" fill="#f2b880"/><path d="M8 14v8M6 14v5a2 2 0 0 0 4 0v-5M40 14c-3 2-3 7 0 8v6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+      <span><strong>Around Thee Table</strong><small data-i18n="tagline">Free food, easy to find</small></span>
+    </a>
+    <div class="bar-tools">
+      <label class="lang"><span class="sr-only" data-i18n="lang_label">Language</span>
+        <select id="lang" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Español</option></select>
+      </label>
+      <a class="help" href="tel:211" data-i18n="help211">Need help? Call 211</a>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <a href="#/home" data-i18n="nav_home">Home</a>
+    <a href="#/find" data-i18n="nav_find">Find food</a>
+    <a href="#/ask" data-i18n="nav_ask">Smart search</a>
+    <a href="#/directory" data-i18n="nav_directory">Directory</a>
+    <a href="#/college" data-i18n="nav_college">College students</a>
+    <a href="#/planner" data-i18n="nav_planner">My plan</a>
+    <a href="#/saved" data-i18n="nav_saved">Saved</a>
+    <a href="#/sources" data-i18n="nav_sources">Sources</a>
+    <a href="#/about" data-i18n="nav_about">About</a>
+    <a href="#/tracker" data-i18n="nav_tracker">Progress</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+<div id="offline-banner" class="banner" role="status" hidden></div>
+
+<!-- HOME -->
+<section data-route="home" class="page" aria-labelledby="home-h">
+  <div class="hero">
+    <div>
+      <p class="eyebrow" data-i18n="hero_eyebrow">AROUND THEE TABLE</p>
+      <h1 id="home-h" data-i18n="hero_title">Making free food as easy to find as a restaurant.</h1>
+      <p class="intro" data-i18n="hero_intro">Search food pantries, hot meals, mobile pantries, and community fridges near any U.S. ZIP code — with the source and verification date of every record.</p>
+      <div class="cta-row">
+        <a class="primary" href="#/find" data-i18n="cta_find">Find food near me</a>
+        <a class="secondary" href="#/college" data-i18n="cta_college">College student help</a>
+        <a class="secondary" href="#/ask" data-i18n="cta_ask">Try natural-language search</a>
+      </div>
+      <button type="button" class="text-button" id="home-demo" data-i18n="cta_demo">Offline demo (ZIP 90808)</button>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="table-art"><span class="plate"></span><span class="seat s1"></span><span class="seat s2"></span><span class="seat s3"></span><span class="seat s4"></span></div>
+      <p class="hero-quote">“There’s always room<br>around thee table.”</p>
+    </div>
+  </div>
+  <h2 data-i18n="home_cats">Kinds of help</h2>
+  <div class="cat-grid">
+    <a class="cat" href="#/find?type=food_pantry"><strong data-i18n="cat_groceries">Groceries</strong><span data-i18n="cat_groceries_d">Food pantries</span></a>
+    <a class="cat" href="#/find?type=soup_kitchen"><strong data-i18n="cat_meals">Hot meals</strong><span data-i18n="cat_meals_d">Soup kitchens &amp; meal sites</span></a>
+    <a class="cat" href="#/find?type=mobile_pantry"><strong data-i18n="cat_mobile">Mobile pantries</strong><span data-i18n="cat_mobile_d">Scheduled distributions</span></a>
+    <a class="cat" href="#/find?type=community_fridge"><strong data-i18n="cat_fridge">Community fridges</strong><span data-i18n="cat_fridge_d">Take what you need</span></a>
+    <a class="cat" href="#/find?type=food_bank"><strong data-i18n="cat_banks">Food banks</strong><span data-i18n="cat_banks_d">Often supply agencies</span></a>
+    <a class="cat elig" href="#/find?program=school"><strong data-i18n="cat_school">School meals</strong><span data-i18n="cat_school_d">For enrolled students</span></a>
+    <a class="cat elig" href="#/find?program=wic"><strong data-i18n="cat_wic">WIC stores</strong><span data-i18n="cat_wic_d">For WIC participants</span></a>
+    <a class="cat elig" href="#/find?program=rmp"><strong data-i18n="cat_rmp">Restaurant meals</strong><span data-i18n="cat_rmp_d">SNAP program with eligibility rules</span></a>
+  </div>
+  <h2 data-i18n="home_how">How it works</h2>
+  <div class="steps">
+    <div><h3 data-i18n="how1_t">1. Search</h3><p data-i18n="how1_d">Enter a ZIP code or address, or use your location.</p></div>
+    <div><h3 data-i18n="how2_t">2. Compare</h3><p data-i18n="how2_d">Filter by type, distance, and publisher verification. Every card shows its source.</p></div>
+    <div><h3 data-i18n="how3_t">3. Plan</h3><p data-i18n="how3_d">Save places, build a weekly plan, and print or export it to PDF.</p></div>
+  </div>
+  <div class="notice">
+    <h2 data-i18n="home_honest_t">What this app does — and doesn’t — do</h2>
+    <p data-i18n="home_honest_d">Records come from an independent public directory. We show who published each record and when it was last verified. We do not confirm live hours or inventory: always call before you go.</p>
+  </div>
+</section>
+
+<!-- FIND FOOD (original search, extended) -->
+<section data-route="find" class="page" aria-labelledby="find-h" hidden>
+  <section class="search-panel" aria-label="Search for food">
+    <div class="panel-title"><div><p class="eyebrow" data-i18n="find_eyebrow">SEARCH THE NATIONAL DIRECTORY</p><h1 id="find-h" data-i18n="find_title">Where should we look?</h1></div><span class="radius" data-i18n="radius">5-mile radius</span></div>
+    <form id="location-form">
+      <label for="location" data-i18n="loc_label">U.S. street address or ZIP code</label>
+      <div class="location-row">
+        <input id="location" maxlength="100" placeholder="Enter street address, city and state, or ZIP" data-i18n-ph="loc_ph" autocomplete="off" required>
+        <button class="primary" type="submit" data-i18n="btn_find">Find food nearby</button>
+        <button id="locate" type="button" class="secondary" data-i18n="btn_locate">Use my location</button>
+      </div>
+      <div class="row-2">
+        <label for="program"><span data-i18n="program_label">Program</span>
+          <select id="program">
+            <option value="free" data-i18n="prog_free">Free food (pantries, meals, fridges)</option>
+            <option value="school" data-i18n="prog_school">School meals (enrolled students)</option>
+            <option value="wic" data-i18n="prog_wic">WIC-authorized stores</option>
+            <option value="rmp" data-i18n="prog_rmp">SNAP Restaurant Meals (eligibility rules)</option>
+          </select>
+        </label>
+        <button id="demo" type="button" class="text-button" data-i18n="btn_demo">Use offline demo data</button>
+      </div>
+    </form>
+    <div id="address-choices" aria-label="Matching addresses"></div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <p class="micro" data-i18n="micro">Five miles means straight-line distance. Address lookup uses the U.S. Census Geocoder; directory searches send coordinates or ZIP to Feed America. This app does not save your search location.</p>
+  </section>
+
+  <section class="directory" aria-label="Food directory">
+    <div class="section-head"><h2 data-i18n="results_title">Results</h2>
+      <div class="head-actions"><button class="secondary" id="saved" aria-pressed="false" data-i18n="nav_saved">Saved</button><button class="secondary" id="print" data-i18n="btn_print">Print</button><button class="secondary" id="pdf" data-i18n="btn_pdf">Export PDF</button></div>
+    </div>
+    <div class="tools">
+      <div class="filters" role="group" aria-label="Food type">
+        <button data-type="All" class="selected" aria-pressed="true" data-i18n="all">All resources</button>
+        <button data-type="food_pantry" aria-pressed="false" data-i18n="f_groceries">Groceries</button>
+        <button data-type="soup_kitchen" aria-pressed="false" data-i18n="f_meals">Hot meals</button>
+        <button data-type="mobile_pantry" aria-pressed="false" data-i18n="f_mobile">Mobile pantries</button>
+        <button data-type="community_fridge" aria-pressed="false" data-i18n="f_fridge">Community fridges</button>
+        <button data-type="food_bank" aria-pressed="false" data-i18n="f_banks">Food banks</button>
+      </div>
+      <label class="keyword"><span class="sr-only">Search names, ZIP codes, or services</span><input id="keyword" type="search" placeholder="Search names or services…" data-i18n-ph="kw_ph"></label>
+    </div>
+    <details class="advanced" id="advanced">
+      <summary data-i18n="adv_title">Advanced filters</summary>
+      <div class="adv-grid">
+        <label><input type="checkbox" id="f-verified"> <span data-i18n="adv_verified">Publisher-verified only</span></label>
+        <label><input type="checkbox" id="f-phone"> <span data-i18n="adv_phone">Has phone number</span></label>
+        <label><input type="checkbox" id="f-web"> <span data-i18n="adv_web">Has website</span></label>
+        <label><input type="checkbox" id="f-details"> <span data-i18n="adv_details">Lists hours or requirements</span></label>
+        <label><input type="checkbox" id="f-spanish"> <span data-i18n="adv_spanish">Lists Spanish</span></label>
+        <label><span data-i18n="adv_miles">Maximum distance</span> <select id="f-miles"><option value="">5 mi</option><option value="3">3 mi</option><option value="2">2 mi</option><option value="1">1 mi</option></select></label>
+        <label><span data-i18n="adv_day">Day mentioned</span> <select id="f-day"></select></label>
+        <label class="source-select"><span data-i18n="source_label">Record source</span> <select id="source-filter"><option value="All">All record sources</option></select></label>
+        <label><span data-i18n="sort_label">Sort</span> <select id="sort"><option value="distance" data-i18n="sort_distance">Distance</option><option value="name" data-i18n="sort_name">Name</option><option value="verified" data-i18n="sort_verified">Most recently verified</option></select></label>
+      </div>
+    </details>
+    <p id="count" role="status"></p>
+    <div id="results" class="results"></div>
+  </section>
+</section>
+
+<!-- NATURAL LANGUAGE -->
+<section data-route="ask" class="page" aria-labelledby="ask-h" hidden>
+  <p class="eyebrow" data-i18n="ask_eyebrow">NATURAL-LANGUAGE SEARCH DEMONSTRATION</p>
+  <h1 id="ask-h" data-i18n="ask_title">Ask the way you’d ask a person</h1>
+  <p class="intro" data-i18n="ask_intro">Type a request in English or Spanish. A rule-based parser extracts keywords (no AI model), then searches real directory records. It never invents results.</p>
+  <form id="ask-form" class="search-panel">
+    <label for="ask-input" data-i18n="ask_label">Your request</label>
+    <div class="location-row"><input id="ask-input" maxlength="200" placeholder="e.g., hot meals near 90813 on saturday" data-i18n-ph="ask_ph" autocomplete="off"><button class="primary" type="submit" data-i18n="ask_btn">Interpret &amp; search</button></div>
+    <p class="micro"><span data-i18n="ask_try">Try:</span> <span id="ask-examples"></span></p>
+  </form>
+  <div id="ask-output" aria-live="polite"></div>
+</section>
+
+<!-- DIRECTORY -->
+<section data-route="directory" class="page" aria-labelledby="dir-h" hidden>
+  <p class="eyebrow" data-i18n="dir_eyebrow">NATIONAL &amp; INTERNATIONAL DIRECTORY</p>
+  <h1 id="dir-h" data-i18n="dir_title">Official resources</h1>
+  <p class="intro" data-i18n="dir_intro">Each link was opened and reviewed on December 15, 2026. A link does not imply a partnership. Organizations apply their own rules.</p>
+  <div id="directory-list"></div>
+</section>
+
+<!-- COLLEGE -->
+<section data-route="college" class="page" aria-labelledby="col-h" hidden>
+  <p class="eyebrow" data-i18n="col_eyebrow">COLLEGE STUDENT FOOD ASSISTANCE</p>
+  <h1 id="col-h" data-i18n="col_title">Food help for college students</h1>
+  <p class="intro" data-i18n="col_intro">Many students qualify for help they don’t know exists. Start with your campus, then check CalFresh/SNAP.</p>
+  <div id="college-featured"></div>
+  <p><a class="primary" href="#/find?zip=90808" data-i18n="col_search">Search food near LBCC’s campus (90808)</a></p>
+  <h2 data-i18n="col_more">More verified college resources</h2>
+  <div id="college-list" class="link-grid"></div>
+</section>
+
+<!-- PLANNER -->
+<section data-route="planner" class="page" aria-labelledby="plan-h" hidden>
+  <p class="eyebrow" data-i18n="plan_eyebrow">PERSONAL PLANNER</p>
+  <h1 id="plan-h" data-i18n="plan_title">My food assistance plan</h1>
+  <p class="intro" data-i18n="plan_intro">Add saved places to a weekly plan. Everything stays in this browser; nothing is sent to a server.</p>
+  <div class="head-actions"><button class="secondary" id="plan-print" data-i18n="btn_print">Print</button><button class="secondary" id="plan-pdf" data-i18n="btn_pdf">Export PDF</button><button class="secondary" id="plan-clear" data-i18n="plan_clear">Clear plan</button></div>
+  <div id="plan-list"></div>
+  <h2 data-i18n="plan_from_saved">From your saved places</h2>
+  <div id="plan-saved"></div>
+  <h2 data-i18n="plan_checklist">Before-you-go checklist</h2>
+  <ul class="checklist" id="checklist">
+    <li><label><input type="checkbox" data-chk="1"> <span data-i18n="chk1">I called to confirm hours and requirements</span></label></li>
+    <li><label><input type="checkbox" data-chk="2"> <span data-i18n="chk2">I have bags or a cart</span></label></li>
+    <li><label><input type="checkbox" data-chk="3"> <span data-i18n="chk3">I have ID or proof of address if asked</span></label></li>
+    <li><label><input type="checkbox" data-chk="4"> <span data-i18n="chk4">I checked transportation and return time</span></label></li>
+  </ul>
+</section>
+
+<!-- SAVED -->
+<section data-route="saved" class="page" aria-labelledby="saved-h" hidden>
+  <p class="eyebrow" data-i18n="saved_eyebrow">SAVED IN THIS BROWSER</p>
+  <h1 id="saved-h" data-i18n="saved_title">My saved places &amp; links</h1>
+  <p class="micro" data-i18n="saved_privacy">Saved items use this browser’s local storage. Anyone with access to this device can see them.</p>
+  <h2 data-i18n="saved_places">Saved places</h2>
+  <div id="saved-places" class="results"></div>
+  <h2 data-i18n="saved_links">Saved directory links</h2>
+  <div id="saved-links" class="link-grid"></div>
+  <p><button class="secondary" id="saved-clear" data-i18n="saved_clear">Clear all saved items</button></p>
+</section>
+
+<!-- SOURCES -->
+<section data-route="sources" class="page prose" aria-labelledby="src-h" hidden>
+  <h1 id="src-h" data-i18n="src_title">Sources &amp; transparency</h1>
+  <h2>Where the search results come from</h2>
+  <p>Search results come from one API published by <a href="https://feedam.org" target="_blank" rel="noopener">Feed America (feedam.org, EIN 92-1761881)</a>, an independent publisher that is <strong>distinct from Feeding America</strong>. Each record keeps its original source label (for example <code>lafoodbank_storepoint</code>, <code>foodpantries_org</code>, <code>usda_rmp</code>, <code>nces_schools_2425</code>, <code>ca_wic_vendors_2026</code>). Data license: CC BY 4.0, as stated in the API’s <code>X-License</code> response header on December 15, 2026. <a href="https://feedam.org/terms" target="_blank" rel="noopener">Terms</a> · <a href="https://feedam.org/data-quality" target="_blank" rel="noopener">Methodology</a>.</p>
+  <h2>What the badges mean</h2>
+  <ul>
+    <li><span class="badge ok">Publisher-verified</span> The publisher’s <code>verification_status</code> field says “verified”. <strong>Around Thee Table did not independently verify it.</strong></li>
+    <li><span class="badge warn">Not verified by publisher</span> The publisher marks the record unverified, or supplies no status.</li>
+    <li><span class="badge info">Program eligibility</span> School meals, WIC stores, and SNAP Restaurant Meals have rules. They are never mixed into “free food” results.</li>
+    <li><span class="badge muted">Eligibility not supplied</span> The record has no intake requirements. Call the provider.</li>
+    <li><span class="badge ok">Link checked</span> On the Directory and College pages: we opened the official page on the date shown and confirmed what it offers.</li>
+  </ul>
+  <h2>Address lookup</h2>
+  <p>Street addresses are converted to approximate coordinates by the <a href="https://geocoding.geo.census.gov/" target="_blank" rel="noopener">U.S. Census Geocoder</a>.</p>
+  <h2>Offline demonstration snapshot</h2>
+  <p>The “offline demo” loads <code>data/snapshot-90808.json</code>: real records returned by the same API for ZIP 90808, saved with the capture time and attribution. It is labeled on screen as a snapshot and may be outdated. Regenerate it with <code>npm run snapshot</code>.</p>
+  <h2>What we do not do</h2>
+  <ul>
+    <li>No accounts, analytics, ads, or tracking scripts.</li>
+    <li>No partnerships are claimed with any organization listed.</li>
+    <li>No live inventory or “open now” claims. Hours come only from the record, or are marked unconfirmed.</li>
+    <li>No AI-generated listings. The natural-language demo is rule-based and only filters real records.</li>
+  </ul>
+  <h2>Privacy</h2>
+  <p>A search sends your ZIP code, or (with permission) your coordinates, to feedam.org, and street addresses to the Census Geocoder. Saved places, saved links, your plan, and your language choice are stored only in this browser’s local storage.</p>
+  <h2>Report a problem</h2>
+  <p>Open an issue on <a href="https://github.com/salonestudiosllc/Free-food-finder/issues" target="_blank" rel="noopener">GitHub</a>. Please don’t include personal information or exact locations.</p>
+</section>
+
+<!-- ABOUT -->
+<section data-route="about" class="page prose" aria-labelledby="about-h" hidden>
+  <h1 id="about-h" data-i18n="about_title">About this project</h1>
+  <p class="intro">Around Thee Table is an open-source food assistance finder by SALONE STUDIOS LLC., built as a portfolio project for Fundamentals of Generative AI at Long Beach City College. Mission: <strong>making free food as easy to find as a restaurant.</strong></p>
+  <h2>The problem</h2>
+  <p>Free food help exists, but it’s scattered across many directories, PDFs, and phone lines. Listings are often stale, and it’s hard to tell what’s free, what has eligibility rules, and what has been checked recently. Many students don’t know their campus has a pantry.</p>
+  <h2>The solution</h2>
+  <p>One fast, mobile-friendly search that shows free-food options within five miles, separates eligibility-based programs, shows each record’s source and verification date, and lets people save, plan, print, and export what they find, in English or Spanish.</p>
+  <h2>Who it’s for</h2>
+  <ul><li>Individuals and families looking for food today</li><li>College students, starting with Long Beach City College</li><li>Case workers, counselors, teachers, and volunteers who help others find food</li></ul>
+  <h2>Technology stack</h2>
+  <ul>
+    <li>HTML, CSS, and JavaScript (ES modules). No framework and no npm dependencies.</li>
+    <li>A small same-origin API handler (<code>src/api.mjs</code>) that runs on Node.js 20+ locally or as a Cloudflare-Worker-style <code>fetch</code> handler.</li>
+    <li>Data: Feed America directory API (CC BY 4.0) and the U.S. Census Geocoder.</li>
+    <li>Browser features: localStorage, Geolocation (opt-in), service worker for offline use, and a built-in PDF writer.</li>
+    <li>Tests: Node’s built-in <code>assert</code>, plus Playwright browser checks during development.</li>
+  </ul>
+  <h2>How AI assisted development</h2>
+  <p>AI coding assistants helped write and refactor code, draft documentation and Spanish text, and run tests. This release was implemented with Anthropic’s Claude Code, directed and reviewed by the project owner. AI helped <em>build</em> the app; it does not <em>generate</em> any listings that users see.</p>
+  <h2>Responsible AI practices</h2>
+  <ul>
+    <li><strong>No fabricated resources:</strong> every result is a real record from a named source. Curated links were opened and checked before being added.</li>
+    <li><strong>Deterministic search demo:</strong> the natural-language feature uses visible keyword rules, so its behavior can be explained and tested.</li>
+    <li><strong>Honest labels:</strong> “verified” only appears when the publisher says so, and it’s attributed to them.</li>
+    <li><strong>Human review:</strong> AI-written code was tested, and Spanish text is marked for review by a fluent speaker.</li>
+  </ul>
+  <h2>Privacy protections</h2>
+  <ul><li>No accounts, analytics, or cookies.</li><li>Location is used only when you click “Use my location,” and it isn’t stored.</li><li>Favorites and plans stay in your browser.</li></ul>
+  <h2>Current limitations</h2>
+  <ul>
+    <li>Records can be stale. Hours are often missing, and “walk-in” fields from the source aren’t reliable enough to show.</li>
+    <li>The API returns a limited subset (up to 100 per search), so more resources may exist nearby.</li>
+    <li>Distances are straight-line, not travel distance.</li>
+    <li>Directory records are shown in their original language, mostly English.</li>
+    <li>The Spanish interface needs review by a fluent speaker.</li>
+    <li>The curated directory is small and must be re-checked regularly.</li>
+  </ul>
+  <h2>Future development</h2>
+  <p>See the <a href="#/tracker">Progress page</a> for planned milestones and estimates. Planned items are not available yet.</p>
+  <h2>Source code</h2>
+  <p><a class="primary" href="https://github.com/salonestudiosllc/Free-food-finder" target="_blank" rel="noopener">View on GitHub</a></p>
+</section>
+
+<!-- TRACKER -->
+<section data-route="tracker" class="page" aria-labelledby="tr-h" hidden>
+  <h1 id="tr-h" data-i18n="tracker_title">Development progress</h1>
+  <p class="intro">Status reflects automated and browser tests run on this release. Estimates are for one part-time solo developer.</p>
+  <div id="tracker"></div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div><strong>Around Thee Table</strong> · <span data-i18n="footer_tag">An open-source project by SALONE STUDIOS LLC.</span> <span data-i18n="formerly">Formerly USA Food Finder.</span></div>
+  <div class="foot-links"><a href="#/sources" data-i18n="nav_sources">Sources</a><a href="#/about" data-i18n="nav_about">About</a><a href="#/tracker" data-i18n="nav_tracker">Progress</a><a href="https://github.com/salonestudiosllc/Free-food-finder" target="_blank" rel="noopener" data-i18n="github">Code on GitHub</a></div>
+  <p class="micro">Data: Feed America (feedam.org, EIN 92-1761881), CC BY 4.0. Not affiliated with any organization listed. Always call providers before visiting.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

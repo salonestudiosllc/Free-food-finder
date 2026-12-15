@@ -7,3 +7,4 @@ node_modules/
 .openai/
 *.tar.gz
 dist/server/
+test/screenshots/

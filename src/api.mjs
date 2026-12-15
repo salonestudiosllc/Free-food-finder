@@ -14,7 +14,8 @@ if(u.pathname==='/api/food'){
  const zip=u.searchParams.get('zip'),lat=u.searchParams.get('lat'),lng=u.searchParams.get('lng');
  if(zip){if(!/^\d{5}$/.test(zip))return json({error:'Enter a five-digit U.S. ZIP code.'},400);target=new URL('https://feedam.org/api/resources/search');target.searchParams.set('zip',zip)}
  else{if(lat===null||lng===null||!lat.trim()||!lng.trim()||!Number.isFinite(Number(lat))||!Number.isFinite(Number(lng))||Math.abs(Number(lat))>90||Math.abs(Number(lng))>180)return json({error:'A valid ZIP code or location is required.'},400);target=new URL('https://feedam.org/api/resources/nearby');target.searchParams.set('lat',lat);target.searchParams.set('lng',lng)}
- for(const[k,v]of Object.entries({mode:'free',radius:'5',limit:'100'}))target.searchParams.set(k,v);
+ const mode=['free','school','wic'].includes(u.searchParams.get('mode'))?u.searchParams.get('mode'):'free';
+ for(const[k,v]of Object.entries({mode,radius:'5',limit:'100'}))target.searchParams.set(k,v);
  const response=await fetcher(target,{signal:AbortSignal.timeout(25000)});if(!response.ok)return json({error:response.status===429?'The directory is busy. Wait a moment and try again.':'The food directory is unavailable. Please retry or use another directory below.'},response.status===429?429:503);
  const data=await response.json();if(!Array.isArray(data.resources)||data.success===false)return json({error:'Location was not found, or the directory returned an unexpected response. Try another ZIP.'},502);return json(data);
 }

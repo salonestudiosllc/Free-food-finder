@@ -1,6 +1,6 @@
 {
-  "name": "usa-food-finder",
-  "version": "0.2.0",
+  "name": "around-thee-table",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -9,8 +9,11 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "start": "node serve.mjs",
-    "check": "node --check dist/app.js && node --check dist/national.js && node --check src/api.mjs",
-    "test": "node test/verify-release.mjs"
-  }
+    "start": "node build.mjs && node serve.mjs",
+    "check": "node --check dist/app.js && node --check dist/national.js && node --check dist/i18n.js && node --check dist/resources.js && node --check dist/nlsearch.js && node --check dist/pdf.js && node --check dist/tracker.js && node --check dist/sw.js && node --check src/api.mjs",
+    "test": "node test/verify-release.mjs && node test/features.test.mjs",
+    "snapshot": "node scripts/snapshot.mjs 90808",
+    "verify-links": "node scripts/verify-links.mjs"
+  },
+  "description": "Around Thee Table: making free food as easy to find as a restaurant."
 }
